@@ -250,7 +250,13 @@ export default function App() {
       let userMsg =
         err.message ||
         "An unexpected error occurred while analyzing the notice.";
-      if (err.name === "TypeError" && /fetch/i.test(err.message)) {
+      if (
+        err.name === "NotReadableError" ||
+        /notreadable|file changed|ERR_UPLOAD_FILE_CHANGED/i.test(err.message)
+      ) {
+        userMsg =
+          "Google Drive blocked direct file access on mobile. Please open the left menu (☰) in the picker and select your file from File Manager / Downloads or Album, or download the file in Drive first.";
+      } else if (err.name === "TypeError" && /fetch/i.test(err.message)) {
         userMsg =
           "Could not connect to the analysis server. Please check your internet connection or verify the server is running.";
       }

@@ -164,32 +164,54 @@ export async function readFileBufferWithTimeout(file, timeoutMs = 25000) {
 }
 
 /**
- * Materializes a File (such as an Android Google Drive stream) into an in-memory File object.
- * Normalizes MIME type, validates byte content, and ensures cloud streams resolve completely.
+ * Materializes a File (such as an Android Google Drive stream) into a self-contained in-memory File object.
+ * Normalizes MIME type, reads array buffer bytes completely, and clones into memory so FormData
+ * never passes a fragile or broken content:// stream to fetch().
  */
 export async function materializeNoticeFile(file, options = {}) {
   if (!file) throw new Error("No file selected.");
 
   const inferredMime = inferMimeType(file);
-  const originalName = file.name || (inferredMime === "application/pdf" ? "notice.pdf" : "notice.jpg");
+  const originalName =
+    file.name || (inferredMime === "application/pdf" ? "notice.pdf" : "notice.jpg");
 
-  // Read array buffer with timeout and fallback
-  const arrayBuffer = await readFileBufferWithTimeout(file, options.timeoutMs || 25000);
+  let arrayBuffer;
+  try {
+    arrayBuffer = await readFileBufferWithTimeout(file, options.timeoutMs || 25000);
+  } catch (err) {
+    console.error("[materializeNoticeFile] Read error:", err);
+    const driveErr = new Error(
+      "Google Drive blocked direct file access on mobile. Please open the left menu (☰) in the picker and select your file from File Manager / Downloads or Album, or download the file in Drive first."
+    );
+    driveErr.name = "GoogleDriveAccessError";
+    driveErr.code = "DRIVE_ACCESS_BLOCKED";
+    driveErr.originalError = err;
+    throw driveErr;
+  }
 
   if (!arrayBuffer || arrayBuffer.byteLength === 0) {
     const emptyErr = new Error(
-      "The selected file is empty (0 bytes). If choosing from Google Drive, please verify the file has finished downloading or save it locally first."
+      "The selected file is empty (0 bytes) or could not be streamed from Google Drive. Google Drive blocked direct file access on mobile. Please open the left menu (☰) in the picker and select your file from File Manager / Downloads or Album, or download the file in Drive first."
     );
+    emptyErr.name = "GoogleDriveAccessError";
     emptyErr.code = "EMPTY_FILE";
     throw emptyErr;
   }
 
-  // Create clean in-memory File with normalized MIME type
-  const blob = new Blob([arrayBuffer], { type: inferredMime });
-  const materializedFile = new File([blob], originalName, {
+  if (arrayBuffer.byteLength > MAX_FILE_SIZE_BYTES) {
+    const tooLargeErr = new Error(
+      "File is too large. Please select a notice under 8 MB."
+    );
+    tooLargeErr.code = "FILE_TOO_LARGE";
+    throw tooLargeErr;
+  }
+
+  // Create a brand-new, self-contained in-memory File with real in-memory ArrayBuffer bytes
+  const clonedFile = new File([arrayBuffer], originalName, {
     type: inferredMime,
-    lastModified: file.lastModified && file.lastModified > 0 ? file.lastModified : Date.now(),
+    lastModified:
+      file.lastModified && file.lastModified > 0 ? file.lastModified : Date.now(),
   });
 
-  return materializedFile;
+  return clonedFile;
 }

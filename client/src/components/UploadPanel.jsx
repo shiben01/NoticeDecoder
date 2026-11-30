@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { materializeNoticeFile } from "../utils/fileUtils.js";
+import { materializeNoticeFile, isValidNoticeFile } from "../utils/fileUtils.js";
 
 export default function UploadPanel({
   noticeInput,
@@ -31,45 +31,42 @@ export default function UploadPanel({
   const handleSelectFile = async (rawFile) => {
     if (!rawFile) return;
 
-    // Detect if file comes from cloud storage (Google Drive SAF) with empty/generic MIME or 0 initial size
-    const isCloudOrGeneric =
-      !rawFile.type ||
-      rawFile.type === "application/octet-stream" ||
-      rawFile.type === "binary/octet-stream" ||
-      rawFile.type === "application/download" ||
-      rawFile.type === "application/x-download" ||
-      rawFile.size === 0;
-
-    if (isCloudOrGeneric) {
-      if (noticeInput?.materializeAndSetFile) {
-        await noticeInput.materializeAndSetFile(rawFile);
-        return;
-      }
-      setIsLocalReading(true);
-      try {
-        const materialized = await materializeNoticeFile(rawFile);
-        if (noticeInput?.setUploadFile) {
-          noticeInput.setUploadFile(materialized);
-        } else if (typeof legacyValidateAndSetFile === "function") {
-          legacyValidateAndSetFile(materialized);
-        } else if (typeof legacySetSelectedFile === "function") {
-          legacySetSelectedFile(materialized);
-        }
-      } catch (err) {
-        noticeInput?.setError?.(err.message);
-      } finally {
-        setIsLocalReading(false);
-      }
+    if (!isValidNoticeFile(rawFile)) {
+      noticeInput?.setError?.(
+        "Unsupported file type. Please upload a JPG, PNG, WEBP, or PDF notice."
+      );
       return;
     }
 
-    // Standard local file with valid MIME and size: set synchronously
-    if (noticeInput?.setUploadFile) {
-      noticeInput.setUploadFile(rawFile);
-    } else if (typeof legacyValidateAndSetFile === "function") {
-      legacyValidateAndSetFile(rawFile);
-    } else if (typeof legacySetSelectedFile === "function") {
-      legacySetSelectedFile(rawFile);
+    setIsLocalReading(true);
+    try {
+      if (noticeInput?.materializeAndSetFile) {
+        await noticeInput.materializeAndSetFile(rawFile);
+      } else {
+        const cloned = await materializeNoticeFile(rawFile);
+        if (noticeInput?.setUploadFile) {
+          noticeInput.setUploadFile(cloned);
+        } else if (typeof legacyValidateAndSetFile === "function") {
+          legacyValidateAndSetFile(cloned);
+        } else if (typeof legacySetSelectedFile === "function") {
+          legacySetSelectedFile(cloned);
+        }
+      }
+    } catch (err) {
+      console.error("[UploadPanel] Error reading file:", err);
+      const isDriveIssue =
+        err.name === "GoogleDriveAccessError" ||
+        err.code === "DRIVE_ACCESS_BLOCKED" ||
+        err.code === "EMPTY_FILE" ||
+        err.name === "NotReadableError";
+      const msg = isDriveIssue
+        ? "Google Drive blocked direct file access on mobile. Please open the left menu (☰) in the picker and select your file from File Manager / Downloads or Album, or download the file in Drive first."
+        : err.message || "Failed to read the selected file.";
+      if (noticeInput?.setError) {
+        noticeInput.setError(msg);
+      }
+    } finally {
+      setIsLocalReading(false);
     }
   };
 
@@ -128,7 +125,7 @@ export default function UploadPanel({
             handleSelectFile(e.target.files[0]);
           }
         }}
-        accept="image/jpeg,image/png,image/webp,application/pdf,.pdf,.jpg,.jpeg,.png,.webp"
+        accept="image/*,.pdf"
         className="hidden"
         aria-label="Upload notice file"
       />
@@ -172,10 +169,10 @@ export default function UploadPanel({
             </div>
             <div>
               <span className="font-label-md text-white font-bold block">
-                Reading cloud document...
+                Preparing file...
               </span>
               <span className="text-xs text-sky-300">
-                Resolving file from Google Drive / Cloud Storage
+                Reading document into memory
               </span>
             </div>
           </div>

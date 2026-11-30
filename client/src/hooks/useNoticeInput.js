@@ -253,12 +253,16 @@ export function useNoticeInput(options = {}) {
       } catch (err) {
         console.error("[useNoticeInput] Failed to materialize cloud file:", err);
         setIsReadingFile(false);
-        const errorMsg =
-          err.code === "EMPTY_FILE"
-            ? err.message
-            : err.code === "TIMEOUT"
-            ? err.message
-            : "Could not read the selected cloud file. If using Google Drive, please check your network connection or download the file to your device first.";
+        const isDriveIssue =
+          err.name === "GoogleDriveAccessError" ||
+          err.code === "DRIVE_ACCESS_BLOCKED" ||
+          err.code === "EMPTY_FILE" ||
+          err.name === "NotReadableError";
+
+        const errorMsg = isDriveIssue
+          ? "Google Drive blocked direct file access on mobile. Please open the left menu (☰) in the picker and select your file from File Manager / Downloads or Album, or download the file in Drive first."
+          : err.message ||
+            "Could not read the selected cloud file. If using Google Drive, please check your network connection or download the file to your device first.";
         setErrorState(errorMsg);
         return false;
       }

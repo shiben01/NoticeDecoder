@@ -109,7 +109,7 @@ describe("useNoticeInput Hook Unit Tests", () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledTimes(3);
   });
 
-  it("choosing the same file twice in a row works (the file input value is reset)", () => {
+  it("choosing the same file twice in a row works (the file input value is reset)", async () => {
     let capturedFile = null;
     function TestUpload() {
       const noticeInput = useNoticeInput();
@@ -125,13 +125,13 @@ describe("useNoticeInput Hook Unit Tests", () => {
 
     // Select file first time
     fireEvent.change(fileInput, { target: { files: [mockFile] } });
-    expect(capturedFile).toBe(mockFile);
+    await waitFor(() => expect(capturedFile?.name).toBe("notice.pdf"));
     // Value must be cleared immediately so same file can fire change again
     expect(fileInput.value).toBe("");
 
     // Select exact same file second time
     fireEvent.change(fileInput, { target: { files: [mockFile] } });
-    expect(capturedFile).toBe(mockFile);
+    await waitFor(() => expect(capturedFile?.name).toBe("notice.pdf"));
     expect(fileInput.value).toBe("");
   });
 });
