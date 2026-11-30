@@ -4,21 +4,30 @@ const ALLOWED_MIME_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
+  "image/jpg",
+  "image/pjpeg",
+  "image/x-png",
   "application/pdf",
+  "application/x-pdf",
+  "application/acrobat",
+  "applications/vnd.pdf",
+  "text/pdf",
 ];
+const ALLOWED_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png", ".webp"];
 const MAX_FILE_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB
 
 function isValidNoticeFile(file) {
   if (!file) return false;
-  if (ALLOWED_MIME_TYPES.includes(file.type)) return true;
-  const name = file.name?.toLowerCase() || "";
-  return (
-    name.endsWith(".pdf") ||
-    name.endsWith(".jpg") ||
-    name.endsWith(".jpeg") ||
-    name.endsWith(".png") ||
-    name.endsWith(".webp")
-  );
+  const type = (file.type || "").toLowerCase().trim();
+  const name = (file.name || "").toLowerCase().trim();
+
+  // 1. Direct allowed MIME types
+  if (type && ALLOWED_MIME_TYPES.includes(type)) return true;
+
+  // 2. Mobile browsers & pickers that report application/octet-stream, binary, or blank
+  if (ALLOWED_EXTENSIONS.some((ext) => name.endsWith(ext))) return true;
+
+  return false;
 }
 
 export function useNoticeInput(options = {}) {

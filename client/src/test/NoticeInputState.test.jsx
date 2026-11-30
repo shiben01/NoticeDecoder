@@ -380,4 +380,64 @@ describe("NoticeDecoder Tab Switching & State Isolation Integration Tests", () =
     expect(screen.queryByText("Old Late Scam Notice")).not.toBeInTheDocument();
     expect(screen.queryByText("This late result must be ignored.")).not.toBeInTheDocument();
   });
+
+  it("accepts mobile PDF uploads with application/octet-stream MIME type or empty type", async () => {
+    const fetchMock = vi.fn().mockImplementation((url) => {
+      if (url === "/api/decode") {
+        return Promise.resolve({
+          ok: true,
+          json: async () => ({
+            verdict: "genuine",
+            urgency: "No Action Required",
+            noticeTitle: "Hospital Discharge Bill",
+            simpleSummary: "Mobile PDF notice successfully decoded.",
+            qa: [],
+            steps: [],
+            requiredDocuments: [],
+          }),
+        });
+      }
+      return Promise.resolve({ ok: true, json: async () => ({}) });
+    });
+    global.fetch = fetchMock;
+
+    render(<App />);
+
+    // Upload a PDF with application/octet-stream as common from mobile file pickers
+    const uploadInput = screen.getByLabelText(/Upload notice file/i);
+    const mobilePdfFile = new File(["%PDF-1.4 mobile content"], "hospital_bill.pdf", {
+      type: "application/octet-stream",
+    });
+    fireEvent.change(uploadInput, { target: { files: [mobilePdfFile] } });
+
+    // Filename and "PDF Document" must be visible
+    expect(await screen.findByText("hospital_bill.pdf")).toBeInTheDocument();
+    expect(screen.getByText(/PDF Document/i)).toBeInTheDocument();
+
+    // Decode button should be ready
+    const decodeBtn = screen.getByRole("button", { name: /Decode This Now/i });
+    expect(decodeBtn).toBeEnabled();
+    fireEvent.click(decodeBtn);
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/decode",
+        expect.objectContaining({ method: "POST" })
+      );
+    });
+  });
+
+  it("rejects unsupported file formats with friendly error message", async () => {
+    render(<App />);
+
+    const uploadInput = screen.getByLabelText(/Upload notice file/i);
+    const invalidFile = new File(["some word doc"], "invoice.docx", {
+      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    });
+    fireEvent.change(uploadInput, { target: { files: [invalidFile] } });
+
+    expect(
+      await screen.findByText(/Unsupported file type. Please upload a JPG, PNG, WEBP, or PDF notice./i)
+    ).toBeInTheDocument();
+  });
 });

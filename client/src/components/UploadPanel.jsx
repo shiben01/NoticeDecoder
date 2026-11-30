@@ -64,8 +64,19 @@ export default function UploadPanel({
     }
   };
 
-  const isPdf = currentFile?.type === "application/pdf";
-  const isImage = currentFile?.type?.startsWith("image/");
+  const currentMime = (currentFile?.type || "").toLowerCase();
+  const currentName = (currentFile?.name || "").toLowerCase();
+  const isPdf =
+    currentMime === "application/pdf" ||
+    currentMime === "application/x-pdf" ||
+    currentMime === "application/acrobat" ||
+    currentMime === "applications/vnd.pdf" ||
+    currentMime === "text/pdf" ||
+    currentName.endsWith(".pdf");
+
+  const isImage =
+    currentMime.startsWith("image/") ||
+    /\.(jpe?g|png|webp)$/i.test(currentName);
 
   return (
     <div className="relative group" id="panel-upload">
@@ -148,8 +159,11 @@ export default function UploadPanel({
               <span className="font-mono text-xs text-sky-300">
                 {isPdf
                   ? "PDF Document"
-                  : currentFile.type.replace("image/", "").toUpperCase() +
-                    " Image"}{" "}
+                  : isImage
+                  ? ((currentFile.type || "").replace("image/", "").toUpperCase() ||
+                      (currentFile.name?.split(".").pop()?.toUpperCase() ?? "")) +
+                    " Image"
+                  : "Document"}{" "}
                 • {(currentFile.size / (1024 * 1024)).toFixed(2)} MB • Ready for
                 analysis
               </span>

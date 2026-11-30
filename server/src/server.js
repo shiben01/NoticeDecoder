@@ -105,8 +105,17 @@ const ALLOWED_MIME_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
+  "image/jpg",
+  "image/pjpeg",
+  "image/x-png",
   "application/pdf",
+  "application/x-pdf",
+  "application/acrobat",
+  "applications/vnd.pdf",
+  "text/pdf",
 ];
+
+const ALLOWED_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png", ".webp"];
 
 const upload = multer({
   storage: multer.memoryStorage(),
@@ -114,15 +123,41 @@ const upload = multer({
     fileSize: 8 * 1024 * 1024, // 8 MB
   },
   fileFilter: (req, file, cb) => {
-    if (ALLOWED_MIME_TYPES.includes(file.mimetype)) {
-      cb(null, true);
-    } else {
-      cb(
-        new Error(
-          "Unsupported file type. Please upload a JPG, PNG, WEBP, or PDF notice."
-        )
-      );
+    const rawMime = (file.mimetype || "").toLowerCase().trim();
+    const filename = (file.originalname || "").toLowerCase().trim();
+
+    // 1. Direct match with supported image/PDF MIME types
+    if (ALLOWED_MIME_TYPES.includes(rawMime)) {
+      return cb(null, true);
     }
+
+    // 2. Mobile browsers & file pickers often send generic/blank MIME types
+    // (e.g. "application/octet-stream", "binary/octet-stream", "application/download", or "")
+    const hasAllowedExtension = ALLOWED_EXTENSIONS.some((ext) =>
+      filename.endsWith(ext)
+    );
+
+    const isGenericMime =
+      !rawMime ||
+      rawMime === "application/octet-stream" ||
+      rawMime === "binary/octet-stream" ||
+      rawMime === "application/x-download" ||
+      rawMime === "application/download";
+
+    if (hasAllowedExtension && (isGenericMime || !rawMime)) {
+      return cb(null, true);
+    }
+
+    // 3. Any file with .pdf extension uploaded from mobile
+    if (filename.endsWith(".pdf")) {
+      return cb(null, true);
+    }
+
+    return cb(
+      new Error(
+        "Unsupported file type. Please upload a JPG, PNG, WEBP, or PDF notice."
+      )
+    );
   },
 });
 
@@ -368,6 +403,13 @@ app.post("/api/decode", upload.single("file"), async (req, res, next) => {
         searchTarget.includes("cnr")
       ) {
         matchKey = "court";
+      } else if (
+        searchTarget.includes("hospital") ||
+        searchTarget.includes("patient") ||
+        searchTarget.includes("discharge") ||
+        searchTarget.includes("medical")
+      ) {
+        matchKey = "hospital";
       } else if (
         searchTarget.includes("electricity") ||
         searchTarget.includes("utility") ||

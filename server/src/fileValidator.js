@@ -37,13 +37,20 @@ export function detectFileType(buffer) {
     return "image/webp";
   }
 
-  // PDF: %PDF (0x25, 0x50, 0x44, 0x46)
+  // PDF: %PDF (0x25, 0x50, 0x44, 0x46) at offset 0
   if (
     buffer[0] === 0x25 &&
     buffer[1] === 0x50 &&
     buffer[2] === 0x44 &&
     buffer[3] === 0x46
   ) {
+    return "application/pdf";
+  }
+
+  // Also support PDFs with leading BOM or comment/whitespace within the first 1024 bytes (per ISO 32000-1)
+  const searchLimit = Math.min(buffer.length, 1024);
+  const pdfHeaderIndex = buffer.subarray(0, searchLimit).indexOf(Buffer.from("%PDF"));
+  if (pdfHeaderIndex !== -1) {
     return "application/pdf";
   }
 

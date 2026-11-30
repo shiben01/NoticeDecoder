@@ -235,6 +235,74 @@ describe("NoticeDecoder Server Unit Tests", () => {
       assert.equal(res.body._demo, true);
     });
 
+    it("POST /api/decode accepts valid PDF with application/pdf MIME type", async () => {
+      const validPdf = Buffer.from("%PDF-1.4\n%âãÏÓ\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF");
+      const res = await request(app)
+        .post("/api/decode")
+        .attach("file", validPdf, {
+          filename: "notice.pdf",
+          contentType: "application/pdf",
+        });
+
+      assert.equal(res.status, 200);
+      assert.equal(res.body._demo, true);
+    });
+
+    it("POST /api/decode accepts valid PDF from mobile browsers with application/octet-stream MIME type", async () => {
+      const validPdf = Buffer.from("%PDF-1.7\n%mobile test PDF\n%%EOF");
+      const res = await request(app)
+        .post("/api/decode")
+        .attach("file", validPdf, {
+          filename: "mobile_tax_notice.pdf",
+          contentType: "application/octet-stream",
+        });
+
+      assert.equal(res.status, 200);
+      assert.equal(res.body._demo, true);
+    });
+
+    it("POST /api/decode accepts valid PDF with leading UTF-8 BOM from mobile/scanner export", async () => {
+      const bomPdf = Buffer.concat([
+        Buffer.from([0xef, 0xbb, 0xbf]), // UTF-8 BOM
+        Buffer.from("%PDF-1.5\n%%EOF"),
+      ]);
+      const res = await request(app)
+        .post("/api/decode")
+        .attach("file", bomPdf, {
+          filename: "scanned_notice.pdf",
+          contentType: "application/octet-stream",
+        });
+
+      assert.equal(res.status, 200);
+      assert.equal(res.body._demo, true);
+    });
+
+    it("POST /api/decode safely rejects spoofed PDF files with fake extension but invalid magic bytes", async () => {
+      const fakePdf = Buffer.from("NOT_A_REAL_PDF_JUST_TEXT_CONTENT");
+      const res = await request(app)
+        .post("/api/decode")
+        .attach("file", fakePdf, {
+          filename: "malicious.pdf",
+          contentType: "application/pdf",
+        });
+
+      assert.equal(res.status, 400);
+      assert.equal(res.body.code, "INVALID_FILE_TYPE");
+    });
+
+    it("POST /api/decode safely rejects unsupported files (docx/zip) with friendly error", async () => {
+      const docxBuffer = Buffer.from("fake docx content");
+      const res = await request(app)
+        .post("/api/decode")
+        .attach("file", docxBuffer, {
+          filename: "document.docx",
+          contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        });
+
+      assert.equal(res.status, 400);
+      assert.match(res.body.error, /Unsupported file type/i);
+    });
+
     it("POST /api/decode processes sample notice in Demo Mode", async () => {
       const res = await request(app).post("/api/decode").send({
         text: "INCOME TAX DEPARTMENT NOTICE UNDER SECTION 143(1)",
