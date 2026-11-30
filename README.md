@@ -121,10 +121,24 @@ NoticeDecoder/
 └── README.md
 
 
-## Platform & Roadmap Status
+---
 
-**NoticeDecoder** is currently available as a **Web UI application** (accessible in desktop and mobile browsers, including the live deployment at `https://noticedecoder-m7uz.onrender.com`).
+## Platform & Release Architecture
 
-- **Current Release (Web UI):** Built and deployed as a responsive web application supporting document upload/scanning, plain-language notice explanations, and multilingual read-aloud across English, Hindi, and Bengali.
-- **Native Android App:** We have **not** created a standalone mobile Android application yet. Mobile access currently runs through mobile web browsers.
-- **Future Plans:** In a future update, we plan to build a dedicated native **Android application** and release it on the **Google Play Store**.
+[![Platform](https://img.shields.io/badge/Platform-Web%20UI%20Application-0f172a?style=flat-square)](#platform--release-architecture)
+[![Android App](https://img.shields.io/badge/Android%20App-Planned%20%28Future%29-1e3a8a?style=flat-square)](#platform--release-architecture)
+[![Distribution](https://img.shields.io/badge/Google%20Play%20Store-Upcoming-065f46?style=flat-square)](#platform--release-architecture)
+
+> **Current Status:** **NoticeDecoder** is built and delivered strictly as a **Web UI application**. A native mobile Android application has **not** been created yet; a dedicated Android app and **Google Play Store** release are part of our future roadmap.
+
+| Track | Current Status | Details |
+| :--- | :--- | :--- |
+| **Web UI Application** | **Active** | Responsive browser-based experience accessible across desktop and mobile browsers (live deployment: `https://noticedecoder-m7uz.onrender.com`). |
+| **Native Android App** | **Not Yet Built** | No standalone `.apk` or native Android client exists at this stage; mobile users access the platform via mobile web browsers. |
+| **Google Play Store Release** | **Planned Roadmap** | Future engineering milestone to package a native Android application and publish it on the Google Play Store. |
+
+### Roadmap Notes
+* **Web-First Delivery:** All current capabilities—including document upload and scanning, plain-language notice explanations, and multilingual read-aloud support across **English**, **Hindi**, and **Bengali**—are engineered for the web interface.
+* **Future Mobile Expansion:** Once the web platform and core workflows are stabilized, we plan to develop a native Android application and release it officially on the **Google Play Store**.
+
+---
