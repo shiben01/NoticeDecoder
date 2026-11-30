@@ -1,199 +1,119 @@
-# NoticeDecoder (AI Citizen Bridge)
+<div align="center">
 
-**NoticeDecoder** is a web application designed for citizens in India to easily understand official letters and notices (Income Tax, Civil Court Summons, Bank KYC / Freeze intimations, Municipal & Electricity Disconnections).
+<img src="client/public/logo.png" alt="NoticeDecoder Logo" width="110" />
 
-It translates intimidating statutory jargon into plain, reassuring language in **English**, **Bengali (বাংলা)**, and **Hindi (हिन्दी)**, detects scam and phishing red flags, extracts financial deadlines and amounts, generates actionable next-step checklists, downloads `.ics` calendar alerts, and reads explanations aloud with synchronized waveforms and playback speed controls.
+# NoticeDecoder — AI Citizen Bridge
 
----
+**Plain-Language Official Notice Decoder, Scam Shield & Action Planner for Indian Citizens**
 
-## 🏛️ Key Features
+[![React](https://img.shields.io/badge/Frontend-React_%2B_Vite-06B6D4?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js_%2B_Express-10B981?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Gemini AI](https://img.shields.io/badge/AI_Engine-Gemini_3.5_Flash_Lite-4285F4?style=for-the-badge&logo=google-gemini&logoColor=white)](https://ai.google.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/UI-Tailwind_CSS-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Languages](https://img.shields.io/badge/Languages-English_%7C_বাংলা_%7C_हिन्दी-F59E0B?style=for-the-badge)](#multilingual-accessibility--read-aloud-engine)
 
-- **Strict Visual Fidelity**: Built directly from the official Stitch design system with deep civic navy backdrop (`#070b19`), radiant cyan glow, high-contrast accessible typography, and responsive layout.
-- **Multimodal Document Ingestion**:
-  - **Upload**: Drag-and-drop or browse smartphone photos (JPG, PNG, WEBP) and PDF files up to 8 MB with magic-number validation.
-  - **Paste**: Direct text entry (up to 20,000 characters) with `Ctrl + Enter` shortcut.
-  - **Camera**: Live camera scanning with rectangular document edge detection and explicit capture flow.
-- **Scam & Fraud Verdict Badge**:
-  - Highlights red flags (e.g. personal UPI IDs like `@okaxis`, 24-hour arrest threats, OTP requests via WhatsApp).
-  - Prominent localized safety banner instructing citizens **"Do not pay or share any OTP"**.
-  - One small, elegant verdict badge: **Possible Scam**, **Action Needed**, or **Looks Genuine**.
-- **Interactive Audio Readout**:
-  - Play / pause / stop with animated 6-bar audio visualizer.
-  - Auto-reads explanation after user decodes a document.
-  - Variable speed controls (`1.0x`, `1.25x`, `1.5x`).
-  - Text-to-speech in Indian accents (`en-IN`, `hi-IN`, `bn-IN`) with browser `SpeechSynthesis` and backend audio fallback.
-- **Interactive Next Steps Checklist**:
-  - Real-time completed counter ("0 of 3 Completed").
-  - Urgent days remaining chip computed from notice deadlines.
-  - One-click `.ics` Calendar alert download.
-- **Expandable Clause Comparison**: Parallel comparison of original bureaucratic legalese and plain language meaning.
-- **Print & Share**:
-  - `window.print()` with clean, high-contrast print stylesheet.
-  - Web Share API with clipboard copy fallback.
-- **True Civic References**:
-  - Google Gemini Vision model integration (`gemini-3.5-flash-lite`).
-  - Direct links to official portals: National Legal Services Authority (NALSA: `nalsa.gov.in`), Income Tax e-Filing, eCourts (`services.ecourts.gov.in`), and Cyber Crime (`cybercrime.gov.in` / 1930).
+*Turning intimidating Income Tax notices, Court Summons, Bank KYC alerts, Utility disconnections, and Hospital billing letters into clear, reassuring guidance in seconds.*
+
+[Overview](#-overview) • [Core Capabilities](#-core-capabilities) • [Scam & Helpline Directory](#-scam-detection--govt-of-india-helplines) • [Architecture](#-project-architecture) • [Quick Start](#-quick-start--local-setup) • [Deployment](#-vercel-deployment)
+
+</div>
 
 ---
 
-## 🛡️ Privacy & Notice Processing
+## 📌 Overview
 
-We do not save or log your notices on our server:
+Official government, legal, financial, and institutional notices in India are often written in dense statutory jargon that causes panic—or leaves citizens vulnerable to impersonation scams and missed deadlines.
 
-- Uploaded files are processed in-memory buffers using Multer `memoryStorage()`; nothing is written to disk or stored in any database.
-- **Third-Party Processing**: To analyze notices, document text and images are sent to **Google's Gemini AI service** (`generativelanguage.googleapis.com`) and are processed under [Google's Terms of Service and Privacy Policy](https://policies.google.com/privacy). Do not upload documents you are not comfortable sharing with Google's AI services.
-- **Scam Protection**: Any notice instructing users to send money via personal UPI, click unverified links, or share OTPs is immediately flagged with high-visibility red warnings.
-
----
-
-## 🚀 Quick Start & Setup
-
-### 1. Prerequisites
-
-- **Node.js**: v18+ or v20+ LTS
-- **npm**: v9+
-
-### 2. Install Dependencies
-
-Run from the root directory:
-
-```bash
-npm run install:all
-```
-
-_(Or individually: `npm install`, `npm --prefix server install`, and `npm --prefix client install`)_
-
-### 3. Environment Variables
-
-Copy `.env.example` to `server/.env`:
-
-```bash
-cp server/.env.example server/.env
-```
-
-Configurable variables in `server/.env`:
-
-| Variable         | Description                                                  | Default                 |
-| ---------------- | ------------------------------------------------------------ | ----------------------- |
-| `GEMINI_API_KEY` | Your Google Gemini API Key from Google AI Studio             | _(empty)_               |
-| `GEMINI_MODEL`   | Gemini Model identifier                                      | `gemini-3.5-flash-lite` |
-| `NODE_ENV`       | Environment mode (`development` or `production`)             | `development`           |
-| `DEMO_MODE`      | Set `true` to test realistic bundled samples without API key | `true`                  |
-| `PORT`           | Backend server port                                          | `5000`                  |
-| `CLIENT_ORIGIN`  | Allowed client origin(s) for CORS (comma-separated)          | `http://localhost:5173` |
-
-### 4. Running in Demo Mode (No API Key Required)
-
-Set `DEMO_MODE=true` in `server/.env`. NoticeDecoder will accurately match bundled authentic Indian notices (Income Tax 143(1), Bank Cyber Freeze scam, Civil Court Summons, Electricity Disconnection, and Internship Certificate) across English, Bengali, and Hindi without making outbound API calls.
-
-### 5. Running in Live AI Mode
-
-Add your Gemini API Key in `server/.env` and set `DEMO_MODE=false`:
-
-```env
-GEMINI_API_KEY=AIzaSy...
-DEMO_MODE=false
-GEMINI_MODEL=gemini-3.5-flash-lite
-```
-
-Start the development servers concurrently:
-
-```bash
-npm run dev
-```
-
-Open your browser at `http://localhost:5173`.
-
-### 6. Building and Running in Production
-
-When `NODE_ENV=production`, the Express server automatically serves the compiled frontend from `client/dist`:
-
-```bash
-# 1. Build the frontend
-npm run build
-
-# 2. Start the unified production server
-npm start
-```
-
-The full application runs on `http://localhost:5000`.
+**NoticeDecoder (AI Citizen Bridge)** bridges that gap. Citizens can snap a photo, upload a PDF, or paste the text of any notice to immediately understand:
+1. **What the notice actually means** in everyday **English**, **Bengali (বাংলা)**, or **Hindi (हिन्दी)**.
+2. **Whether it is genuine or a scam**, backed by red-flag analysis and instant Government of India helpline & complaint links.
+3. **What exact documents are required** to resolve legitimate notices (such as hospital discharge clearances, tax replies, or bank KYC updates).
+4. **What steps to take next**, complete with deadline countdowns, `.ics` calendar reminders, and spoken audio readouts.
 
 ---
 
-## 🧪 Testing and Linting
+## ✨ Core Capabilities
 
-### Run All Unit Tests
+| Capability | What It Does |
+| :--- | :--- |
+| **Multimodal Document Ingestion** | **Upload** JPG, PNG, WEBP, or PDF files (up to 8 MB with magic-number header validation), **Paste** raw text (up to 20,000 chars via `Ctrl + Enter`), or **Scan via Camera** with live rectangular edge detection. |
+| **Tri-Lingual Translation & Read-Aloud** | Translates full summaries, checklists, and required documents into **English (`en-IN`)**, **Hindi (`hi-IN`)**, and **Bengali (`bn-IN`)** with synchronized 6-bar audio visualizer and variable playback speeds (`1.0x`, `1.25x`, `1.5x`). |
+| **Verdict & Red-Flag Detection** | Classifies every notice with a clear status badge—**Looks Genuine**, **Action Needed**, or **Possible Scam**—flagging fake UPI handles (`@okaxis`), 24-hour "digital arrest" threats, and WhatsApp OTP phishing. |
+| **Required Documents Checklist** | Identifies the exact supporting paperwork needed for legitimate notices (e.g., hospital admission slips, itemized bills, Aadhaar/ID proof, TPA/insurance pre-authorization) with interactive checkboxes. |
+| **Govt. of India Scam Reporting** | Automatically surfaces verified toll-free Government of India helpline numbers (one-tap call) and official `.gov.in` complaint portals matched to the detected scam category. |
+| **Action Plan & `.ics` Calendar Alerts** | Tracks step-by-step completion (`0 of 3 Completed`), computes remaining deadline days, and exports one-click `.ics` calendar reminders. |
+| **Clause-by-Clause Comparison** | Side-by-side expandable breakdown comparing original bureaucratic legalese against plain-language explanations. |
+| **Civic Visual Experience & Print** | Built on a deep civic navy (`#070b19`) and high-contrast cyan palette with an instant autoplay intro sequence (`Skip Intro` & `Sound On/Off` controls), print-ready stylesheets, and Web Share support. |
 
-```bash
-npm test
-```
+---
 
-### Server Tests (Node test runner + Supertest)
+## 🛡️ Scam Detection & Govt. of India Helplines
 
-```bash
-npm --prefix server test
-```
+When **NoticeDecoder** flags a notice as fraudulent, phishing, or coercive, it displays a high-visibility safety banner (*"Do not pay or share any OTP"*) alongside verified official reporting channels:
 
-### Client Tests (Vitest + React Testing Library)
+| Detected Fraud Category | Official Helpline | Official Complaint Portal |
+| :--- | :---: | :--- |
+| **Cybercrime & Online Financial Fraud** | **1930** | [cybercrime.gov.in](https://cybercrime.gov.in) |
+| **Banking, UPI & Unauthorized Loan Scams** | **14448** | [sachet.rbi.org.in](https://sachet.rbi.org.in) / [cms.rbi.org.in](https://cms.rbi.org.in) |
+| **Consumer & Fake Billing / Service Fraud** | **1915** / **1800-11-4000** | [consumerhelpline.gov.in](https://consumerhelpline.gov.in) |
+| **Phishing SMS & Impersonation Calls (Chakshu)** | — | [sancharsaathi.gov.in](https://sancharsaathi.gov.in) |
+| **Legal Aid & Civil Court Verification** | **15100** | [nalsa.gov.in](https://nalsa.gov.in) / [services.ecourts.gov.in](https://services.ecourts.gov.in) |
+| **Immediate Police / Threat Emergency** | **112** | Local Police / Emergency Response |
 
-```bash
-npm --prefix client test
-```
+---
 
-### Code Formatting & Linting
+## 🔒 Privacy-First Architecture
 
-```bash
-# Check code style and accessibility rules
-npm run lint
+NoticeDecoder is engineered so citizens never have to sacrifice privacy for clarity:
 
-# Format codebase with Prettier
-npm run format
-```
+* **Zero Disk Storage:** Uploaded images and PDFs are handled strictly in-memory via Multer `memoryStorage()` and discarded immediately after processing—nothing is written to disk or persisted in a database.
+* **Magic-Number File Validation:** Server-side byte-header verification (`fileValidator.js`) blocks spoofed or malformed file uploads before processing.
+* **Hardened API Layer:** Protected with `Helmet`, strict CORS origins, rate limiting, and in-memory LRU caching for TTS fallback responses.
+* **Third-Party AI Disclosure:** Document contents are transmitted securely to **Google Gemini AI** (`generativelanguage.googleapis.com`) strictly for real-time decoding under [Google's Privacy Policy](https://policies.google.com/privacy).
 
 ---
 
 ## 📁 Project Architecture
 
-```
-├── client/
+```text
+NoticeDecoder/
+├── client/                         # React + Vite + Tailwind Frontend
+│   ├── public/                     # Static assets, logo & intro media
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Header.jsx          # Top navigation, language toggles, Listen, font size
-│   │   │   ├── Hero.jsx            # Trust headline, verified feature tags
-│   │   │   ├── InputCard.jsx       # Composed input container
-│   │   │   ├── UploadPanel.jsx     # Drag-and-drop & file picker panel
-│   │   │   ├── PastePanel.jsx      # Pasted text area (max 20k chars)
-│   │   │   ├── CameraPanel.jsx     # Camera viewfinder & document boundary detector
-│   │   │   ├── SampleChips.jsx     # Document sample chips
-│   │   │   ├── ResultView.jsx      # Results, scam banner, QA cards, checklist
-│   │   │   ├── AudioPlayer.jsx     # Waveform, play/pause, speed cycling (SpeechSynthesis)
-│   │   │   ├── ClauseCompare.jsx   # Original statutory text vs plain language accordion
-│   │   │   ├── Checklist.jsx       # Interactive tasks, calendar .ics generator, NALSA link
-│   │   │   ├── VerificationModal.jsx # Scam checklist & authenticity guide
-│   │   │   └── Footer.jsx          # Privacy disclosure, verified government portals
+│   │   │   ├── Header.jsx          # Navigation, language switcher, font scaling
+│   │   │   ├── Hero.jsx            # Trust headline & verified civic badges
+│   │   │   ├── InputCard.jsx       # Unified Upload / Paste / Camera switcher
+│   │   │   ├── UploadPanel.jsx     # Drag-and-drop & file picker (up to 8 MB)
+│   │   │   ├── PastePanel.jsx      # Direct notice text input (up to 20k chars)
+│   │   │   ├── CameraPanel.jsx     # Live viewfinder & document contour scan
+│   │   │   ├── SampleChips.jsx     # One-click sample Indian notices
+│   │   │   ├── ResultView.jsx      # Verdict badge, summary, docs & scam cards
+│   │   │   ├── AudioPlayer.jsx     # 6-bar waveform, TTS playback & speed control
+│   │   │   ├── ClauseCompare.jsx   # Legalese vs. plain-language accordion
+│   │   │   ├── Checklist.jsx       # Interactive tasks & .ics calendar generator
+│   │   │   ├── VerificationModal.jsx # Authenticity & scam verification guide
+│   │   │   └── Footer.jsx          # Privacy notice & official portal directory
 │   │   ├── hooks/
-│   │   │   └── useCamera.js        # Camera stream, device lifecycle & detection hook
+│   │   │   └── useCamera.js        # Camera stream lifecycle & edge detection
 │   │   ├── utils/
-│   │   │   ├── documentDetector.js # Live rectangular contour & edge detector
-│   │   │   └── tts.js              # SpeechSynthesis & fallback audio engine
-│   │   ├── translations.js         # Full English, Bengali, and Hindi localized copy
+│   │   │   ├── documentDetector.js # Rectangular document boundary detector
+│   │   │   └── tts.js              # Web SpeechSynthesis & fallback audio engine
+│   │   ├── translations.js         # Localized UI copy (English, বাংলা, हिन्दी)
 │   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css               # Tailwind CSS, focus rings & print styles
-│   ├── vite.config.js
+│   │   └── index.css               # Theme tokens, focus rings & print styles
 │   └── package.json
-├── server/
+├── server/                         # Node.js + Express Backend
 │   ├── src/
-│   │   ├── config.js               # Centralized environment configuration
-│   │   ├── fileValidator.js        # Magic number byte header validator (JPEG, PNG, WEBP, PDF)
+│   │   ├── config.js               # Environment configuration loader
+│   │   ├── fileValidator.js        # Magic-byte header validator (JPG/PNG/WEBP/PDF)
+│   │   ├── gemini.js               # Gemini 3.5 Flash Lite structured decoder
 │   │   ├── lruCache.js             # In-memory LRU cache for TTS fallback
-│   │   ├── sampleNotices.js        # Bundled realistic notices (Tax, Bank Scam, Court, Utility, Cert)
-│   │   ├── gemini.js               # Gemini 3.5 Flash Lite multimodal parser & security validator
-│   │   └── server.js               # Express, Helmet, CORS, RateLimiter, in-memory Multer
+│   │   ├── sampleNotices.js        # Bundled offline demo notices
+│   │   └── server.js               # Express server, security middleware & routes
 │   ├── test/
-│   │   └── api.test.js             # Comprehensive server test suite
+│   │   └── api.test.js             # Supertest API test suite
 │   ├── .env.example
 │   └── package.json
-├── package.json
+├── package.json                    # Root scripts for unified dev, build & test
 └── README.md
-```
