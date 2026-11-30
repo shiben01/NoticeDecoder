@@ -19,12 +19,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const PORT = config.port;
+const PORT = parseInt(process.env.PORT, 10) || config.port || 5000;
 
-// Security Headers
+// Security Headers (disable CSP so fonts, media, and video streams load properly)
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: "cross-origin" },
+    contentSecurityPolicy: false,
   })
 );
 
@@ -58,8 +59,8 @@ app.use(
       if (configuredOrigins.includes(normalized)) {
         return callback(null, true);
       }
-      // Allow localhost in non-production environments
-      if (!config.isProduction && isLocalhost(normalized)) {
+      // Allow localhost in all environments (essential for local dev & single-service production on localhost)
+      if (isLocalhost(normalized)) {
         return callback(null, true);
       }
       const corsErr = new Error("CORS origin not allowed");
@@ -488,6 +489,23 @@ app.post("/api/translate", async (req, res, next) => {
   }
 });
 
+// Production static file serving
+if (config.isProduction) {
+  const distPath = path.resolve(__dirname, "../../client/dist");
+  app.use(express.static(distPath));
+  app.get("*", (req, res, next) => {
+    if (req.path.startsWith("/api")) {
+      return next();
+    }
+    res.sendFile(path.resolve(distPath, "index.html"));
+  });
+}
+
+// 404 handler for unmatched API routes
+app.use("/api", (req, res) => {
+  res.status(404).json({ error: "Endpoint not found", code: "NOT_FOUND" });
+});
+
 // Multer, CORS, and General Error Handler
 app.use((err, req, res, next) => {
   if (err.status === 403 || err.message === "CORS origin not allowed") {
@@ -520,27 +538,17 @@ app.use((err, req, res, next) => {
   next();
 });
 
-// Production static file serving
-if (config.isProduction) {
-  const distPath = path.resolve(__dirname, "../../client/dist");
-  app.use(express.static(distPath));
-  app.get("*", (req, res, next) => {
-    if (req.path.startsWith("/api/")) {
-      return next();
-    }
-    res.sendFile(path.resolve(distPath, "index.html"));
-  });
-}
-
-// Server listener (only if executed directly, not when imported in tests)
+// Server listener (only if executed directly as entrypoint, not when imported in tests)
 const isDirectRun =
   process.argv[1] &&
-  (process.argv[1].endsWith("server.js") || process.argv[1].endsWith("server"));
+  (process.argv[1].endsWith("server.js") ||
+    process.argv[1].endsWith("server") ||
+    process.argv[1].includes("server.js"));
 
 if (isDirectRun && process.env.NODE_ENV !== "test") {
   app.listen(PORT, () => {
     console.log(
-      `[NoticeDecoder Server] Running on http://localhost:${PORT} (Demo Mode: ${config.demoMode}, Model: ${config.geminiModel})`
+      `[NoticeDecoder Server] Running on http://localhost:${PORT} (Production: ${config.isProduction}, Demo Mode: ${config.demoMode}, Model: ${config.geminiModel})`
     );
   });
 }

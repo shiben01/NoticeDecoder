@@ -16,7 +16,7 @@ export const config = {
     return process.env.NODE_ENV || "development";
   },
   get isProduction() {
-    return process.env.NODE_ENV === "production";
+    return (process.env.NODE_ENV || "").trim().toLowerCase() === "production";
   },
   get demoMode() {
     return process.env.DEMO_MODE === "true" || !process.env.GEMINI_API_KEY;

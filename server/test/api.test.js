@@ -335,5 +335,11 @@ describe("NoticeDecoder Server Unit Tests", () => {
       assert.match(resHi.body.issuer, /आयकर विभाग/);
       assert.match(resHi.body.simpleSummary, /आयकर विभाग/);
     });
+
+    it("GET /api/nonexistent returns 404 JSON error instead of HTML", async () => {
+      const res = await request(app).get("/api/nonexistent");
+      assert.equal(res.status, 404);
+      assert.equal(res.body.code, "NOT_FOUND");
+    });
   });
 });
