@@ -119,3 +119,12 @@ NoticeDecoder/
 │   └── package.json
 ├── package.json                    # Root scripts for unified dev, build & test
 └── README.md
+
+
+## Platform & Roadmap Status
+
+**NoticeDecoder** is currently available as a **Web UI application** (accessible in desktop and mobile browsers, including the live deployment at `https://noticedecoder-m7uz.onrender.com`).
+
+- **Current Release (Web UI):** Built and deployed as a responsive web application supporting document upload/scanning, plain-language notice explanations, and multilingual read-aloud across English, Hindi, and Bengali.
+- **Native Android App:** We have **not** created a standalone mobile Android application yet. Mobile access currently runs through mobile web browsers.
+- **Future Plans:** In a future update, we plan to build a dedicated native **Android application** and release it on the **Google Play Store**.
