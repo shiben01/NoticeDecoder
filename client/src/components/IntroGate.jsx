@@ -3,12 +3,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 const FADE_MS = 600;
 
 /**
- * Plays the NoticeDecoder intro video full screen before the app is shown.
+ * Plays the NoticeDecoder intro video with responsive viewport bounds before the app is shown.
  * - Strict requirement: sound is always on (muted = false, volume = 1.0).
  * - No sound toggle button is displayed during the intro.
  * - Immediately loads and synchronizes audio when playback starts.
  * - If browser blocks unmuted playback on fresh tabs without interaction, it starts playing muted
  *   and instantly restores sound from currentTime 0 upon the very first user touch/click/keypress anywhere.
+ * - Sizing: Clamped cleanly to viewport with responsive max-width (max-w-4xl) and max-height (max-h-[75dvh])
+ *   with object-contain and aspect-video to prevent oversized rendering or clipping on Android "Desktop site" mode.
  * - Transitions cleanly into the main app on onEnded, Skip, or Escape.
  */
 export default function IntroGate({
@@ -142,25 +144,82 @@ export default function IntroGate({
         <div
           role="dialog"
           aria-label="NoticeDecoder intro"
+          className="fixed inset-0 z-[9999] bg-[#070b19] flex flex-col items-center justify-center p-3 sm:p-5 md:p-8 overflow-hidden select-none"
           style={{
-            position: 'fixed', inset: 0, zIndex: 9999, background: '#070b19',
-            opacity: phase === 'fading' ? 0 : 1, transition: `opacity ${FADE_MS}ms ease`,
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            background: '#070b19',
+            opacity: phase === 'fading' ? 0 : 1,
+            transition: `opacity ${FADE_MS}ms ease`,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 'max(12px, 2vmin)',
+            overflowX: 'hidden',
+            overflowY: 'hidden',
+            boxSizing: 'border-box',
           }}
         >
-          <video
-            ref={videoRef}
-            src={src}
-            poster={poster}
-            autoPlay
-            playsInline
-            preload="auto"
-            onEnded={finish}
-            onError={finish}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', background: '#070b19' }}
-          />
+          {/* Responsive viewport-constrained container */}
+          <div
+            className="relative w-full max-w-4xl max-h-[75dvh] aspect-video flex items-center justify-center rounded-2xl overflow-hidden shadow-2xl bg-black/60 border border-sky-500/20"
+            style={{
+              position: 'relative',
+              width: '100%',
+              maxWidth: '56rem',
+              maxHeight: '75dvh',
+              aspectRatio: '16 / 9',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: '16px',
+              overflow: 'hidden',
+              boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.75), 0 0 35px rgba(56, 189, 248, 0.15)',
+              border: '1px solid rgba(56, 189, 248, 0.25)',
+              background: '#070b19',
+              boxSizing: 'border-box',
+            }}
+          >
+            <video
+              ref={videoRef}
+              src={src}
+              poster={poster}
+              autoPlay
+              playsInline
+              preload="auto"
+              onEnded={finish}
+              onError={finish}
+              className="w-full h-full max-h-[75dvh] object-contain bg-[#070b19] rounded-2xl block"
+              style={{
+                width: '100%',
+                height: '100%',
+                maxHeight: '75dvh',
+                objectFit: 'contain',
+                background: '#070b19',
+                display: 'block',
+              }}
+            />
+          </div>
 
-          <div style={{ position: 'absolute', right: 20, bottom: 20, display: 'flex', gap: 10 }}>
-            <button type="button" onClick={finish} aria-label="Skip intro" style={btn}>
+          {/* Controls: Skip Button */}
+          <div
+            style={{
+              position: 'absolute',
+              right: 'max(16px, 2.5vw)',
+              bottom: 'max(16px, 2.5vh)',
+              display: 'flex',
+              gap: 10,
+              zIndex: 10,
+            }}
+          >
+            <button
+              type="button"
+              onClick={finish}
+              aria-label="Skip intro"
+              style={btn}
+            >
               Skip
             </button>
           </div>
