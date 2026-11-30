@@ -191,13 +191,43 @@ export default function App() {
         return;
       }
 
-      const data = await res.json();
+      let data = null;
+      const contentType = res.headers?.get
+        ? res.headers.get("content-type") || ""
+        : "application/json";
+      if (contentType.includes("application/json")) {
+        try {
+          data = await res.json();
+        } catch {
+          data = null;
+        }
+      } else {
+        try {
+          const rawText = await res.text();
+          data = JSON.parse(rawText);
+        } catch {
+          data = null;
+        }
+      }
 
       if (!isCurrent()) return;
 
       if (!res.ok) {
+        const errorMsg =
+          data?.error ||
+          (res.status === 504 || res.status === 408
+            ? "The analysis timed out. The document might be dense or the network is slow. Please try again."
+            : res.status === 413
+            ? "File is too large for processing. Please select a document under 8 MB."
+            : res.status === 503
+            ? data?.error || "Notice analysis is temporarily unavailable. Please try again."
+            : "Decoding failed. Please verify your file or try again.");
+        throw new Error(errorMsg);
+      }
+
+      if (!data) {
         throw new Error(
-          data.error || "Decoding failed. Please verify your file or try again."
+          "Unable to read server response. Please verify your document or try again."
         );
       }
 
@@ -217,10 +247,14 @@ export default function App() {
         return;
       }
       console.error("Decode error:", err);
-      noticeInput.setError(
+      let userMsg =
         err.message ||
-          "An unexpected error occurred while analyzing the notice."
-      );
+        "An unexpected error occurred while analyzing the notice.";
+      if (err.name === "TypeError" && /fetch/i.test(err.message)) {
+        userMsg =
+          "Could not connect to the analysis server. Please check your internet connection or verify the server is running.";
+      }
+      noticeInput.setError(userMsg);
     } finally {
       if (isCurrent()) {
         setLoading(false);

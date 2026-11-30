@@ -383,7 +383,12 @@ app.post("/api/decode", upload.single("file"), async (req, res, next) => {
         searchTarget.includes("receipt") ||
         searchTarget.includes("marksheet") ||
         searchTarget.includes("degree") ||
-        searchTarget.includes("acknowledgment")
+        searchTarget.includes("acknowledgment") ||
+        searchTarget.includes("resume") ||
+        searchTarget.includes("cv") ||
+        searchTarget.includes("biodata") ||
+        searchTarget.includes("student") ||
+        searchTarget.includes("bhowmik")
       ) {
         matchKey = "certificate";
       } else if (

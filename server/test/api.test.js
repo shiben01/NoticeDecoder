@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import request from "supertest";
 import app from "../src/server.js";
-import { validateNoticeResponse } from "../src/gemini.js";
+import { validateNoticeResponse, extractAndParseJson } from "../src/gemini.js";
 
 describe("NoticeDecoder Server Unit Tests", () => {
   describe("Schema and JSON Validation (Fail Closed)", () => {
@@ -148,6 +148,50 @@ describe("NoticeDecoder Server Unit Tests", () => {
       assert.equal(validated.qa.length, 3);
       assert.equal(validated.urgency, "No Action Required");
       assert.equal(validated.deadline, null);
+    });
+
+    it("extractAndParseJson extracts JSON when preceded by conversational preambles like 'The page contains...'", () => {
+      const rawResponse = `The page contains a student resume for Shiben Bhowmik. Here is the structured JSON output:
+\`\`\`json
+{
+  "verdict": "genuine",
+  "urgency": "No Action Required",
+  "issuer": "Shiben Bhowmik",
+  "noticeTitle": "Resume / CV",
+  "simpleSummary": "Curriculum Vitae for Shiben Bhowmik."
+}
+\`\`\`
+Hope this helps!`;
+
+      const parsed = extractAndParseJson(rawResponse, "en");
+      assert.equal(parsed.verdict, "genuine");
+      assert.equal(parsed.urgency, "No Action Required");
+      assert.equal(parsed.issuer, "Shiben Bhowmik");
+    });
+
+    it("extractAndParseJson extracts outermost JSON without markdown code fences", () => {
+      const rawResponse = `Here is the analysis: {"verdict": "genuine", "urgency": "No Action Required", "simpleSummary": "Document"} - completed.`;
+      const parsed = extractAndParseJson(rawResponse, "en");
+      assert.equal(parsed.verdict, "genuine");
+      assert.equal(parsed.simpleSummary, "Document");
+    });
+
+    it("extractAndParseJson safely constructs benign response for non-JSON conversational text without throwing SyntaxError", () => {
+      const conversationalPreamble = `The page contains a student resume for Shiben Bhowmik, studying Information Technology at JIS College of Engineering. It details Android and Web development internships, technical skills in Python and UI/UX, and provides contact information. This is a personal career document, not a legal or government notice.`;
+
+      // Must NOT throw "SyntaxError: Unexpected token 'T', The page c... is not a valid JSON"
+      const parsed = extractAndParseJson(conversationalPreamble, "en");
+      assert.equal(parsed.verdict, "genuine");
+      assert.equal(parsed.urgency, "No Action Required");
+      assert.equal(parsed.deadline, null);
+      assert.equal(parsed.daysRemaining, null);
+      assert.match(parsed.simpleSummary, /Shiben Bhowmik/);
+      assert.equal(parsed.qa.length, 3);
+      assert.equal(parsed.scamReporting, null);
+
+      const validated = validateNoticeResponse(parsed);
+      assert.equal(validated.verdict, "genuine");
+      assert.equal(validated.urgency, "No Action Required");
     });
   });
 
@@ -301,6 +345,18 @@ describe("NoticeDecoder Server Unit Tests", () => {
 
       assert.equal(res.status, 400);
       assert.match(res.body.error, /Unsupported file type/i);
+    });
+
+    it("POST /api/decode classifies resume / CV document as genuine with No Action Required in Demo Mode", async () => {
+      const res = await request(app).post("/api/decode").send({
+        text: "SHIBEN BHOWMIK STUDENT JIS College of Engineering Resume Curriculum Vitae",
+        lang: "en",
+      });
+
+      assert.equal(res.status, 200);
+      assert.equal(res.body.verdict, "genuine");
+      assert.equal(res.body.urgency, "No Action Required");
+      assert.equal(res.body.deadline, null);
     });
 
     it("POST /api/decode processes sample notice in Demo Mode", async () => {
