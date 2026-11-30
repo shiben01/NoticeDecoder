@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior: none;
+  }
+
+  /* Global visible focus indicator for keyboard navigation */
+  *:focus-visible {
+    outline: 2px solid #38bdf8 !important;
+    outline-offset: 2px !important;
+  }
+
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Material Symbols alignment helper */
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  vertical-align: middle;
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+  header,
+  footer,
+  #input-section,
+  #nav-bar,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding-top: 0 !important;
+    background: transparent !important;
+  }
+  #result-section {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-clean {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-clean * {
+    color: #0f172a !important;
+    text-shadow: none !important;
+  }
+  .print-clean .text-cyan-300,
+  .print-clean .text-sky-300,
+  .print-clean .text-cyan-200 {
+    color: #1e3a8a !important;
+    font-weight: bold !important;
+  }
+  .print-clean .bg-gradient-to-r,
+  .print-clean .bg-gradient-to-br {
+    background: #f1f5f9 !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
