@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
+import { materializeNoticeFile } from "../utils/fileUtils.js";
 
 export default function UploadPanel({
   noticeInput,
@@ -8,6 +9,7 @@ export default function UploadPanel({
   t,
 }) {
   const [isDragging, setIsDragging] = useState(false);
+  const [isLocalReading, setIsLocalReading] = useState(false);
   const fileInputRef = useRef(null);
 
   // Register the file input element with noticeInput to ensure value can be reset
@@ -22,17 +24,52 @@ export default function UploadPanel({
     };
   }, [noticeInput]);
 
+  const isReadingFile = noticeInput?.isReadingFile || isLocalReading;
   const currentFile = noticeInput ? noticeInput.file : legacySelectedFile;
   const currentPreviewUrl = noticeInput ? noticeInput.previewUrl : null;
 
-  const handleSelectFile = (file) => {
-    if (!file) return;
-    if (noticeInput) {
-      noticeInput.setUploadFile(file);
+  const handleSelectFile = async (rawFile) => {
+    if (!rawFile) return;
+
+    // Detect if file comes from cloud storage (Google Drive SAF) with empty/generic MIME or 0 initial size
+    const isCloudOrGeneric =
+      !rawFile.type ||
+      rawFile.type === "application/octet-stream" ||
+      rawFile.type === "binary/octet-stream" ||
+      rawFile.type === "application/download" ||
+      rawFile.type === "application/x-download" ||
+      rawFile.size === 0;
+
+    if (isCloudOrGeneric) {
+      if (noticeInput?.materializeAndSetFile) {
+        await noticeInput.materializeAndSetFile(rawFile);
+        return;
+      }
+      setIsLocalReading(true);
+      try {
+        const materialized = await materializeNoticeFile(rawFile);
+        if (noticeInput?.setUploadFile) {
+          noticeInput.setUploadFile(materialized);
+        } else if (typeof legacyValidateAndSetFile === "function") {
+          legacyValidateAndSetFile(materialized);
+        } else if (typeof legacySetSelectedFile === "function") {
+          legacySetSelectedFile(materialized);
+        }
+      } catch (err) {
+        noticeInput?.setError?.(err.message);
+      } finally {
+        setIsLocalReading(false);
+      }
+      return;
+    }
+
+    // Standard local file with valid MIME and size: set synchronously
+    if (noticeInput?.setUploadFile) {
+      noticeInput.setUploadFile(rawFile);
     } else if (typeof legacyValidateAndSetFile === "function") {
-      legacyValidateAndSetFile(file);
+      legacyValidateAndSetFile(rawFile);
     } else if (typeof legacySetSelectedFile === "function") {
-      legacySetSelectedFile(file);
+      legacySetSelectedFile(rawFile);
     }
   };
 
@@ -122,7 +159,27 @@ export default function UploadPanel({
         <div className="absolute bottom-3 left-3 w-4 h-4 rounded-bl border-b-2 border-l-2 border-sky-400 pointer-events-none"></div>
         <div className="absolute bottom-3 right-3 w-4 h-4 rounded-br border-b-2 border-r-2 border-sky-400 pointer-events-none"></div>
 
-        {currentFile ? (
+        {isReadingFile ? (
+          <div
+            className="flex flex-col items-center justify-center space-y-3 py-6"
+            role="status"
+            aria-live="polite"
+          >
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-500/25 to-blue-700/35 border border-sky-400/40 text-cyan-300 flex items-center justify-center shadow-[0_0_25px_rgba(56,189,248,0.25)]">
+              <span className="material-symbols-outlined text-[32px] text-sky-400 animate-spin">
+                sync
+              </span>
+            </div>
+            <div>
+              <span className="font-label-md text-white font-bold block">
+                Reading cloud document...
+              </span>
+              <span className="text-xs text-sky-300">
+                Resolving file from Google Drive / Cloud Storage
+              </span>
+            </div>
+          </div>
+        ) : currentFile ? (
           <div className="space-y-4 max-w-md w-full">
             {isPdf ? (
               <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-rose-500/25 to-red-700/35 border border-rose-400/40 text-rose-300 flex items-center justify-center shadow-[0_0_20px_rgba(244,63,94,0.3)]">

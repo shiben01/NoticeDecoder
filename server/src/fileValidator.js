@@ -1,8 +1,9 @@
 /**
  * Validates real file types using magic numbers (first bytes).
  * Supports JPEG, PNG, WEBP, and PDF.
+ * Accepts optional originalname and mimetype for cloud upload normalization.
  */
-export function detectFileType(buffer) {
+export function detectFileType(buffer, originalname = "", mimetype = "") {
   if (!buffer || !Buffer.isBuffer(buffer) || buffer.length < 4) {
     return null;
   }

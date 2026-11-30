@@ -148,8 +148,8 @@ const upload = multer({
       return cb(null, true);
     }
 
-    // 3. Any file with .pdf extension uploaded from mobile
-    if (filename.endsWith(".pdf")) {
+    // 3. Any file with an allowed extension (.pdf, .png, .jpg, .jpeg, .webp) from cloud/mobile pickers
+    if (hasAllowedExtension) {
       return cb(null, true);
     }
 
@@ -356,9 +356,17 @@ app.post("/api/decode", upload.single("file"), async (req, res, next) => {
       });
     }
 
-    // Verify real file type using magic numbers
+    // Verify real file type and non-empty buffer for cloud / Drive uploads
     if (file) {
-      const detectedMime = detectFileType(file.buffer);
+      if (!file.buffer || file.buffer.length === 0) {
+        return res.status(400).json({
+          error:
+            "Uploaded file is empty (0 bytes). If uploading from Google Drive or cloud storage, please ensure the file is completely downloaded to your device and try again.",
+          code: "EMPTY_FILE",
+        });
+      }
+
+      const detectedMime = detectFileType(file.buffer, file.originalname, file.mimetype);
       if (!detectedMime) {
         return res.status(400).json({
           error:

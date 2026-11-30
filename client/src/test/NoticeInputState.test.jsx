@@ -4,6 +4,7 @@ import { render, screen, fireEvent, renderHook, act, waitFor } from "@testing-li
 import App from "../App";
 import UploadPanel from "../components/UploadPanel";
 import { useNoticeInput } from "../hooks/useNoticeInput";
+import { inferMimeType, materializeNoticeFile } from "../utils/fileUtils";
 import { TRANSLATIONS } from "../translations";
 
 const t = TRANSLATIONS.en;
@@ -439,5 +440,58 @@ describe("NoticeDecoder Tab Switching & State Isolation Integration Tests", () =
     expect(
       await screen.findByText(/Unsupported file type. Please upload a JPG, PNG, WEBP, or PDF notice./i)
     ).toBeInTheDocument();
+  });
+
+  describe("Android Google Drive / Cloud Document Provider Quirks", () => {
+    it("inferMimeType infers canonical MIME types from extension when type is empty or generic octet-stream", () => {
+      expect(inferMimeType({ name: "notice.pdf", type: "" })).toBe("application/pdf");
+      expect(inferMimeType({ name: "scanned.PDF", type: "application/octet-stream" })).toBe("application/pdf");
+      expect(inferMimeType({ name: "evidence.png", type: "" })).toBe("image/png");
+      expect(inferMimeType({ name: "photo.jpg", type: "application/octet-stream" })).toBe("image/jpeg");
+      expect(inferMimeType({ name: "photo.jpeg", type: "" })).toBe("image/jpeg");
+      expect(inferMimeType({ name: "doc.webp", type: "binary/octet-stream" })).toBe("image/webp");
+      expect(inferMimeType({ name: "arbitrary.pdf", type: "application/x-pdf" })).toBe("application/pdf");
+    });
+
+    it("materializeNoticeFile resolves cloud streams with missing MIME and missing lastModified", async () => {
+      const drivePdf = new File(["%PDF-1.5 cloud stream content"], "google_drive_notice.pdf", {
+        type: "",
+      });
+      // simulate missing lastModified
+      Object.defineProperty(drivePdf, "lastModified", { value: 0 });
+
+      const materialized = await materializeNoticeFile(drivePdf);
+      expect(materialized.name).toBe("google_drive_notice.pdf");
+      expect(materialized.type).toBe("application/pdf");
+      expect(materialized.size).toBeGreaterThan(0);
+      expect(materialized.lastModified).toBeGreaterThan(0);
+    });
+
+    it("materializeNoticeFile rejects empty (0-byte) streams with a helpful message", async () => {
+      const emptyDriveFile = new File([], "empty_drive.pdf", { type: "" });
+      await expect(materializeNoticeFile(emptyDriveFile)).rejects.toThrow(
+        /empty \(0 bytes\).*Google Drive/i
+      );
+    });
+
+    it("UploadPanel and useNoticeInput handle Google Drive file selection with loading state and materialization", async () => {
+      const { result } = renderHook(() => useNoticeInput());
+
+      const driveFile = new File(["%PDF-1.4 tax notice bytes"], "drive_tax_record.pdf", {
+        type: "application/octet-stream",
+      });
+
+      let success;
+      await act(async () => {
+        success = await result.current.materializeAndSetFile(driveFile);
+      });
+
+      expect(success).toBe(true);
+      expect(result.current.file).toBeTruthy();
+      expect(result.current.file.name).toBe("drive_tax_record.pdf");
+      expect(result.current.file.type).toBe("application/pdf");
+      expect(result.current.isReadingFile).toBe(false);
+      expect(result.current.error).toBeNull();
+    });
   });
 });

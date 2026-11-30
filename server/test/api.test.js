@@ -347,6 +347,35 @@ Hope this helps!`;
       assert.match(res.body.error, /Unsupported file type/i);
     });
 
+    it("POST /api/decode safely rejects empty (0-byte) cloud files with EMPTY_FILE code and Drive help", async () => {
+      const emptyBuffer = Buffer.alloc(0);
+      const res = await request(app)
+        .post("/api/decode")
+        .attach("file", emptyBuffer, {
+          filename: "empty_cloud_notice.pdf",
+          contentType: "application/pdf",
+        });
+
+      assert.equal(res.status, 400);
+      assert.equal(res.body.code, "EMPTY_FILE");
+      assert.match(res.body.error, /empty \(0 bytes\).*Google Drive/i);
+    });
+
+    it("POST /api/decode accepts valid PNG uploaded from Google Drive with generic application/octet-stream MIME", async () => {
+      const validPng = Buffer.from([
+        0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00,
+      ]);
+      const res = await request(app)
+        .post("/api/decode")
+        .attach("file", validPng, {
+          filename: "drive_receipt.png",
+          contentType: "application/octet-stream",
+        });
+
+      assert.equal(res.status, 200);
+      assert.equal(res.body._demo, true);
+    });
+
     it("POST /api/decode classifies resume / CV document as genuine with No Action Required in Demo Mode", async () => {
       const res = await request(app).post("/api/decode").send({
         text: "SHIBEN BHOWMIK STUDENT JIS College of Engineering Resume Curriculum Vitae",

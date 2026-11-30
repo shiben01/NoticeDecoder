@@ -1,34 +1,12 @@
 import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import {
+  inferMimeType,
+  isValidNoticeFile,
+  materializeNoticeFile,
+  MAX_FILE_SIZE_BYTES,
+} from "../utils/fileUtils.js";
 
-const ALLOWED_MIME_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/jpg",
-  "image/pjpeg",
-  "image/x-png",
-  "application/pdf",
-  "application/x-pdf",
-  "application/acrobat",
-  "applications/vnd.pdf",
-  "text/pdf",
-];
-const ALLOWED_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png", ".webp"];
-const MAX_FILE_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB
-
-function isValidNoticeFile(file) {
-  if (!file) return false;
-  const type = (file.type || "").toLowerCase().trim();
-  const name = (file.name || "").toLowerCase().trim();
-
-  // 1. Direct allowed MIME types
-  if (type && ALLOWED_MIME_TYPES.includes(type)) return true;
-
-  // 2. Mobile browsers & pickers that report application/octet-stream, binary, or blank
-  if (ALLOWED_EXTENSIONS.some((ext) => name.endsWith(ext))) return true;
-
-  return false;
-}
+export { isValidNoticeFile, inferMimeType };
 
 export function useNoticeInput(options = {}) {
   const { onReset, initialMode = "upload" } = options;
@@ -38,6 +16,7 @@ export function useNoticeInput(options = {}) {
   const [text, setTextState] = useState("");
   const [previewUrl, setPreviewUrlState] = useState(null);
   const [error, setErrorState] = useState(null);
+  const [isReadingFile, setIsReadingFile] = useState(false);
 
   const previewUrlRef = useRef(null);
   const fileInputsRef = useRef(new Set());
@@ -150,8 +129,9 @@ export function useNoticeInput(options = {}) {
       }
     });
 
-    // 4. Clear errors
+    // 4. Clear errors and reading state
     setErrorState(null);
+    setIsReadingFile(false);
 
     // 5. Abort in-flight decode requests
     abortInFlight();
@@ -177,7 +157,7 @@ export function useNoticeInput(options = {}) {
     [mode, resetInput]
   );
 
-  // Set file for upload (validates type and size; rejected file does not leave old file)
+  // Set file for upload (normalizes type and size; rejected file does not leave old file)
   const setUploadFile = useCallback(
     (newFile) => {
       // First remove previous file and preview
@@ -197,20 +177,46 @@ export function useNoticeInput(options = {}) {
         return false;
       }
 
+      // Check file size (only if size is already materialized/known > 0)
       if (newFile.size > MAX_FILE_SIZE_BYTES) {
         setErrorState("File is too large. Please select a notice under 8 MB.");
         return false;
       }
 
-      setFileState(newFile);
+      const inferredMime = inferMimeType(newFile);
+      const name = (newFile.name || "").toLowerCase().trim();
+
+      // Normalize MIME type if raw type was generic/empty
+      let effectiveFile = newFile;
+      if (
+        (!newFile.type ||
+          newFile.type === "application/octet-stream" ||
+          newFile.type === "binary/octet-stream") &&
+        inferredMime &&
+        typeof File !== "undefined"
+      ) {
+        try {
+          effectiveFile = new File([newFile], newFile.name || "document.pdf", {
+            type: inferredMime,
+            lastModified:
+              newFile.lastModified && newFile.lastModified > 0
+                ? newFile.lastModified
+                : Date.now(),
+          });
+        } catch {
+          effectiveFile = newFile;
+        }
+      }
+
+      setFileState(effectiveFile);
 
       const isImg =
-        newFile.type?.startsWith("image/") ||
-        /\.(jpe?g|png|webp)$/i.test(newFile.name || "");
+        inferredMime.startsWith("image/") ||
+        /\.(jpe?g|png|webp)$/i.test(name);
 
       if (isImg) {
         try {
-          const url = URL.createObjectURL(newFile);
+          const url = URL.createObjectURL(effectiveFile);
           previewUrlRef.current = url;
           setPreviewUrlState(url);
         } catch (err) {
@@ -221,6 +227,43 @@ export function useNoticeInput(options = {}) {
       return true;
     },
     [revokeCurrentPreview]
+  );
+
+  // Materializes a cloud-backed file (e.g. from Google Drive SAF provider) before setting state
+  const materializeAndSetFile = useCallback(
+    async (rawFile) => {
+      if (!rawFile) return false;
+
+      // Quick pre-check on extension/MIME before attempting download
+      if (!isValidNoticeFile(rawFile)) {
+        setErrorState(
+          "Unsupported file type. Please upload a JPG, PNG, WEBP, or PDF notice."
+        );
+        return false;
+      }
+
+      setIsReadingFile(true);
+      setErrorState(null);
+
+      try {
+        const materialized = await materializeNoticeFile(rawFile);
+        const success = setUploadFile(materialized);
+        setIsReadingFile(false);
+        return success;
+      } catch (err) {
+        console.error("[useNoticeInput] Failed to materialize cloud file:", err);
+        setIsReadingFile(false);
+        const errorMsg =
+          err.code === "EMPTY_FILE"
+            ? err.message
+            : err.code === "TIMEOUT"
+            ? err.message
+            : "Could not read the selected cloud file. If using Google Drive, please check your network connection or download the file to your device first.";
+        setErrorState(errorMsg);
+        return false;
+      }
+    },
+    [setUploadFile]
   );
 
   // Set camera photo
@@ -334,7 +377,9 @@ export function useNoticeInput(options = {}) {
     previewUrl,
     error,
     hasInput,
+    isReadingFile,
     setUploadFile,
+    materializeAndSetFile,
     setCameraPhoto,
     clearCapture,
     removeFile,
