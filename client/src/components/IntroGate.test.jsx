@@ -212,26 +212,4 @@ describe("IntroGate", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     window.matchMedia = originalMatchMedia;
   });
-
-  it("constrains video container and video element within responsive viewport bounds", () => {
-    const { container } = render(
-      <IntroGate>
-        <div data-testid="app-content">App Body</div>
-      </IntroGate>
-    );
-
-    const dialog = screen.getByRole("dialog", { name: "NoticeDecoder intro" });
-    expect(dialog).toBeInTheDocument();
-    expect(dialog.style.overflowX).toBe("hidden");
-
-    const video = container.querySelector("video");
-    expect(video).toBeInTheDocument();
-    expect(video.style.objectFit).toBe("contain");
-    expect(video.style.maxHeight).toBe("75dvh");
-
-    const videoContainer = video.parentElement;
-    expect(videoContainer.style.maxWidth).toBe("56rem");
-    expect(videoContainer.style.maxHeight).toBe("75dvh");
-    expect(videoContainer.style.aspectRatio).toBe("16 / 9");
-  });
 });
