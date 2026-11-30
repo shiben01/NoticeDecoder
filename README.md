@@ -31,6 +31,8 @@ Official government, legal, financial, and institutional notices in India are of
 4. **What steps to take next**, complete with deadline countdowns, `.ics` calendar reminders, and spoken audio readouts.
 
 ---
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_NoticeDecoder-2563EB?style=for-the-badge&logo=render&logoColor=white)](https://noticedecoder-m7uz.onrender.com)
+> The demo runs on a free plan, so the first visit after a break may take about a minute to wake up.
 
 ## ✨ Core Capabilities
 
