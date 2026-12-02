@@ -1,0 +1,196 @@
+{
+  "id": "tax",
+  "title": "Tax Notice (Sec 143/1)",
+  "label": "Tax Notice (Sec 143/1)",
+  "issuer": "Income Tax Department (India)",
+  "noticeTitle": "Tax Assessment Mismatch Notice • Assessment Year 2024-25",
+  "referenceNumber": "DIN: #ITD-2024-88392K",
+  "noticeType": "Intimation u/s 143(1)",
+  "sampleText": "INCOME TAX DEPARTMENT\nGOVERNMENT OF INDIA\nCENTRALIZED PROCESSING CENTRE, BENGALURU\nNOTICE OF INTIMATION UNDER SECTION 143(1) OF THE INCOME TAX ACT, 1961\n\nDate of Issue: 09/10/2024\nDIN: #ITD-2024-88392K\nPAN: ABCDE1234F\nAssessment Year: 2024-25\n\nTo:\nShri / Smt. Citizen\nFlat 402, Green Valley Apartments, New Delhi - 110001\n\nSubject: Intimation regarding discrepancy between Income Tax Return filed and Annual Information Statement (AIS) for AY 2024-25.\n\nMadam / Sir,\nWhereas on computerised verification of the return of income filed by you for AY 2024-25 under section 139 of the Income Tax Act, 1961, an apparent discrepancy in Schedule OS (Income from Other Sources) under sub-clause 4(b) has been identified.\n\n1. Gross interest income reported in your e-filed return: ₹10,000/-\n2. Total interest credited by scheduled commercial banks as per AIS / Form 26AS: ₹38,500/-\n3. Net unexplained differential: ₹28,500/-\n4. Proposed additional tax liability computed: ₹3,420/- (including health & education cess)\n\nYou are hereby requisitioned to submit online concurrence or disagreement under clause (a) of sub-section (1) of section 143 within 15 days of service of this notice (on or before 24/10/2024) through the e-filing portal (eportal.incometax.gov.in). Failure to respond will result in automated adjustment and demand notice u/s 156.",
+  "data": {
+    "en": {
+      "verdict": "action",
+      "urgency": "Urgent Action Required",
+      "issuer": "Income Tax Department (India)",
+      "noticeTitle": "Tax Assessment Mismatch Notice • Assessment Year 2024-25",
+      "referenceNumber": "DIN: #ITD-2024-88392K",
+      "noticeType": "Intimation u/s 143(1)",
+      "deadline": "2024-10-24",
+      "amount": "₹28,500 mismatch (Net tax payable: ₹3,420)",
+      "redFlags": [],
+      "simpleSummary": "The Tax Department reviewed your tax return using their automated central computers. They noticed a ₹28,500 mismatch between the interest income reported by your bank and what you entered in your return. Good News: This is not a penalty, tax audit, or legal fine yet. It is simply an invitation to confirm or fix the difference.",
+      "qa": [
+        {
+          "question": "1. What triggered this notice?",
+          "answer": "Your employer correctly filed your salary TDS, but your savings accounts accrued ₹28,500 in combined annual interest. Under Indian Tax law, savings interest above ₹10,000 must be entered under 'Income from Other Sources'."
+        },
+        {
+          "question": "2. Do you need to panic?",
+          "answer": "Absolutely not. Form 143(1) is sent automatically to over 4.2 million citizens annually. You do not need to visit a tax office or hire an expensive attorney unless you strongly dispute the bank data."
+        },
+        {
+          "question": "3. What is the financial bottom line?",
+          "answer": "If you accept the mismatch, the calculated net tax difference is ₹3,420 (tax on remaining interest). If paid or responded to before October 24, there are zero additional penalty charges."
+        }
+      ],
+      "originalClause": "Whereas on verification of computation filed for AY 2024-25, an apparent discrepancy in Schedule OS under sub-clause 4(b) exceeds statutory threshold as per Rule 12(1)(d). You are hereby requisitioned to submit online concurrence or disagreement under clause (a) of sub-section (1) of section 143 within 15 days.",
+      "plainMeaning": "Your bank reported interest income that was not listed on your tax sheet. Log into the official tax website and click either 'Yes, I agree' to pay the small difference, or 'No, my bank details are correct'.",
+      "steps": [
+        {
+          "title": "Download Form 26AS & AIS",
+          "detail": "Check your Annual Information Statement on the e-filing portal (eportal.incometax.gov.in) to see the exact bank interest figure recorded."
+        },
+        {
+          "title": "Compare with your Passbook interest",
+          "detail": "Confirm if ₹28,500 corresponds to interest credited across your active accounts between April 2023 & March 2024."
+        },
+        {
+          "title": "Submit Online Response",
+          "detail": "Under 'Pending Actions > Response to Outstanding Demand', select either 'Demand is Correct' or 'Disagree with Demand'."
+        }
+      ],
+      "documentsNeeded": ["Form 26AS (Tax Credit)", "Bank Statement (AY 23-24)", "PAN Card Number"],
+      "spokenSummary": "This is an automated tax intimation about a 28,500 rupee bank interest mismatch. It is not a penalty or fine. You have until October 24 to log into the official tax portal and accept or dispute the difference.",
+      "requiredDocuments": [
+        {
+          "documentName": "Form 26AS & Annual Information Statement (AIS)",
+          "reason": "Required to reconcile the exact interest income credited by your banks with your filed return.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Bank Passbook / Interest Certificate",
+          "reason": "Verifies the actual interest payments credited across all your savings accounts during the financial year.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "PAN Card & e-Filing Login Credentials",
+          "reason": "Needed to submit your concurrence or disagreement directly on the official tax portal.",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null
+    },
+    "bn": {
+      "verdict": "action",
+      "issuer": "আয়কর দপ্তর (ভারত সরকার)",
+      "noticeTitle": "আয়কর মূল্যায়ন অমিল নোটিশ • মূল্যায়ন বর্ষ ২০২৪-২৫",
+      "referenceNumber": "DIN: #ITD-2024-88392K",
+      "noticeType": "ধারা ১৪৩(১) অনুযায়ী সূচনা",
+      "deadline": "2024-10-24",
+      "amount": "₹২৮,৫০০ অমিল (প্রদেয় অতিরিক্ত কর: ₹৩,৪২০)",
+      "redFlags": [],
+      "simpleSummary": "আয়কর দপ্তর তাদের স্বয়ংক্রিয় সেন্ট্রাল কম্পিউটারের মাধ্যমে আপনার জমার রিটার্ন পরীক্ষা করেছে। আপনার ব্যাংকের দেওয়া সুদের আয়ের সাথে আপনার জমা দেওয়া তথ্যের ₹২৮,৫০০ টাকার একটি অমিল দেখা গেছে। সুখবর: এটি কোনো জরিমানা বা আইনি অডিট নয়। এটি কেবল তথ্য যাচাই ও সংশোধনের একটি চিঠি।",
+      "qa": [
+        {
+          "question": "১. কেন এই নোটিশ এলো?",
+          "answer": "আপনার বেতন থেকে ঠিকমতো টিডিএস কাটা হলেও সেভিংস অ্যাকাউন্টে আসা ₹২৮,৫০০ টাকার অতিরিক্ত সুদ রিটার্নে উল্লেখ করা হয়নি। নিয়ম অনুযায়ী ₹১০,০০০ টাকার অতিরিক্ত সুদ 'অন্যান্য উৎস থেকে আয়' হিসেবে দেখাতে হয়।"
+        },
+        {
+          "question": "২. এতে কি আতঙ্কিত হওয়ার কিছু আছে?",
+          "answer": "একদমই না। প্রতি বছর লক্ষ লক্ষ করদাতার কাছে এই ধরণের স্বয়ংক্রিয় নোটিশ পাঠানো হয়। কোনো আয়কর অফিসে যাওয়ার দরকার নেই এবং বড় কোনো উকিলও ধরতে হবে না।"
+        },
+        {
+          "question": "৩. মোট কত টাকা দিতে হতে পারে?",
+          "answer": "যদি আপনি ব্যাংকের হিসেব মেনে নেন, তবে অতিরিক্ত করের পরিমাণ মাত্র ₹৩,৪২০ টাকা। ২৪ অক্টোবরের মধ্যে সাড়া দিলে কোনো বাড়তি জরিমানা বা পেনাল্টি লাগবে না।"
+        }
+      ],
+      "originalClause": "Whereas on verification of computation filed for AY 2024-25, an apparent discrepancy in Schedule OS under sub-clause 4(b) exceeds statutory threshold as per Rule 12(1)(d). You are hereby requisitioned to submit online concurrence or disagreement under clause (a) of sub-section (1) of section 143 within 15 days.",
+      "plainMeaning": "আপনার ব্যাংক জানিয়েছিল সুদের টাকা, যা আপনার ট্যাক্স ফাইলে বাদ পড়েছে। সরকারি আয়কর ওয়েবসাইটে লগইন করে 'হ্যাঁ, আমি সম্মত' অথবা 'না, ব্যাংকের তথ্য ভুল' অপশন বেছে নিন।",
+      "steps": [
+        {
+          "title": "Form 26AS এবং AIS ডাউনলোড করুন",
+          "detail": "অফিসিয়াল ই-ফাইলিং পোর্টালে (eportal.incometax.gov.in) লগইন করে বার্ষিক তথ্য বিবরণী দেখে নিন।"
+        },
+        {
+          "title": "ব্যাংক পাসবুকের সাথে মিলিয়ে দেখুন",
+          "detail": "২০২৩ সালের এপ্রিল থেকে ২০২৪ সালের মার্চের মধ্যে অ্যাকাউন্টে জমা হওয়া সুদের হিসাব যাচাই করুন।"
+        },
+        {
+          "title": "অনলাইনে জবাব জমা দিন",
+          "detail": "পোর্টালে গিয়ে 'Pending Actions'-এর অধীনে 'Response to Outstanding Demand' অপশনে আপনার সিদ্ধান্ত জানান।"
+        }
+      ],
+      "documentsNeeded": ["ফর্ম ২৬এএস (Form 26AS)", "ব্যাংক স্টেটমেন্ট", "প্যান কার্ড নম্বর (PAN)"],
+      "spokenSummary": "এটি আয়কর দপ্তরের একটি সাধারণ অমিল সংক্রান্ত নোটিশ। এটি কোনো জরিমানা নয়। ২৪ অক্টোবরের মধ্যে অফিশিয়াল পোর্টালে লগইন করে সুদের হিসেবটি সংশোধন বা নিশ্চিত করুন।",
+      "requiredDocuments": [
+        {
+          "documentName": "ফর্ম 26AS এবং বার্ষিক তথ্য বিবরণী (AIS)",
+          "reason": "আপনার দাখিল করা রিটার্নের সাথে ব্যাংকের সুদের হিসেব সঠিকভাবে মেলানোর জন্য প্রয়োজন।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "ব্যাংক পাসবুক / সুদের প্রশংসাপত্র",
+          "reason": "অর্থবর্ষে আপনার সমস্ত সেভিংস অ্যাকাউন্টে জমা হওয়া প্রকৃত সুদের পরিমাণ যাচাই করে।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "প্যান কার্ড ও ই-ফাইলিং পোর্টাল লগইন",
+          "reason": "অফিসিয়াল আয়কর পোর্টালে আপনার সম্মতি বা আপত্তি সরাসরি জমা দেওয়ার জন্য দরকার।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null
+    },
+    "hi": {
+      "verdict": "action",
+      "issuer": "आयकर विभाग (भारत सरकार)",
+      "noticeTitle": "कर मूल्यांकन विसंगति सूचना • निर्धारण वर्ष 2024-25",
+      "referenceNumber": "DIN: #ITD-2024-88392K",
+      "noticeType": "धारा 143(1) के तहत सूचना",
+      "deadline": "2024-10-24",
+      "amount": "₹28,500 का अंतर (देय अतिरिक्त कर: ₹3,420)",
+      "redFlags": [],
+      "simpleSummary": "आयकर विभाग ने स्वचालित कंप्यूटर प्रणाली के जरिए आपके टैक्स रिटर्न की जांच की है। आपके बैंक द्वारा बताए गए ब्याज और आपके रिटर्न में दर्ज ब्याज में ₹28,500 का अंतर मिला है। राहत की बात: यह कोई जुर्माना या कोर्ट केस नहीं है, सिर्फ अंतर की पुष्टि करने का नोटिस है।",
+      "qa": [
+        {
+          "question": "1. यह नोटिस क्यों आया?",
+          "answer": "आपके वेतन से टीडीएस सही कटा था, लेकिन बचत खाते से मिले ₹28,500 के ब्याज को रिटर्न में नहीं दिखाया गया था। नियमानुसार ₹10,000 से अधिक के ब्याज पर टैक्स की गणना होती है।"
+        },
+        {
+          "question": "2. क्या घबराने की जरूरत है?",
+          "answer": "बिल्कुल नहीं। यह ऑटोमेटेड नोटिस हर साल 40 लाख से अधिक नागरिकों को जाता है। इसके लिए किसी आयकर कार्यालय जाने या वकील करने की आवश्यकता नहीं है।"
+        },
+        {
+          "question": "3. कुल कितना भुगतान करना होगा?",
+          "answer": "यदि आप बैंक का विवरण स्वीकार करते हैं, तो शेष ब्याज पर केवल ₹3,420 का टैक्स बनेगा। 24 अक्टूबर से पहले जवाब देने पर कोई पेनल्टी या पेनल्टी चार्ज नहीं लगेगा।"
+        }
+      ],
+      "originalClause": "Whereas on verification of computation filed for AY 2024-25, an apparent discrepancy in Schedule OS under sub-clause 4(b) exceeds statutory threshold as per Rule 12(1)(d). You are hereby requisitioned to submit online concurrence or disagreement under clause (a) of sub-section (1) of section 143 within 15 days.",
+      "plainMeaning": "आपके बैंक ने जो ब्याज की जानकारी दी, वह आपके टैक्स फॉर्म में दर्ज नहीं थी। आधिकारिक वेबसाइट पर जाकर या तो इसे सही मानकर टैक्स जमा करें या बैंक विवरण को चुनौती दें।",
+      "steps": [
+        {
+          "title": "फॉर्म 26AS व AIS डाउनलोड करें",
+          "detail": "आयकर ई-फाइलिंग पोर्टल (eportal.incometax.gov.in) पर जाकर वार्षिक सूचना विवरण देखें।"
+        },
+        {
+          "title": "बैंक पासबुक से ब्याज का मिलान करें",
+          "detail": "जांचें कि क्या अप्रैल 2023 से मार्च 2024 के बीच सभी खातों में ₹28,500 ब्याज जमा हुआ है।"
+        },
+        {
+          "title": "ऑनलाइन पोर्टल पर जवाब दें",
+          "detail": "'Pending Actions > Response to Outstanding Demand' पर जाकर 'सहमति' या 'असहमति' चुनें।"
+        }
+      ],
+      "documentsNeeded": ["फॉर्म 26AS (टैक्स क्रेडिट)", "बैंक खाता विवरण (पासबुक)", "पैन कार्ड नंबर"],
+      "spokenSummary": "यह आयकर विभाग की ब्याज संबंधी एक सामान्य सूचना है। यह कोई जुर्माना नहीं है। चौबीस अक्टूबर से पहले आधिकारिक पोर्टल पर जाकर इसे स्वीकार करें या जवाब दें।",
+      "requiredDocuments": [
+        {
+          "documentName": "फॉर्म 26AS और वार्षिक सूचना विवरण (AIS)",
+          "reason": "आपके दाखिल रिटर्न और बैंक द्वारा दर्ज ब्याज में अंतर का सही मिलान करने के लिए आवश्यक।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "बैंक पासबुक / ब्याज प्रमाण पत्र",
+          "reason": "वित्तीय वर्ष में आपके सभी बचत खातों में जमा हुए कुल वास्तविक ब्याज की पुष्टि करता है।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "पैन कार्ड व ई-फाइलिंग पोर्टल विवरण",
+          "reason": "आयकर पोर्टल पर सीधे अपनी सहमति या आपत्ति दर्ज करने के लिए आवश्यक।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "id": "court",
+  "title": "Civil Court Summons",
+  "label": "Civil Court Summons",
+  "issuer": "Court of District & Sessions Judge (Civil Division)",
+  "noticeTitle": "Summons for Appearance in Civil Suit (O.S. No. 412 of 2024)",
+  "referenceNumber": "CNR: DLCT01-004521-2024",
+  "noticeType": "Judicial Summons under Order V, Rule 1 CPC",
+  "sampleText": "IN THE COURT OF THE DISTRICT & SESSIONS JUDGE, PATIALA HOUSE COURTS, NEW DELHI\nCIVIL DIVISION - COURT ROOM NO. 14\nCNR NO: DLCT01-004521-2024\nCIVIL SUIT NO: O.S. 412 OF 2024\n\nIn the matter of:\nM/s Apex Housing Finance Ltd. ... Plaintiff\nVersus\nSh. Rakesh Kumar & Anr. ... Defendants\n\nSUMMONS FOR APPEARANCE OF DEFENDANT\n(Under Order V, Rules 1 and 5 of the Code of Civil Procedure, 1908)\n\nTo:\nDefendant No. 1: Sh. Rakesh Kumar\nResiding at: D-14, Sector 7, Dwarka, New Delhi\n\nWHEREAS the Plaintiff has instituted a suit against you for recovery of outstanding loan sum of ₹4,22,500/- together with pendente lite interest;\n\nYou are hereby summoned to appear in this Court in person or by a recognized Pleader duly instructed and able to answer all material questions relating to the suit on the 18th day of December, 2024 at 10:30 AM in the forenoon.\n\nTake notice that in default of your appearance on the day before mentioned, the suit will be heard and determined ex-parte in your absence.\n\nYou are also directed to produce on the said day all documents in your possession or power upon which you intend to rely in support of your written statement.\n\nGiven under my hand and the seal of the Court, this 14th day of November, 2024.\nBy Order of the Court,\nSheristadar / Registrar",
+  "data": {
+    "en": {
+      "verdict": "action",
+      "issuer": "District & Sessions Court (Civil Division)",
+      "noticeTitle": "Summons for Appearance in Civil Suit (O.S. No. 412 of 2024)",
+      "referenceNumber": "CNR: DLCT01-004521-2024",
+      "noticeType": "Judicial Summons under Order V CPC",
+      "deadline": "2024-12-18",
+      "amount": "₹4,22,500 (Loan Recovery Claim)",
+      "redFlags": [],
+      "simpleSummary": "This is a genuine legal court summons regarding a civil suit filed by a housing finance company claiming ₹4,22,500 in loan arrears. You must appear or engage an advocate by December 18, 2024. Failing to appear may lead the judge to pass an order without hearing your side.",
+      "qa": [
+        {
+          "question": "1. Is this a criminal warrant?",
+          "answer": "No. It is a civil suit for money recovery (loan dispute), not a criminal prosecution or police warrant."
+        },
+        {
+          "question": "2. What happens if you ignore this summons?",
+          "answer": "If neither you nor your lawyer appears on December 18, the court can proceed 'ex-parte', meaning the judge may award the judgment to the lender based only on their papers."
+        },
+        {
+          "question": "3. What should be your immediate priority?",
+          "answer": "Locate all loan sanction letters, EMI payment receipts, and bank statements, and consult an advocate or legal aid counsel to draft a Written Statement."
+        }
+      ],
+      "originalClause": "You are hereby summoned to appear in this Court in person or by a recognized Pleader on the 18th day of December, 2024 at 10:30 AM. Take notice that in default of your appearance, the suit will be heard and determined ex-parte in your absence.",
+      "plainMeaning": "You or your advocate must attend Court Room 14 on December 18 at 10:30 AM. If you don't show up, the court may give an automatic victory to the plaintiff.",
+      "steps": [
+        {
+          "title": "Check Case Status on eCourts Portal",
+          "detail": "Visit services.ecourts.gov.in and enter CNR Number 'DLCT01-004521-2024' to verify the case details and judge name."
+        },
+        {
+          "title": "Collect EMI & Payment Records",
+          "detail": "Gather all loan statements, repayment receipts, and communication with the lender."
+        },
+        {
+          "title": "Engage a Lawyer or Contact NALSA Legal Aid",
+          "detail": "Consult a legal practitioner to file a Vakalatnama and Written Statement before December 18."
+        }
+      ],
+      "documentsNeeded": [
+        "Copy of Summons & Plaint",
+        "Loan Account Passbook / Statement",
+        "Receipts of payments made"
+      ],
+      "spokenSummary": "This is a civil court summons for a loan dispute case. You or your lawyer need to appear in court on December 18. If you cannot afford a lawyer, you are entitled to free legal aid through NALSA.",
+      "requiredDocuments": [
+        {
+          "documentName": "Original Loan Agreement & Account Statement",
+          "reason": "Required to verify the lender's loan claim calculation and check whether previous repayments were credited.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Valid Government Photo ID (Aadhaar / Voter ID / PAN)",
+          "reason": "Mandatory for establishing your identity before the magistrate or legal aid advocate.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Bank Payment Receipts & Clearance Slips",
+          "reason": "Provides proof of any prior payments made towards the outstanding loan balance.",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null
+    },
+    "bn": {
+      "verdict": "action",
+      "issuer": "জেলা ও দায়রা জজ আদালত (দেওয়ানি শাখা)",
+      "noticeTitle": "দেওয়ানি মামলায় হাজিরার আইনি সমন (O.S. 412/2024)",
+      "referenceNumber": "CNR: DLCT01-004521-2024",
+      "noticeType": "সিপিসি অর্ডার ৫ অনুযায়ী বিচারিক সমন",
+      "deadline": "2024-12-18",
+      "amount": "₹৪,২২,৫০০ (বকেয়া ঋণ আদায়ের দাবি)",
+      "redFlags": [],
+      "simpleSummary": "এটি আদালত থেকে পাঠানো একটি আসল দেওয়ানি সমন। একটি হাউজিং ফাইন্যান্স কোম্পানি বকেয়া ঋণের দাবিতে মামলা দায়ের করেছে। ১৮ ডিসেম্বর ২০২৪ তারিখে আপনাকে অথবা আপনার আইনজীবীকে আদালতে উপস্থিত হতে হবে। উপস্থিত না হলে আদালত একতরফা রায় দিতে পারে।",
+      "qa": [
+        {
+          "question": "১. এটা কি কোনো পুলিশি বা ফৌজদারি মামলা?",
+          "answer": "না, এটি পুরোপুরি দেওয়ানি বা টাকার লেনদেন সংক্রান্ত মামলা। এতে পুলিশ বা গ্রেপ্তারের কোনো বিষয় নেই।"
+        },
+        {
+          "question": "২. উপস্থিত না হলে কী হবে?",
+          "answer": "১৮ তারিখে না গেলে আদালত একতরফা (ex-parte) সিদ্ধান্ত নিতে পারে, যার ফলে অপর পক্ষ সহজেই মামলা জিতে যাবে।"
+        },
+        {
+          "question": "৩. এখন সবার আগে কী করা উচিত?",
+          "answer": "ঋণের কাগজ, কিস্তি জমার রসিদ জোগাড় করুন এবং একজন আইনজীবীর পরামর্শ নিয়ে লিখিত জবাব প্রস্তুত করুন।"
+        }
+      ],
+      "originalClause": "You are hereby summoned to appear in this Court in person or by a recognized Pleader on the 18th day of December, 2024. In default of appearance, the suit will be heard and determined ex-parte.",
+      "plainMeaning": "১৮ ডিসেম্বর সকাল সাড়ে দশটায় আপনাকে বা আপনার উকিলবাবুকে কোর্টে উপস্থিত থাকতে হবে। উপস্থিত না হলে আপনার বক্তব্য না শুনেই রায় ঘোষণা হতে পারে।",
+      "steps": [
+        {
+          "title": "eCourts ওয়েবসাইটে কেস স্ট্যাটাস দেখুন",
+          "detail": "services.ecourts.gov.in-এ গিয়ে সিএনআর নম্বর দিয়ে মামলার বিস্তারিত দেখে নিন।"
+        },
+        {
+          "title": "ঋণের কিস্তির রসিদ জোগাড় করুন",
+          "detail": "ব্যাংকের পাসবুক ও পেমেন্টের সমস্ত প্রমাণপত্র একত্র করুন।"
+        },
+        {
+          "title": "আইনজীবী নিয়োগ করুন বা নালসা (NALSA) সাহায্য নিন",
+          "detail": "আদালতে জবাব দাখিলের জন্য একজন আইনজীবীর সাহায্য নিন। প্রয়োজনে সরকারি বিনামূল্যে আইনি সহায়তা চাইতে পারেন।"
+        }
+      ],
+      "documentsNeeded": ["কোর্টের সমন কপি", "লোন স্টেটমেন্ট ও রসিদ", "পরিচয়পত্র (আধার/ভোটার)"],
+      "spokenSummary": "এটি একটি দেওয়ানি আদালতের আসল সমন। ১৮ ডিসেম্বরের মধ্যে আপনাকে বা আপনার আইনজীবীকে কোর্টে হাজিরা দিতে হবে। কোনো ভয় পাবেন না।",
+      "requiredDocuments": [
+        {
+          "documentName": "মূল ঋণ চুক্তি ও ব্যাংক স্টেটমেন্ট",
+          "reason": "আবাসন ঋণ প্রদানকারী সংস্থার দাবির হিসেব খতিয়ে দেখার জন্য এই নথিটি জরুরি।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "সরকারি সচিত্র পরিচয়পত্র (আধার / ভোটার কার্ড / প্যান)",
+          "reason": "আদালতে বা আইনি সহায়তা আইনজীবীর সামনে নিজের নাগরিক পরিচয় প্রমাণের জন্য বাধ্যতামূলক।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "পূর্ববর্তী কিস্তির টাকা জমার রসিদ",
+          "reason": "ইতিপূর্বে ঋণের যে অর্থ আপনি পরিশোধ করেছেন তার আইনি প্রমাণ হিসেবে সাহায্য করবে।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null
+    },
+    "hi": {
+      "verdict": "action",
+      "issuer": "जिला एवं सत्र न्यायालय (सिविल प्रभाग)",
+      "noticeTitle": "दीवानी मुकदमे में हाजिरी का सम्मन (वाद संख्या 412/2024)",
+      "referenceNumber": "CNR: DLCT01-004521-2024",
+      "noticeType": "सीपीसी आदेश 5 के तहत न्यायिक सम्मन",
+      "deadline": "2024-12-18",
+      "amount": "₹4,22,500 (बकाया ऋण वसूली का दावा)",
+      "redFlags": [],
+      "simpleSummary": "यह अदालत द्वारा जारी असली दीवानी सम्मन है। एक हाउसिंग फाइनेंस कंपनी ने ₹4,22,500 के बकाया कर्ज की वसूली के लिए वाद दायर किया है। 18 दिसंबर 2024 को आपको या आपके वकील को न्यायालय में उपस्थित होना अनिवार्य है।",
+      "qa": [
+        {
+          "question": "1. क्या यह कोई पुलिस केस या आपराधिक मामला है?",
+          "answer": "नहीं, यह पैसों के लेन-देन का दीवानी मामला (Civil Suit) है। इसमें गिरफ्तारी का कोई प्रावधान नहीं है।"
+        },
+        {
+          "question": "2. यदि आप कोर्ट नहीं जाते तो क्या होगा?",
+          "answer": "यदि आप या आपका वकील 18 दिसंबर को पेश नहीं होते हैं, तो कोर्ट 'एकतरफा' (Ex-parte) फैसला देकर ऋणदाता के पक्ष में आदेश पारित कर सकता है।"
+        },
+        {
+          "question": "3. अभी आपको क्या कदम उठाना चाहिए?",
+          "answer": "कर्ज की पुरानी रसीदें, बैंक पासबुक निकालें और किसी वकील से संपर्क कर अपना लिखित जवाब (Written Statement) तैयार करवाएं।"
+        }
+      ],
+      "originalClause": "You are hereby summoned to appear in this Court in person or by a recognized Pleader on the 18th day of December, 2024. In default of appearance, the suit will be heard and determined ex-parte.",
+      "plainMeaning": "18 दिसंबर को सुबह 10:30 बजे आपको या आपके वकील को कोर्ट रूम में उपस्थित होना होगा। उपस्थित न होने पर आपके खिलाफ एकतरफा फैसला आ सकता है।",
+      "steps": [
+        {
+          "title": "ई-कोर्ट पोर्टल पर केस की पुष्टि करें",
+          "detail": "services.ecourts.gov.in पर जाकर CNR नंबर डालकर केस की स्थिति और जज का नाम जांचें।"
+        },
+        {
+          "title": "कर्ज भुगतान के सभी प्रमाण जुटाएं",
+          "detail": "बैंक स्टेटमेंट, ईएमआई रसीदें और कंपनी के साथ हुए पत्र-व्यवहार की फाइल तैयार करें।"
+        },
+        {
+          "title": "वकील से परामर्श करें या नालसा से मदद लें",
+          "detail": "18 दिसंबर से पहले जवाब दाखिल करने के लिए वकील की सेवा लें या मुफ्त कानूनी सहायता प्राप्त करें।"
+        }
+      ],
+      "documentsNeeded": [
+        "कोर्ट सम्मन की मूल प्रति",
+        "ऋण खाता विवरण (Loan Statement)",
+        "पहचान पत्र (आधार / पैन)"
+      ],
+      "spokenSummary": "यह एक दीवानी कोर्ट का सम्मन है। अठारह दिसंबर को आपको या आपके वकील को कोर्ट में पेश होना होगा। घबराएं नहीं, समय पर अपना पक्ष रखें।",
+      "requiredDocuments": [
+        {
+          "documentName": "मूल ऋण अनुबंध व खाता विवरण",
+          "reason": "फाइनेंस कंपनी के बकाया दावे और किस्तों के सही हिसाब की जांच के लिए अनिवार्य।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "सरकारी फोटो पहचान पत्र (आधार / वोटर आईडी / पैन)",
+          "reason": "न्यायालय या मुफ्त विधिक सेवा अधिवक्ता के समक्ष अपनी पहचान प्रस्तुत करने हेतु।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "पूर्व में किए गए भुगतानों की रसीदें",
+          "reason": "ऋण खाते में पहले जमा किए गए रुपयों का कानूनी साक्ष्य प्रस्तुत करने के लिए।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null
+    }
+  }
+}

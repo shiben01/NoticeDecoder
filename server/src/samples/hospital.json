@@ -1,0 +1,228 @@
+{
+  "id": "hospital",
+  "title": "Hospital Discharge & Bill",
+  "label": "Hospital Discharge & Bill",
+  "issuer": "Apollo Multispeciality Hospitals Ltd.",
+  "noticeTitle": "In-Patient Final Bill Settlement & Discharge Clearance Notice",
+  "referenceNumber": "IPD/BILL-2024/77401",
+  "noticeType": "Hospital Discharge & Billing Clearance",
+  "sampleText": "APOLLO MULTISPECIALITY HOSPITALS LIMITED\n58 CANAL CIRCULAR ROAD, KOLKATA - 700054\nPATIENT BILLING & DISCHARGE CLEARANCE NOTICE\n\nPatient Name: Smt. Ananya Roy\nPatient IPD No: #IPD-882094\nAdmission Date: 12/11/2024\nDischarge Date: 16/11/2024\nWard / Bed: Executive Ward - Bed 302\nTreating Consultant: Dr. S. K. Mukherjee (Cardiology)\n\nFINAL IN-PATIENT BILL SUMMARY:\nTotal Gross Charges (Bed, Pharmacy, Diagnostics): ₹1,48,250/-\nTPA Health Insurance Pre-Approved Co-Pay: ₹1,15,000/-\nAdvance Deposited at Admission: ₹20,000/-\nNet Balance Payable at Discharge Counter: ₹13,250/-\n\nNOTICE FOR SETTLEMENT:\nYou are requested to clear the outstanding balance of ₹13,250 at Cash Counter 3 on the Ground Floor or through the official hospital portal (payment.apollohospitals.com) on or before 17/11/2024 to obtain the final discharge summary and pharmacy medication kit.",
+  "data": {
+    "en": {
+      "verdict": "action",
+      "urgency": "Action Recommended",
+      "issuer": "Apollo Multispeciality Hospitals Ltd.",
+      "noticeTitle": "In-Patient Final Bill Settlement & Discharge Clearance Notice",
+      "referenceNumber": "IPD/BILL-2024/77401",
+      "noticeType": "Hospital Discharge & Billing Clearance",
+      "deadline": "2024-11-17",
+      "amount": "₹13,250 balance (Insurance covered: ₹1,15,000)",
+      "redFlags": [],
+      "simpleSummary": "This is a legitimate institutional discharge and billing clearance notice from Apollo Multispeciality Hospitals for patient Ananya Roy. Out of the total ₹1,48,250 bill, ₹1,15,000 was approved by your health insurance and ₹20,000 was paid as advance. You need to settle the remaining balance of ₹13,250 at the hospital cash counter or verified portal before receiving the final discharge summary.",
+      "qa": [
+        {
+          "question": "1. Is this a legitimate hospital notice or a billing scam?",
+          "answer": "This is a legitimate institutional bill from Apollo Multispeciality Hospitals. It contains verified IPD numbers, consultant details, and valid insurance TPA deduction breakdown."
+        },
+        {
+          "question": "2. Do you have to pay via personal UPI or suspicious links?",
+          "answer": "No! Payments should only be made at the hospital's physical billing counter on the ground floor or through their official verified web portal."
+        },
+        {
+          "question": "3. What is the financial bottom line?",
+          "answer": "The net payable amount is ₹13,250. Keep all pharmacy receipts and discharge summary for post-hospitalization reimbursement claims."
+        }
+      ],
+      "originalClause": "You are requested to clear the outstanding balance of ₹13,250 at Cash Counter 3 on the Ground Floor or through official hospital portal on or before 17/11/2024 to obtain final discharge summary.",
+      "plainMeaning": "Please settle the remaining ₹13,250 bill at the hospital cash counter or official portal so the hospital can hand over your discharge summary and medications.",
+      "steps": [
+        {
+          "title": "Review Itemized Hospital Bill",
+          "detail": "Verify the breakdown of doctor visits, bed charges, and diagnostic tests against your admission record."
+        },
+        {
+          "title": "Check TPA Health Insurance Approval Sheet",
+          "detail": "Confirm the ₹1,15,000 cashless insurance settlement letter issued by your TPA desk."
+        },
+        {
+          "title": "Settle Remaining Balance & Collect Discharge Summary",
+          "detail": "Pay ₹13,250 at the official hospital billing counter and collect original discharge papers."
+        }
+      ],
+      "documentsNeeded": [
+        "Hospital Admission Slip & Patient ID",
+        "Itemized Final Bill & Payment Receipts",
+        "Health Insurance / TPA Card & Pre-Authorization Approval",
+        "Government Photo ID (Aadhaar / Voter ID)"
+      ],
+      "requiredDocuments": [
+        {
+          "documentName": "Hospital Admission Slip & Patient IPD Card",
+          "reason": "Confirms patient admission date, consultant doctor, and allocated ward category.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Itemized Hospital Bill & Medicine Receipts",
+          "reason": "Required to verify actual hospital expenses and file for post-discharge insurance claims.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Health Insurance / TPA Card & Pre-Authorization Approval",
+          "reason": "Shows the official ₹1,15,000 cashless approval breakdown sanctioned by your insurer.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Government Photo ID of Patient / Attendant",
+          "reason": "Mandatory at the discharge desk to authenticate the identity of the person receiving discharge documents.",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null,
+      "spokenSummary": "This is a legitimate hospital discharge billing notice for patient Ananya Roy. Out of one lakh forty-eight thousand rupees, insurance covered one lakh fifteen thousand. A remaining balance of thirteen thousand two hundred and fifty rupees needs to be settled at the hospital billing counter."
+    },
+    "bn": {
+      "verdict": "action",
+      "urgency": "Action Recommended",
+      "issuer": "অ্যাপোলো মাল্টিস্পেশালিটি হসপিটালস লিমিটেড",
+      "noticeTitle": "রোগী ডিসচার্জ ও চূড়ান্ত বিল নিষ্পত্তির প্রাতিষ্ঠানিক নোটিশ",
+      "referenceNumber": "IPD/BILL-2024/77401",
+      "noticeType": "হাসপাতাল ডিসচার্জ ও বিল নিষ্পত্তি",
+      "deadline": "2024-11-17",
+      "amount": "₹১৩,২৫০ বকেয়া (বীমা দ্বারা অনুমোদিত: ₹১,১৫,০০০)",
+      "redFlags": [],
+      "simpleSummary": "এটি অ্যাপোলো মাল্টিস্পেশালিটি হাসপাতালের রোগী অনন্যা রায়ের একটি আসল ও বৈধ ডিসচার্জ ও বিলিং নোটিশ। মোট ১,৪৮,২৫০ টাকার বিলের মধ্যে স্বাস্থ্য বীমা কোম্পানি ১,১৫,০০০ টাকা অনুমোদন করেছে এবং ২০,০০০ টাকা অগ্রিম দেওয়া ছিল। চূড়ান্ত ডিসচার্জ পেপারস ও ওষুধের কিট পাওয়ার জন্য অবশিষ্ট ১৩,২৫০ টাকা হাসপাতালের বিলিং কাউন্টারে বা অফিশিয়াল পোর্টালে পরিশোধ করতে হবে।",
+      "qa": [
+        {
+          "question": "১. এটি কি হাসপাতালের আসল বিল নাকি কোনো প্রতারণা?",
+          "answer": "এটি সম্পূর্ণ আসল প্রাতিষ্ঠানিক নোটিশ। এতে সঠিক আইপিডি নম্বর, ডাক্তারের নাম ও বীমার হিসাব স্পষ্টভাবে লিপিবদ্ধ রয়েছে।"
+        },
+        {
+          "question": "২. কোনো অপরিচিত ইউপিআই-তে টাকা দিতে হবে কি?",
+          "answer": "একদমই না! হাসপাতালের গ্রাউন্ড ফ্লোরের আসল ক্যাশ কাউন্টারে অথবা হাসপাতালের অফিশিয়াল ওয়েবসাইটে গিয়ে অর্থ পরিশোধ করুন।"
+        },
+        {
+          "question": "৩. মোট কত টাকা দিতে হবে?",
+          "answer": "মোট অবশিষ্ট ১৩,২৫০ টাকা পরিশোধ করতে হবে। ডিসচার্জের পর আরও খরচের রিইমবার্সমেন্ট দাবির জন্য সমস্ত রসিদ নিজের কাছে রাখুন।"
+        }
+      ],
+      "originalClause": "You are requested to clear the outstanding balance of ₹13,250 at Cash Counter 3 on the Ground Floor or through official hospital portal on or before 17/11/2024 to obtain final discharge summary.",
+      "plainMeaning": "হাসপাতালের কাউন্টারে বাকি ১৩,২৫০ টাকা জমা দিয়ে ডিসচার্জ সার্টিফিকেট ও প্রেসক্রিপশন সংগ্রহ করে নিন।",
+      "steps": [
+        {
+          "title": "হাসপাতালের খরচের বিশদ হিসাব পরীক্ষা করুন",
+          "detail": "কেবিন চার্জ, ওষুধ এবং রক্ত পরীক্ষার হিসাব আপনার রিপোর্টের সাথে মিলিয়ে নিন।"
+        },
+        {
+          "title": "টিপিএ বীমার অনুমোদন পত্রটি দেখুন",
+          "detail": "বীমা কোম্পানি থেকে মঞ্জুর হওয়া ১,১৫,০০০ টাকার অনুমোদন পত্রটি যাচাই করুন।"
+        },
+        {
+          "title": "বকেয়া টাকা জমা দিয়ে ডিসচার্জ পেপারস নিন",
+          "detail": "হাসপাতালের কাউন্টারে ১৩,২৫০ টাকা জমা দিয়ে আসল ডিসচার্জ ফাইল বুঝে নিন।"
+        }
+      ],
+      "documentsNeeded": [
+        "হাসপাতাল অ্যাডমিশন স্লিপ ও পেশেন্ট আইডি",
+        "ওষুধ ও পরীক্ষার বিল রসিদ",
+        "স্বাস্থ্য বীমা / টিপিএ কার্ড ও অনুমোদন পত্র",
+        "সরকারি সচিত্র পরিচয়পত্র (আধার / ভোটার কার্ড)"
+      ],
+      "requiredDocuments": [
+        {
+          "documentName": "হাসপাতাল অ্যাডমিশন স্লিপ ও পেশেন্ট আইপিডি কার্ড",
+          "reason": "ভর্তির তারিখ, ওয়ার্ড নম্বর ও ডাক্তারের নাম প্রমাণের জন্য প্রয়োজন।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "আইটেমাইজড হসপিটাল বিল ও ওষুধের রসিদ",
+          "reason": "হাসপাতালের যাবতীয় ব্যয়ের প্রমাণ এবং পরবর্তী বীমা ক্লেমের জন্য আবশ্যক।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "স্বাস্থ্য বীমা / টিপিএ কার্ড ও প্রি-অথরাইজেশন চিঠি",
+          "reason": "বীমা সংস্থা কর্তৃক মঞ্জুরীকৃত ১,১৫,০০০ টাকার ক্যাশলেস ছাড়পত্র প্রমাণের জন্য।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "রোগী বা অভিভাবকের সরকারি সচিত্র পরিচয়পত্র",
+          "reason": "ডিসচার্জের সময় আসল কাগজপত্র গ্রহণকারী ব্যক্তির পরিচয় নিশ্চিত করতে প্রযোজ্য।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null,
+      "spokenSummary": "এটি অ্যাপোলো হাসপাতালের রোগী অনন্যা রায়ের একটি আসল ডিসচার্জ বিলিং নোটিশ। মোট বিলের মধ্যে বীমা কোম্পানি এক লাখ পনেরো হাজার টাকা দিয়েছে। অবশিষ্ট তেরো হাজার দুইশত পঞ্চাশ টাকা হাসপাতালের কাউন্টারে জমা দিতে হবে।"
+    },
+    "hi": {
+      "verdict": "action",
+      "urgency": "Action Recommended",
+      "issuer": "अपोलो मल्टीस्पेशलिटी हॉस्पिटल्स लिमिटेड",
+      "noticeTitle": "मरीज डिस्चार्ज एवं अंतिम बिल भुगतान संबंधी आधिकारिक सूचना",
+      "referenceNumber": "IPD/BILL-2024/77401",
+      "noticeType": "अस्पताल डिस्चार्ज एवं बिल समाशोधन",
+      "deadline": "2024-11-17",
+      "amount": "₹13,250 शेष (बीमा द्वारा वहन: ₹1,15,000)",
+      "redFlags": [],
+      "simpleSummary": "यह अपोलो मल्टीस्पेशलिटी अस्पताल द्वारा मरीज अनन्या रॉय के लिए जारी किया गया एक वैध डिस्चार्ज व बिलिंग पत्र है। कुल ₹1,48,250 के बिल में से स्वास्थ्य बीमा ने ₹1,15,000 स्वीकृत किए हैं और ₹20,000 अग्रिम जमा थे। डिस्चार्ज सारांश व दवाएं प्राप्त करने के लिए शेष ₹13,250 का भुगतान अस्पताल के कैश काउंटर या आधिकारिक पोर्टल पर करना होगा।",
+      "qa": [
+        {
+          "question": "1. क्या यह असली अस्पताल का नोटिस है या कोई ठगी?",
+          "answer": "यह अपोलो अस्पताल का पूरी तरह वैध और असली बिल है। इसमें मरीज का सही आईपीडी नंबर, डॉक्टर का विवरण और बीमा छूट दर्ज है।"
+        },
+        {
+          "question": "2. क्या किसी व्यक्तिगत यूपीआई पर भुगतान करना है?",
+          "answer": "बिल्कुल नहीं! भुगतान केवल अस्पताल के ग्राउंड फ्लोर स्थित कैश काउंटर या आधिकारिक पोर्टल पर ही करें।"
+        },
+        {
+          "question": "3. कुल कितना भुगतान शेष है?",
+          "answer": "कुल ₹13,250 शेष हैं। बाद में मेडिक्लेम में शेष दवाओं के दावे हेतु सभी मूल रसीदें सुरक्षित रखें।"
+        }
+      ],
+      "originalClause": "You are requested to clear the outstanding balance of ₹13,250 at Cash Counter 3 on the Ground Floor or through official hospital portal on or before 17/11/2024 to obtain final discharge summary.",
+      "plainMeaning": "अस्पताल के काउंटर पर जाकर बकाया ₹13,250 जमा करें और अपने मरीज का डिस्चार्ज पत्र व दवाएं प्राप्त करें।",
+      "steps": [
+        {
+          "title": "अस्पताल के बिल का विवरण जांचें",
+          "detail": "बेड चार्ज, दवाइयां व लैब टेस्ट के खर्चों का मिलान करें।"
+        },
+        {
+          "title": "टीपीए बीमा स्वीकृति पत्र देखें",
+          "detail": "बीमा कंपनी द्वारा स्वीकृत ₹1,15,000 के कैशलेस लेटर की पुष्टि करें।"
+        },
+        {
+          "title": "बकाया राशि का भुगतान कर डिस्चार्ज पेपर लें",
+          "detail": "अस्पताल बिलिंग काउंटर पर ₹13,250 देकर मूल डिस्चार्ज दस्तावेज प्राप्त करें।"
+        }
+      ],
+      "documentsNeeded": [
+        "अस्पताल एडमिशन पर्ची व पेशेंट आईडी",
+        "दवाइयों व जांचों की मूल रसीदें",
+        "स्वास्थ्य बीमा / टीपीए कार्ड व स्वीकृति पत्र",
+        "सरकारी पहचान पत्र (आधार / वोटर आईडी)"
+      ],
+      "requiredDocuments": [
+        {
+          "documentName": "अस्पताल भर्ती पर्ची व मरीज आईपीडी कार्ड",
+          "reason": "भर्ती की तिथि, डॉक्टर का नाम और आवंटित वार्ड श्रेणी की पुष्टि हेतु।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "मदवार अस्पताल बिल व दवाइयों की रसीदें",
+          "reason": "अस्पताल खर्चों के सत्यापन व बाद में बीमा रिइंबर्समेंट क्लेम करने के लिए अनिवार्य।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "स्वास्थ्य बीमा / टीपीए कार्ड व प्री-ऑथराइजेशन पत्र",
+          "reason": "बीमा कंपनी द्वारा स्वीकृत ₹1,15,000 की कैशलेस छूट का आधिकारिक प्रमाण।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "मरीज या परिजन का सरकारी पहचान पत्र",
+          "reason": "डिस्चार्ज काउंटर पर दस्तावेज प्राप्तकर्ता की पहचान सुनिश्चित करने हेतु।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null,
+      "spokenSummary": "यह अपोलो अस्पताल से मरीज अनन्या रॉय का असली डिस्चार्ज बिल नोटिस है। कुल खर्च में से बीमा ने एक लाख पंद्रह हजार रुपये दिए हैं। शेष तेरह हजार दो सौ पचास रुपये अस्पताल के बिलिंग काउंटर पर जमा करने होंगे।"
+    }
+  }
+}

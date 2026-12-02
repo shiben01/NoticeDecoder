@@ -1,0 +1,195 @@
+{
+  "id": "utility",
+  "title": "Utility Disconnection",
+  "label": "Utility Disconnection",
+  "issuer": "State Electricity Distribution Company Ltd.",
+  "noticeTitle": "Final Disconnection Notice u/s 56(1) of Electricity Act, 2003",
+  "referenceNumber": "BILL-DISCON/WB/88319",
+  "noticeType": "Statutory Disconnection Intimation",
+  "sampleText": "STATE POWER DISTRIBUTION CORPORATION LIMITED\nCOMMERCIAL DIVISION - SUB-DIVISION IV\nFINAL STATUTORY DISCONNECTION NOTICE\n(Under Section 56(1) of the Indian Electricity Act, 2003)\n\nNotice Ref: BILL-DISCON/WB/88319\nDate of Issue: 22/11/2026\nConsumer No: 104928104\nMeter No: MTR-99421-E\nTariff Category: Domestic LT\n\nTo:\nConsumer: S. Banerjee\nPremises: 12B Lake View Road, Kolkata - 700029\n\nSub: Demand for payment of accumulated arrears of electricity charges amounting to ₹4,650/-\n\nSir / Madam,\nA review of your energy billing account reveals that energy consumption charges for the billing cycles September 2026 and October 2026 totaling ₹4,650/- (including delayed payment surcharge) remain unpaid beyond the stipulated due date.\n\nPLEASE TAKE NOTICE that in terms of Section 56, Sub-section (1) of the Electricity Act, 2003, you are hereby given 15 CLEAR DAYS NOTICE to liquidate the said outstanding dues of ₹4,650/- on or before 07/12/2026.\n\nUpon failure to tender payment prior to the cutoff date, power supply to your premises will be disconnected without any further communication. Reconnection charges of ₹500/- plus inspection fees will be levied thereafter.\n\nPayment can be effected securely via the official portal (wbsedcl.in) or at any authorized collection kiosk.\n\nAssistant Engineer (Commercial)",
+  "data": {
+    "en": {
+      "verdict": "action",
+      "issuer": "State Power Distribution Corporation Ltd.",
+      "noticeTitle": "Final Disconnection Notice u/s 56(1) of Electricity Act, 2003",
+      "referenceNumber": "Consumer No: 104928104",
+      "noticeType": "Utility Disconnection Notice",
+      "deadline": "2026-12-07",
+      "amount": "₹4,650 (Accumulated Arrears)",
+      "redFlags": [],
+      "simpleSummary": "This is a standard electricity disconnection notice for unpaid electricity bills totaling ₹4,650 for September and October. You have until December 7, 2026 to pay the bill to avoid power cut and additional reconnection charges.",
+      "qa": [
+        {
+          "question": "1. Can they disconnect the power immediately today?",
+          "answer": "No. By law (Section 56 of Electricity Act), the power department must give at least 15 clear days notice before disconnecting supply. The cutoff is December 7."
+        },
+        {
+          "question": "2. How can you pay safely?",
+          "answer": "Pay directly on the official distribution portal or government consumer center. Never pay cash to anyone visiting without official ID and a printed receipt."
+        },
+        {
+          "question": "3. What if you have already paid this bill?",
+          "answer": "Log into the official electricity portal, verify your payment history, or visit the local commercial sub-division with your payment transaction ID."
+        }
+      ],
+      "originalClause": "In terms of Section 56(1) of the Electricity Act, 2003, you are hereby given 15 clear days notice to liquidate the said outstanding dues of ₹4,650 on or before December 7, 2026, failing which power supply will be disconnected.",
+      "plainMeaning": "Pay your overdue electricity bill of ₹4,650 before December 7 on the official electricity website or at an authorized kiosk to prevent your line from being disconnected.",
+      "steps": [
+        {
+          "title": "Check bill status on Official Portal",
+          "detail": "Open the official electricity website (e.g. wbsedcl.in) and enter your Consumer ID 104928104."
+        },
+        {
+          "title": "Pay online before December 7",
+          "detail": "Make payment of ₹4,650 through netbanking/UPI on the verified official portal."
+        },
+        {
+          "title": "Save payment confirmation receipt",
+          "detail": "Download the computerized money receipt as proof to avoid any accidental disconnection."
+        }
+      ],
+      "documentsNeeded": ["Consumer ID / Account Number", "Last paid electricity bill receipt"],
+      "spokenSummary": "This is a power disconnection notice for four thousand six hundred and fifty rupees. The payment deadline is December 7. Pay via the official portal to keep your electricity running.",
+      "requiredDocuments": [
+        {
+          "documentName": "Latest Electricity Bill & Consumer Number Card",
+          "reason": "Identifies your exact consumer number, meter serial, and billing cycle under dispute.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Payment Receipts for Previous Month Payments",
+          "reason": "Confirms whether the ₹4,650 balance is an actual unpaid charge or an uncredited payment.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Photo / Reading of Physical Electric Meter",
+          "reason": "Useful to dispute inflated billing or incorrect meter assessment at the divisional office.",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null
+    },
+    "bn": {
+      "verdict": "action",
+      "issuer": "রাজ্য বিদ্যুৎ বন্টন নিগম লিমিটেড",
+      "noticeTitle": "বিদ্যুৎ সংযোগ বিচ্ছিন্নকরণের চূড়ান্ত আইনি নোটিশ",
+      "referenceNumber": "গ্রাহক নং: 104928104",
+      "noticeType": "বিদ্যুৎ আইন ২০০৩-এর ধারা ৫৬(১) অনুযায়ী নোটিশ",
+      "deadline": "2026-12-07",
+      "amount": "₹৪,৬৫০ (বকেয়া বিদ্যুৎ বিল)",
+      "redFlags": [],
+      "simpleSummary": "এটি বকেয়া বিদ্যুৎ বিল সংক্রান্ত একটি সরকারি নোটিশ। সেপ্টেম্বর ও অক্টোবর মাসের মোট ₹৪,৬৫০ টাকা বকেয়া রয়েছে। লাইন কাটা এড়াতে আগামী ৭ ডিসেম্বরের মধ্যে বিল পরিশোধ করতে বলা হয়েছে।",
+      "qa": [
+        {
+          "question": "১. তারা কি আজকেই লাইন কেটে দিতে পারে?",
+          "answer": "না। আইন অনুযায়ী বিদ্যুৎ দপ্তরকে অন্তত ১৫ দিনের সময় দিতে হয়। ৭ ডিসেম্বর পর্যন্ত আপনার সময় আছে।"
+        },
+        {
+          "question": "২. কীভাবে নিরাপদে টাকা জমা করবেন?",
+          "answer": "বিদ্যুৎ দপ্তরের অফিসিয়াল ওয়েবসাইট বা বিদ্যুৎ অফিসে গিয়ে বিল মেটান। কোনো অজানা ব্যক্তিকে নগদ টাকা দেবেন না।"
+        },
+        {
+          "question": "৩. যদি আপনি আগেই বিল দিয়ে থাকেন?",
+          "answer": "পেমেন্টের রসিদ নিয়ে স্থানীয় বিদ্যুৎ সাব-ডিভিশন অফিসে দেখা করুন অথবা পোর্টালে ট্রানজ্যাকশন স্ট্যাটাস চেক করুন।"
+        }
+      ],
+      "originalClause": "You are hereby given 15 clear days notice to liquidate the outstanding dues of ₹4,650 on or before 07/12/2026, failing which power supply will be disconnected.",
+      "plainMeaning": "৭ ডিসেম্বরের মধ্যে ₹৪,৬৫০ টাকা বকেয়া বিল অফিশিয়াল ওয়েবসাইটে গিয়ে জমা দিন, অন্যথায় বিদ্যুৎ সংযোগ বিচ্ছিন্ন করা হতে পারে।",
+      "steps": [
+        {
+          "title": "অফিসিয়াল পোর্টালে বিল দেখুন",
+          "detail": "গ্রাহক নম্বর ১০৪৯২৮১০৪ দিয়ে সরকারি ওয়েবসাইটে বকেয়া টাকার পরিমাণ যাচাই করুন।"
+        },
+        {
+          "title": "৭ ডিসেম্বরের মধ্যে অনলাইন পেমেন্ট করুন",
+          "detail": "অফিসিয়াল ওয়েবসাইট থেকে সরাসরি বিল পরিশোধ করুন।"
+        },
+        {
+          "title": "পেমেন্ট রসিদ সেভ করে রাখুন",
+          "detail": "ভবিষ্যতের প্রমাণের জন্য রশিদটি ডাউনলোড করে কাছে রাখুন।"
+        }
+      ],
+      "documentsNeeded": ["গ্রাহক নম্বর (Consumer ID)", "আগের মাসের পেইড বিল রসিদ"],
+      "spokenSummary": "এটি বকেয়া বিদ্যুৎ বিলের নোটিশ। ৪,৬৫০ টাকা ৭ ডিসেম্বরের মধ্যে সরকারি পোর্টালে জমা দিন যাতে বিদ্যুৎ সংযোগ বিচ্ছিন্ন না হয়।",
+      "requiredDocuments": [
+        {
+          "documentName": "সাম্প্রতিক বিদ্যুৎ বিল ও গ্রাহক নং কার্ড",
+          "reason": "বিতর্কিত বিলিং সাইকেল ও আপনার সঠিক মিটার নম্বর যাচাইয়ের জন্য প্রয়োজন।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "পূর্ববর্তী মাসগুলোর পেমেন্ট রসিদ",
+          "reason": "বকেয়া ৪,৬৫০ টাকা সত্যি বকেয়া নাকি হিসেবে ভুল তা প্রমাণের জন্য অপরিহার্য।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "বিদ্যুৎ মিটারের বর্তমান রিডিংয়ের ছবি",
+          "reason": "ভুল বিলিং বা অতিরিক্ত ইউনিট হিসেব সংশোধনের জন্য ডিভিশনাল অফিসে দেখানোর ক্ষেত্রে কার্যকর।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null
+    },
+    "hi": {
+      "verdict": "action",
+      "issuer": "राज्य विद्युत वितरण निगम लिमिटेड",
+      "noticeTitle": "बिजली विच्छेदन की अंतिम कानूनी सूचना",
+      "referenceNumber": "उपभोक्ता सं: 104928104",
+      "noticeType": "विद्युत अधिनियम धारा 56(1) के तहत नोटिस",
+      "deadline": "2026-12-07",
+      "amount": "₹4,650 (कुल बकाया बिजली बिल)",
+      "redFlags": [],
+      "simpleSummary": "यह बकाया बिजली बिल के लिए कानूनी नोटिस है। सितंबर व अक्टूबर के ₹4,650 बकाया हैं। बिजली कटने से बचने के लिए 7 दिसंबर तक भुगतान करने का समय दिया गया है।",
+      "qa": [
+        {
+          "question": "1. क्या बिजली विभाग आज ही कनेक्शन काट सकता है?",
+          "answer": "नहीं। कानूनन विभाग को 15 दिन का नोटिस देना अनिवार्य होता है। आपके पास 7 दिसंबर तक का समय है।"
+        },
+        {
+          "question": "2. सुरक्षित भुगतान कैसे करें?",
+          "answer": "केवल आधिकारिक बिजली बोर्ड की वेबसाइट या अधिकृत केंद्र पर जाकर बिल भरें। किसी अनजान व्यक्ति को नकद न दें।"
+        },
+        {
+          "question": "3. यदि आप पहले ही बिल भर चुके हैं तो क्या करें?",
+          "answer": "अपनी ऑनलाइन भुगतान रसीद डाउनलोड करें और नजदीकी बिजली कार्यालय में दिखाएं।"
+        }
+      ],
+      "originalClause": "You are hereby given 15 clear days notice to liquidate the outstanding dues of ₹4,650 on or before 07/12/2026, failing which power supply will be disconnected.",
+      "plainMeaning": "7 दिसंबर से पहले अपना ₹4,650 का बकाया बिल आधिकारिक पोर्टल पर जमा कर दें ताकि बिजली न कटे।",
+      "steps": [
+        {
+          "title": "आधिकारिक पोर्टल पर बिल जांचें",
+          "detail": "उपभोक्ता संख्या 104928104 डालकर पोर्टल पर बकाया राशि का मिलान करें।"
+        },
+        {
+          "title": "7 दिसंबर से पहले भुगतान करें",
+          "detail": "नेटबैंकिंग या यूपीआई द्वारा आधिकारिक वेबसाइट पर भुगतान करें।"
+        },
+        {
+          "title": "भुगतान रसीद संभाल कर रखें",
+          "detail": "भविष्य के प्रमाण के लिए डिजिटल रसीद डाउनलोड कर लें।"
+        }
+      ],
+      "documentsNeeded": ["उपभोक्ता संख्या (Consumer ID)", "अंतिम भुगतान की रसीद"],
+      "spokenSummary": "यह चार हजार छह सौ पचास रुपये के बकाया बिजली बिल का नोटिस है। सात दिसंबर से पहले आधिकारिक वेबसाइट पर भुगतान कर दें।",
+      "requiredDocuments": [
+        {
+          "documentName": "नवीनतम बिजली बिल व उपभोक्ता क्रमांक",
+          "reason": "विवादित बिलिंग माह व अपने सही मीटर नंबर की पहचान के लिए जरूरी।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "पिछले महीनों के बिल भुगतान की रसीदें",
+          "reason": "यह सिद्ध करने के लिए कि ₹4,650 का बकाया वास्तविक है या पूर्व भुगतान रिकॉर्ड में नहीं चढ़ा।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "बिजली मीटर की वर्तमान रीडिंग की फोटो",
+          "reason": "विभागीय कार्यालय में गलत यूनिट बिलिंग में सुधार हेतु प्रस्तुत करने के लिए।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": null
+    }
+  }
+}

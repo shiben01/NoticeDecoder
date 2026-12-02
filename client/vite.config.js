@@ -24,5 +24,17 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: fileURLToPath(new URL("./src/test/setup.js", import.meta.url)),
+    coverage: {
+      provider: "v8",
+      reporter: ["text", "lcov", "json-summary"],
+      include: ["src/**/*.{js,jsx}"],
+      exclude: ["src/main.jsx", "src/test/**", "**/*.test.{js,jsx}"],
+      thresholds: {
+        lines: 90,
+        statements: 90,
+        functions: 90,
+        branches: 80,
+      },
+    },
   },
 });

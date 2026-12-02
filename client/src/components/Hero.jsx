@@ -1,15 +1,58 @@
 import React from "react";
+import PropTypes from "prop-types";
 import { TRANSLATIONS } from "../translations";
 
+/** @param {{ t: import("../types.js").TranslationDict }} props */
+function FeatureBadges({ t }) {
+  const badges = [
+    {
+      icon: "enhanced_encryption",
+      color: "text-emerald-400",
+      label: t.featureRam,
+    },
+    {
+      icon: "inventory_2",
+      color: "text-sky-400",
+      label: "Tax, Court & Utility Notices",
+    },
+    {
+      icon: "record_voice_over",
+      color: "text-cyan-400",
+      label: t.featureLanguages,
+    },
+    {
+      icon: "translate",
+      color: "text-emerald-400",
+      label: t.featureVernacular,
+    },
+  ];
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-3 pt-space-sm font-label-md text-label-md text-slate-300">
+      {badges.map((b) => (
+        <div
+          key={b.icon}
+          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10"
+        >
+          <span className={`material-symbols-outlined text-[18px] ${b.color}`} aria-hidden="true">
+            {b.icon}
+          </span>
+          <span className="text-slate-200 tracking-wide">{b.label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+FeatureBadges.propTypes = { t: PropTypes.object.isRequired };
+
+/** @param {{ lang: import("../types.js").NoticeLanguage }} props */
 export default function Hero({ lang }) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
-
   return (
     <section
       className="max-w-4xl mx-auto text-center space-y-space-lg pt-8 pb-space-xl relative z-10"
       id="how-it-works-section"
     >
-      {/* Reassuring Top Chip */}
       <div className="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500/10 via-blue-500/10 to-cyan-500/10 border border-sky-400/30 shadow-[0_0_20px_rgba(56,189,248,0.18)] backdrop-blur-md">
         <div className="w-5 h-5 rounded-full bg-gradient-to-br from-cyan-400 to-sky-500 flex items-center justify-center shadow-[0_0_8px_#38bdf8]">
           <span
@@ -23,8 +66,6 @@ export default function Hero({ lang }) {
           {t.tagline}
         </span>
       </div>
-
-      {/* Hero Headline and Description */}
       <div className="space-y-space-md">
         <h1 className="font-display-lg text-display-lg text-white font-extrabold text-balance leading-normal drop-shadow-[0_2px_15px_rgba(56,189,248,0.25)]">
           {t.heroTitlePart1}
@@ -36,52 +77,9 @@ export default function Hero({ lang }) {
           {t.heroSubtitle}
         </p>
       </div>
-
-      {/* Trust Feature Badges */}
-      <div className="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-3 pt-space-sm font-label-md text-label-md text-slate-300">
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
-          <span
-            className="material-symbols-outlined text-[18px] text-emerald-400"
-            aria-hidden="true"
-          >
-            enhanced_encryption
-          </span>
-          <span className="text-slate-200 tracking-wide">{t.featureRam}</span>
-        </div>
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
-          <span
-            className="material-symbols-outlined text-[18px] text-sky-400"
-            aria-hidden="true"
-          >
-            inventory_2
-          </span>
-          <span className="text-slate-200 tracking-wide">
-            Tax, Court & Utility Notices
-          </span>
-        </div>
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
-          <span
-            className="material-symbols-outlined text-[18px] text-cyan-400"
-            aria-hidden="true"
-          >
-            record_voice_over
-          </span>
-          <span className="text-slate-200 tracking-wide">
-            {t.featureLanguages}
-          </span>
-        </div>
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10">
-          <span
-            className="material-symbols-outlined text-[18px] text-emerald-400"
-            aria-hidden="true"
-          >
-            translate
-          </span>
-          <span className="text-slate-200 tracking-wide">
-            {t.featureVernacular}
-          </span>
-        </div>
-      </div>
+      <FeatureBadges t={t} />
     </section>
   );
 }
+
+Hero.propTypes = { lang: PropTypes.string.isRequired };

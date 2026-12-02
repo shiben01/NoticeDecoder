@@ -1,280 +1,184 @@
 import React from "react";
-import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { it, expect, vi, beforeEach, afterEach } from "vitest";
 import App from "../App";
 import ResultView from "../components/ResultView";
 import AudioPlayer from "../components/AudioPlayer";
 import Header from "../components/Header";
 import { MultilingualTTSPlayer } from "../utils/tts";
 
-describe("Audio Silence & User-Click-Only Guarantees", () => {
-  let playSpy;
-  let stopSpy;
-  let speakSpy;
-  let cancelSpy;
-  let mediaPlaySpy;
+let playSpy;
+let stopSpy;
+let speakSpy;
+let mediaPlaySpy;
 
-  beforeEach(() => {
-    vi.restoreAllMocks();
+beforeEach(() => {
+  vi.restoreAllMocks();
+  playSpy = vi
+    .spyOn(MultilingualTTSPlayer.prototype, "play")
+    .mockImplementation((options) => options?.onStart?.());
+  stopSpy = vi.spyOn(MultilingualTTSPlayer.prototype, "stop").mockImplementation(() => {});
+  speakSpy = vi.spyOn(window.speechSynthesis, "speak").mockImplementation(() => {});
+  vi.spyOn(window.speechSynthesis, "cancel").mockImplementation(() => {});
+  mediaPlaySpy = vi
+    .spyOn(HTMLMediaElement.prototype, "play")
+    .mockImplementation(() => Promise.resolve());
+});
 
-    playSpy = vi
-      .spyOn(MultilingualTTSPlayer.prototype, "play")
-      .mockImplementation(function (options) {
-        if (options && options.onStart) {
-          options.onStart();
-        }
+afterEach(() => {
+  vi.restoreAllMocks();
+});
+
+function mockFetchHandlers(decodePayload, samplesPayload = []) {
+  global.fetch = vi.fn().mockImplementation((url) => {
+    if (url.includes("/api/samples")) {
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({ samples: samplesPayload }),
       });
+    }
+    if (url.includes("/api/decode")) {
+      return Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve(decodePayload),
+      });
+    }
+    return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+  });
+}
 
-    stopSpy = vi
-      .spyOn(MultilingualTTSPlayer.prototype, "stop")
-      .mockImplementation(() => {});
-
-    speakSpy = vi
-      .spyOn(window.speechSynthesis, "speak")
-      .mockImplementation(() => {});
-
-    cancelSpy = vi
-      .spyOn(window.speechSynthesis, "cancel")
-      .mockImplementation(() => {});
-
-    mediaPlaySpy = vi
-      .spyOn(HTMLMediaElement.prototype, "play")
-      .mockImplementation(() => Promise.resolve());
+it("decode success does not call any play or speak function", async () => {
+  mockFetchHandlers({
+    verdict: "action",
+    urgency: "Urgent Action Required",
+    issuer: "Income Tax Department",
+    noticeTitle: "Section 143(1) Notice",
+    simpleSummary: "Tax assessment notice.",
+    spokenSummary: "This is a tax notice.",
+    qa: [],
+    steps: [],
+    requiredDocuments: [],
   });
 
-  afterEach(() => {
-    vi.restoreAllMocks();
+  render(<App />);
+  fireEvent.click(screen.getByText(/Paste Notice Text/i));
+  fireEvent.change(screen.getByPlaceholderText(/Paste full notice text/i), {
+    target: { value: "Income tax notice content" },
   });
+  fireEvent.click(screen.getByRole("button", { name: /Decode This Now/i }));
 
-  it("decode success does not call any play or speak function", async () => {
-    const mockNotice = {
-      verdict: "action",
-      urgency: "Urgent Action Required",
-      issuer: "Income Tax Department",
-      noticeTitle: "Section 143(1) Notice",
-      simpleSummary: "Tax assessment notice.",
-      spokenSummary: "This is a tax notice. Please check your portal.",
-      qa: [],
-      steps: [],
-      requiredDocuments: [],
-    };
+  await waitFor(() => expect(screen.getByText("Section 143(1) Notice")).toBeInTheDocument());
+  expect(playSpy).not.toHaveBeenCalled();
+  expect(speakSpy).not.toHaveBeenCalled();
+  expect(mediaPlaySpy).not.toHaveBeenCalled();
+});
 
-    global.fetch = vi.fn().mockImplementation((url) => {
-      if (url.includes("/api/samples")) {
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({ samples: [] }),
-        });
-      }
-      if (url.includes("/api/decode")) {
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve(mockNotice),
-        });
-      }
-      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
-    });
+it("switching language en -> bn -> hi keeps audio silent and updates text", () => {
+  const base = {
+    verdict: "action",
+    urgency: "Action Recommended",
+    qa: [],
+    steps: [],
+    requiredDocuments: [],
+  };
+  const en = {
+    ...base,
+    issuer: "Apollo",
+    noticeTitle: "Hospital Discharge Notice",
+    simpleSummary: "Genuine discharge notice.",
+  };
+  const bn = {
+    ...base,
+    issuer: "অ্যাপোলো",
+    noticeTitle: "হাসপাতাল ডিসচার্জ নোটিশ",
+    simpleSummary: "আসল হাসপাতাল ডিসচার্জ নোটিশ।",
+  };
+  const hi = {
+    ...base,
+    issuer: "अपोलो",
+    noticeTitle: "अस्पताल डिस्चार्ज नोटिस",
+    simpleSummary: "प्रामाणिक अस्पताल डिस्चार्ज नोटिस।",
+  };
 
-    render(<App />);
+  const { rerender } = render(<ResultView data={en} lang="en" />);
+  expect(screen.getByText("Genuine discharge notice.")).toBeInTheDocument();
+  expect(playSpy).not.toHaveBeenCalled();
 
-    // Switch to Paste tab and enter text
-    const pasteTab = screen.getByText(/Paste Notice Text/i);
-    fireEvent.click(pasteTab);
+  rerender(<ResultView data={bn} lang="bn" />);
+  expect(screen.getByText("আসল হাসপাতাল ডিসচার্জ নোটিশ।")).toBeInTheDocument();
+  expect(playSpy).not.toHaveBeenCalled();
 
-    const textarea = screen.getByPlaceholderText(/Paste full notice text/i);
-    fireEvent.change(textarea, { target: { value: "Income tax notice content" } });
+  rerender(<ResultView data={hi} lang="hi" />);
+  expect(screen.getByText("प्रामाणिक अस्पताल डिस्चार्ज नोटिस।")).toBeInTheDocument();
+  expect(playSpy).not.toHaveBeenCalled();
+  expect(speakSpy).not.toHaveBeenCalled();
+});
 
-    // Click Decode
-    const decodeBtn = screen.getByRole("button", { name: /Decode This Now/i });
-    fireEvent.click(decodeBtn);
-
-    // Wait for decoded output to appear on screen
-    await waitFor(() => {
-      expect(screen.getByText("Section 143(1) Notice")).toBeInTheDocument();
-    });
-
-    // Zero audio calls!
-    expect(playSpy).not.toHaveBeenCalled();
-    expect(speakSpy).not.toHaveBeenCalled();
-    expect(mediaPlaySpy).not.toHaveBeenCalled();
-  });
-
-  it("switching language English -> Bengali -> Hindi with a result on screen does not call any play or speak function, and the text changes", async () => {
-    const mockEnglishNotice = {
-      verdict: "action",
-      urgency: "Action Recommended",
-      issuer: "Apollo Multispeciality Hospitals Ltd.",
-      noticeTitle: "Hospital Discharge Notice",
-      simpleSummary: "This is a genuine discharge and bill clearance notice.",
-      spokenSummary: "This is a hospital notice.",
-      qa: [],
-      steps: [],
-      requiredDocuments: [],
-    };
-
-    const mockBengaliNotice = {
-      ...mockEnglishNotice,
-      issuer: "অ্যাপোলো মাল্টিস্পেশালিটি হসপিটালস",
-      noticeTitle: "হাসপাতাল ডিসচার্জ নোটিশ",
-      simpleSummary: "এটি একটি আসল হাসপাতাল ডিসচার্জ ও বিল ক্লিয়ারেন্স নোটিশ।",
-      spokenSummary: "এটি একটি হাসপাতালের নোটিশ।",
-    };
-
-    const mockHindiNotice = {
-      ...mockEnglishNotice,
-      issuer: "अपोलो मल्टीस्पेशलिटी हॉस्पिटल्स",
-      noticeTitle: "अस्पताल डिस्चार्ज नोटिस",
-      simpleSummary: "यह एक प्रामाणिक अस्पताल डिस्चार्ज और बिल क्लीयरेंस नोटिस है।",
-      spokenSummary: "यह एक अस्पताल का नोटिस है।",
-    };
-
-    const { rerender } = render(
-      <ResultView data={mockEnglishNotice} lang="en" />
-    );
-
-    expect(
-      screen.getByText("This is a genuine discharge and bill clearance notice.")
-    ).toBeInTheDocument();
-    expect(playSpy).not.toHaveBeenCalled();
-    expect(speakSpy).not.toHaveBeenCalled();
-
-    // Switch to Bengali
-    rerender(<ResultView data={mockBengaliNotice} lang="bn" />);
-
-    expect(
-      screen.getByText("এটি একটি আসল হাসপাতাল ডিসচার্জ ও বিল ক্লিয়ারেন্স নোটিশ।")
-    ).toBeInTheDocument();
-    expect(playSpy).not.toHaveBeenCalled();
-    expect(speakSpy).not.toHaveBeenCalled();
-
-    // Switch to Hindi
-    rerender(<ResultView data={mockHindiNotice} lang="hi" />);
-
-    expect(
-      screen.getByText("यह एक प्रामाणिक अस्पताल डिस्चार्ज और बिल क्लीयरेंस नोटिस है।")
-    ).toBeInTheDocument();
-    expect(playSpy).not.toHaveBeenCalled();
-    expect(speakSpy).not.toHaveBeenCalled();
-  });
-
-  it("selecting a sample notice does not play audio", async () => {
-    const mockSamples = [
-      {
-        id: "tax",
-        sampleText: "Sample tax text",
-        data: {
-          verdict: "action",
-          urgency: "Urgent Action Required",
-          issuer: "Income Tax Department",
-          noticeTitle: "Tax Demand Notice",
-          simpleSummary: "Tax assessment notice sample.",
-          spokenSummary: "Sample tax notice readout.",
-          qa: [],
-          steps: [],
-        },
+it("selecting a sample notice does not play audio", async () => {
+  mockFetchHandlers({}, [
+    {
+      id: "tax",
+      sampleText: "Sample tax text",
+      data: {
+        verdict: "action",
+        urgency: "Urgent Action Required",
+        issuer: "Income Tax Department",
+        noticeTitle: "Tax Demand Notice",
+        simpleSummary: "Tax assessment notice sample.",
+        spokenSummary: "Sample tax readout.",
+        qa: [],
+        steps: [],
       },
-    ];
+    },
+  ]);
 
-    global.fetch = vi.fn().mockImplementation((url) => {
-      if (url.includes("/api/samples")) {
-        return Promise.resolve({
-          ok: true,
-          json: () => Promise.resolve({ samples: mockSamples }),
-        });
-      }
-      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
-    });
+  render(<App />);
+  fireEvent.click(await screen.findByRole("button", { name: /Tax Notice/i }));
+  await waitFor(() => expect(screen.getByText("Tax Demand Notice")).toBeInTheDocument());
+  expect(playSpy).not.toHaveBeenCalled();
+  expect(speakSpy).not.toHaveBeenCalled();
+  expect(mediaPlaySpy).not.toHaveBeenCalled();
+});
 
-    render(<App />);
+it("clicking play uses currently selected language and text", () => {
+  const bengaliText = "এটি আয়কর দপ্তরের একটি নোটিশ।";
+  render(<AudioPlayer text={bengaliText} lang="bn" />);
+  expect(playSpy).not.toHaveBeenCalled();
 
-    // Click sample chip
-    const taxChip = await screen.findByRole("button", {
-      name: /Tax Notice/i,
-    });
-    fireEvent.click(taxChip);
+  fireEvent.click(screen.getByRole("button", { name: /Play audio readout|নোটিশের অডিও শুনুন/i }));
+  expect(playSpy).toHaveBeenCalledTimes(1);
+  expect(playSpy).toHaveBeenCalledWith(
+    expect.objectContaining({ text: bengaliText, lang: "bn", speed: 1.0 })
+  );
+});
 
-    // Wait for sample result to render
-    await waitFor(() => {
-      expect(screen.getByText("Tax Demand Notice")).toBeInTheDocument();
-    });
-
-    // Zero audio calls!
-    expect(playSpy).not.toHaveBeenCalled();
-    expect(speakSpy).not.toHaveBeenCalled();
-    expect(mediaPlaySpy).not.toHaveBeenCalled();
-  });
-
-  it("clicking the play button calls play once, with the currently selected language and text", () => {
-    const bengaliText = "এটি আয়কর দপ্তরের একটি নোটিশ।";
-    render(<AudioPlayer text={bengaliText} lang="bn" />);
-
-    // Initially silent
-    expect(playSpy).not.toHaveBeenCalled();
-
-    const playBtn = screen.getByRole("button", {
-      name: /Play audio readout|নোটিশের অডিও শুনুন/i,
-    });
-
-    fireEvent.click(playBtn);
-
-    // Called once with Bengali text and bn lang
-    expect(playSpy).toHaveBeenCalledTimes(1);
-    expect(playSpy).toHaveBeenCalledWith(
-      expect.objectContaining({
-        text: bengaliText,
-        lang: "bn",
-        speed: 1.0,
-      })
-    );
-  });
-
-  it("switching the language while audio is playing stops the audio and the button returns to the play state", () => {
-    const { rerender } = render(
-      <AudioPlayer text="English spoken notice summary" lang="en" />
-    );
-
-    const playBtn = screen.getByRole("button", {
+it("switching language during playback stops audio and resets button to play state", () => {
+  const { rerender } = render(<AudioPlayer text="English summary" lang="en" />);
+  fireEvent.click(
+    screen.getByRole("button", {
       name: /Listen to notice summary|Play audio readout/i,
-    });
+    })
+  );
+  expect(screen.getByText("pause")).toBeInTheDocument();
 
-    // User starts playback
-    fireEvent.click(playBtn);
-    expect(playSpy).toHaveBeenCalledTimes(1);
+  rerender(<AudioPlayer text="বাংলা নোটিশ সারসংক্ষেপ" lang="bn" />);
+  expect(stopSpy).toHaveBeenCalled();
+  expect(screen.getByText("play_arrow")).toBeInTheDocument();
+  expect(screen.queryByText("pause")).not.toBeInTheDocument();
+});
 
-    // Button shows pause icon while playing
-    expect(screen.getByText("pause")).toBeInTheDocument();
-
-    // Language changes to Bengali while audio was playing
-    rerender(<AudioPlayer text="বাংলা নোটিশ সারসংক্ষেপ" lang="bn" />);
-
-    // Audio was stopped immediately
-    expect(stopSpy).toHaveBeenCalled();
-
-    // Button returned to idle play state
-    expect(screen.getByText("play_arrow")).toBeInTheDocument();
-    expect(screen.queryByText("pause")).not.toBeInTheDocument();
-  });
-
-  it("the header Listen button plays only when clicked", () => {
-    const onListenMock = vi.fn();
-    render(
-      <Header
-        lang="en"
-        setLang={() => {}}
-        largeFont={false}
-        setLargeFont={() => {}}
-        onListenPage={onListenMock}
-      />
-    );
-
-    // Not clicked: no audio
-    expect(onListenMock).not.toHaveBeenCalled();
-
-    const listenBtn = screen.getByRole("button", {
-      name: /Listen to Page Audio Summary/i,
-    });
-
-    fireEvent.click(listenBtn);
-    expect(onListenMock).toHaveBeenCalledTimes(1);
-  });
+it("header Listen button plays only when clicked", () => {
+  const onListenMock = vi.fn();
+  render(
+    <Header
+      lang="en"
+      setLang={() => {}}
+      largeFont={false}
+      setLargeFont={() => {}}
+      onListenPage={onListenMock}
+    />
+  );
+  expect(onListenMock).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: /Listen to Page Audio Summary/i }));
+  expect(onListenMock).toHaveBeenCalledTimes(1);
 });

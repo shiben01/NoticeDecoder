@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Lint, Format, Test Coverage & Build (Node 20)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: npm run install:all
+
+      - name: Run ESLint (zero warnings)
+        run: npm run lint -- --max-warnings=0
+
+      - name: Check Prettier formatting
+        run: npm run format:check
+
+      - name: Run server and client tests with coverage thresholds
+        env:
+          NODE_ENV: test
+          DEMO_MODE: "true"
+        run: npm run test:coverage
+
+      - name: Build production client bundle
+        run: npm run build
+
+      - name: Upload test coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-reports
+          path: |
+            server/coverage/
+            client/coverage/
+          retention-days: 14

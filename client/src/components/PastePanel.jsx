@@ -1,30 +1,52 @@
 import React from "react";
+import PropTypes from "prop-types";
+import { LIMITS } from "../constants.js";
 
+/** @param {{ length: number, maxLength: number, isOver: boolean, clearLabel: string, onClear: () => void }} props */
+function PasteCharacterCounter({ length, maxLength, isOver, clearLabel, onClear }) {
+  return (
+    <div className="flex justify-between items-center text-xs text-slate-400 pt-1">
+      <span className={isOver ? "text-rose-400 font-semibold" : ""}>
+        {length.toLocaleString()} / {maxLength.toLocaleString()} characters
+        {isOver && " (exceeds 20,000 limit)"}
+      </span>
+      <button
+        type="button"
+        onClick={onClear}
+        aria-label={clearLabel}
+        className="text-rose-400 hover:text-rose-300 underline cursor-pointer"
+      >
+        {clearLabel}
+      </button>
+    </div>
+  );
+}
+
+PasteCharacterCounter.propTypes = {
+  length: PropTypes.number.isRequired,
+  maxLength: PropTypes.number.isRequired,
+  isOver: PropTypes.bool.isRequired,
+  clearLabel: PropTypes.string.isRequired,
+  onClear: PropTypes.func.isRequired,
+};
+
+/**
+ * Renders the notice paste textarea with 20,000-character live counter and Clear Text button.
+ *
+ * @param {{ noticeInput?: import("../types.js").NoticeInputController, noticeText?: string, setNoticeText?: (v: string) => void, t: import("../types.js").TranslationDict }} props
+ */
 export default function PastePanel({
   noticeInput,
   noticeText: legacyNoticeText,
   setNoticeText: legacySetNoticeText,
   t,
 }) {
-  const maxLength = 20000;
+  const maxLength = LIMITS.MAX_TEXT_LENGTH;
   const currentText = noticeInput ? noticeInput.text : legacyNoticeText || "";
-  const length = currentText.length;
-  const isOver = length > maxLength;
-
-  const handleChange = (e) => {
-    if (noticeInput) {
-      noticeInput.setText(e.target.value);
-    } else if (typeof legacySetNoticeText === "function") {
-      legacySetNoticeText(e.target.value);
-    }
-  };
-
-  const handleClear = () => {
-    if (noticeInput) {
-      noticeInput.setText("");
-    } else if (typeof legacySetNoticeText === "function") {
-      legacySetNoticeText("");
-    }
+  const isOver = currentText.length > maxLength;
+  const updateText = (/** @type {string} */ val) => {
+    if (noticeInput) noticeInput.setText(val);
+    else if (typeof legacySetNoticeText === "function") legacySetNoticeText(val);
   };
 
   return (
@@ -39,30 +61,29 @@ export default function PastePanel({
         id="notice-paste-input"
         rows={8}
         value={currentText}
-        onChange={handleChange}
+        onChange={(e) => updateText(e.target.value)}
         placeholder={t.pastePlaceholder}
-        className={`w-full p-4 rounded-xl bg-[#080d21] border text-slate-100 placeholder-slate-500 font-body-md text-body-md focus:outline-none focus:ring-2 resize-y transition-colors ${
-          isOver
-            ? "border-rose-500 focus:ring-rose-400"
-            : "border-sky-400/20 focus:ring-sky-400"
-        }`}
-      ></textarea>
+        className={`w-full p-4 rounded-xl bg-[#080d21] border text-slate-100 placeholder-slate-500 font-body-md text-body-md focus:outline-none focus:ring-2 resize-y transition-colors ${isOver ? "border-rose-500 focus:ring-rose-400" : "border-sky-400/20 focus:ring-sky-400"}`}
+      />
       {currentText && (
-        <div className="flex justify-between items-center text-xs text-slate-400 pt-1">
-          <span className={isOver ? "text-rose-400 font-semibold" : ""}>
-            {length.toLocaleString()} / {maxLength.toLocaleString()} characters
-            {isOver && " (exceeds 20,000 limit)"}
-          </span>
-          <button
-            type="button"
-            onClick={handleClear}
-            aria-label={t.clearText || "Clear Text"}
-            className="text-rose-400 hover:text-rose-300 underline cursor-pointer"
-          >
-            {t.clearText || "Clear Text"}
-          </button>
-        </div>
+        <PasteCharacterCounter
+          length={currentText.length}
+          maxLength={maxLength}
+          isOver={isOver}
+          clearLabel={t.clearText || "Clear Text"}
+          onClear={() => updateText("")}
+        />
       )}
     </div>
   );
 }
+
+PastePanel.propTypes = {
+  noticeInput: PropTypes.shape({
+    text: PropTypes.string,
+    setText: PropTypes.func,
+  }),
+  noticeText: PropTypes.string,
+  setNoticeText: PropTypes.func,
+  t: PropTypes.object.isRequired,
+};

@@ -1,59 +1,52 @@
 /**
- * Validates real file types using magic numbers (first bytes).
- * Supports JPEG, PNG, WEBP, and PDF.
- * Accepts optional originalname and mimetype for cloud upload normalization.
+ * @fileoverview Magic-byte header validator for uploaded notice documents and images.
  */
-export function detectFileType(buffer, originalname = "", mimetype = "") {
-  if (!buffer || !Buffer.isBuffer(buffer) || buffer.length < 4) {
+
+const PDF_HEADER_SEARCH_BYTES = 1024;
+const PDF_SIGNATURE = Buffer.from("%PDF");
+
+/**
+ * Checks whether a buffer matches an expected byte sequence at the given offset.
+ *
+ * @param {Buffer} buffer - File bytes.
+ * @param {number} offset - Starting byte offset.
+ * @param {number[]} expectedBytes - Expected byte sequence.
+ * @returns {boolean} True when all bytes match.
+ */
+function matchesBytes(buffer, offset, expectedBytes) {
+  return expectedBytes.every((byte, idx) => buffer[offset + idx] === byte);
+}
+
+/**
+ * Checks WEBP RIFF header signature.
+ *
+ * @param {Buffer} buffer - File bytes.
+ * @returns {boolean} True if buffer starts with RIFF....WEBP.
+ */
+function isWebpBuffer(buffer) {
+  return (
+    buffer.length >= 12 &&
+    matchesBytes(buffer, 0, [0x52, 0x49, 0x46, 0x46]) &&
+    matchesBytes(buffer, 8, [0x57, 0x45, 0x42, 0x50])
+  );
+}
+
+/**
+ * Detects real MIME type from magic-number byte headers instead of trusting extensions alone.
+ * Supports JPEG, PNG, WEBP, and PDF (including leading UTF-8 BOM or whitespace up to 1 KB).
+ *
+ * @param {Buffer} buffer - File bytes uploaded into memory.
+ * @returns {string | null} Normalized MIME type or null if unrecognized.
+ */
+export function detectFileType(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 4) {
     return null;
   }
+  if (matchesBytes(buffer, 0, [0xff, 0xd8, 0xff])) return "image/jpeg";
+  if (matchesBytes(buffer, 0, [0x89, 0x50, 0x4e, 0x47])) return "image/png";
+  if (isWebpBuffer(buffer)) return "image/webp";
 
-  // JPEG: FF D8 FF
-  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
-    return "image/jpeg";
-  }
-
-  // PNG: 89 50 4E 47
-  if (
-    buffer[0] === 0x89 &&
-    buffer[1] === 0x50 &&
-    buffer[2] === 0x4e &&
-    buffer[3] === 0x47
-  ) {
-    return "image/png";
-  }
-
-  // WEBP: 'RIFF' at 0..3 and 'WEBP' at 8..11
-  if (
-    buffer.length >= 12 &&
-    buffer[0] === 0x52 &&
-    buffer[1] === 0x49 &&
-    buffer[2] === 0x46 &&
-    buffer[3] === 0x46 &&
-    buffer[8] === 0x57 &&
-    buffer[9] === 0x45 &&
-    buffer[10] === 0x42 &&
-    buffer[11] === 0x50
-  ) {
-    return "image/webp";
-  }
-
-  // PDF: %PDF (0x25, 0x50, 0x44, 0x46) at offset 0
-  if (
-    buffer[0] === 0x25 &&
-    buffer[1] === 0x50 &&
-    buffer[2] === 0x44 &&
-    buffer[3] === 0x46
-  ) {
-    return "application/pdf";
-  }
-
-  // Also support PDFs with leading BOM or comment/whitespace within the first 1024 bytes (per ISO 32000-1)
-  const searchLimit = Math.min(buffer.length, 1024);
-  const pdfHeaderIndex = buffer.subarray(0, searchLimit).indexOf(Buffer.from("%PDF"));
-  if (pdfHeaderIndex !== -1) {
-    return "application/pdf";
-  }
-
-  return null;
+  const searchLimit = Math.min(buffer.length, PDF_HEADER_SEARCH_BYTES);
+  const pdfIndex = buffer.subarray(0, searchLimit).indexOf(PDF_SIGNATURE);
+  return pdfIndex !== -1 ? "application/pdf" : null;
 }

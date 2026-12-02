@@ -1,0 +1,252 @@
+{
+  "id": "bank",
+  "title": "Bank Freeze Intimation",
+  "label": "Bank Freeze Intimation",
+  "issuer": "Cyber Crime Cell & National Bank (Claimed)",
+  "noticeTitle": "URGENT: Bank Account Freeze & Immediate Arrest Warning",
+  "referenceNumber": "CASE-CYBER/2024/9912",
+  "noticeType": "Phishing / Cyber Fraud Intimation",
+  "sampleText": "NOTICE OF IMMEDIATE ACCOUNT SUSPENSION & POLICE ACTION\nCYBER CRIME INVESTIGATION WING & ALL-INDIA INTER-BANK CLEARING\nUrgent Ref: CASE-CYBER/2024/9912\nDate: 28/11/2026\n\nATTENTION ACCOUNT HOLDER:\nYour Savings Bank Account linked to mobile number ending in 8841 has been flagged for suspicious crypto transaction and money laundering violations under Section 420 of IPC.\n\nYour bank debit cards, net banking, and UPI services are FROZEN WITH IMMEDIATE EFFECT.\n\nTo avoid non-bailable arrest warrant dispatch to your residential address within 24 hours, you must immediately complete Bio-Metric / PAN KYC verification and deposit a refundable clearance bond of ₹14,999 to the designated Cyber Desk nodal officer via UPI: nodal.cybercell@okaxis or visit http://sbi-kyc-verify-portal.in.net/login.\n\nDO NOT CONTACT LOCAL POLICE OR BRANCH. Share OTP sent to your registered mobile with the officer on WhatsApp at +91-98765-01234.\n\nIssued by:\nCyber Cell Inspector General (Enforcement)",
+  "data": {
+    "en": {
+      "verdict": "scam",
+      "issuer": "Impersonator claiming to be Cyber Crime Cell / SBI",
+      "noticeTitle": "URGENT: Bank Account Freeze & Immediate Arrest Warning",
+      "referenceNumber": "CASE-CYBER/2024/9912",
+      "noticeType": "Fraudulent Phishing Threat",
+      "deadline": "Immediate (24 Hours Threat)",
+      "amount": "₹14,999 (Demand for personal UPI deposit)",
+      "redFlags": [
+        "Demand to deposit money into a personal UPI ID (nodal.cybercell@okaxis) — government desks never use personal UPI.",
+        "Urgent threat of non-bailable arrest within 24 hours to cause panic.",
+        "Request to share OTP via WhatsApp number.",
+        "Fake unverified URL (sbi-kyc-verify-portal.in.net) instead of official bank website (onlinesbi.sbi).",
+        "Tells you NOT to visit your actual bank branch or contact real police."
+      ],
+      "simpleSummary": "CRITICAL SCAM WARNING: This notice is completely FAKE and is a criminal extortion attempt. No court or police cyber cell ever sends notices asking for money via UPI or asking for OTP over WhatsApp. Real banks will never freeze your account and ask you to pay a fee to unfreeze it.",
+      "qa": [
+        {
+          "question": "1. Should you pay the ₹14,999 or call the number?",
+          "answer": "DO NOT PAY A SINGLE RUPEE. Do not call the WhatsApp number or click the link. Any money sent to that UPI will be stolen immediately."
+        },
+        {
+          "question": "2. Is there really an arrest warrant against you?",
+          "answer": "No. Arrest warrants are issued by magistrates in open court, not via WhatsApp letters. Scammers use words like 'immediate arrest' and 'Section 420' to intimidate innocent citizens into panic."
+        },
+        {
+          "question": "3. How can you verify your actual bank status safely?",
+          "answer": "Walk into your official home bank branch during working hours or call the official bank toll-free number printed on the back of your debit card."
+        }
+      ],
+      "originalClause": "To avoid non-bailable arrest warrant dispatch to your residential address within 24 hours, you must immediately complete Bio-Metric / PAN KYC verification and deposit a refundable clearance bond of ₹14,999 to the designated Cyber Desk nodal officer via UPI: nodal.cybercell@okaxis.",
+      "plainMeaning": "A fraudster is pretending to be a police officer and trying to scare you into sending ₹14,999 to their personal account. Block the sender immediately.",
+      "steps": [
+        {
+          "title": "Do NOT share OTP or click the link",
+          "detail": "Never share OTP, PIN, password, or Aadhaar/PAN details with anyone claiming to be an officer."
+        },
+        {
+          "title": "Report to National Cyber Crime Portal",
+          "detail": "File a complaint on cybercrime.gov.in or call 1930 (official national cyber helpline)."
+        },
+        {
+          "title": "Check with your genuine bank branch",
+          "detail": "Visit your branch or call the number on your debit card to confirm your account is fully secure."
+        }
+      ],
+      "documentsNeeded": [
+        "Screenshot of fake notice / message for evidence",
+        "Sender's phone number / email address"
+      ],
+      "spokenSummary": "Do not pay or share any OTP! This notice is a dangerous scam. The sender is pretending to be police to steal your money. Report it to cybercrime dot gov dot in immediately.",
+      "requiredDocuments": [
+        {
+          "documentName": "Screenshots of Fraudulent Notice & WhatsApp Messages",
+          "reason": "Essential primary digital evidence to file your formal complaint on the National Cyber Crime Portal.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Sender Phone Number, Email & Fraudulent UPI ID",
+          "reason": "Required by cyber investigators to track down the impersonator and freeze fraudulent beneficiary accounts.",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "Bank Account Passbook / Debit Card (Genuine)",
+          "reason": "Used to call your legitimate bank branch or the number printed on your card to ensure your funds are safe.",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": {
+        "isScam": true,
+        "scamCategory": "Cybercrime / Online Financial Fraud",
+        "helplineName": "National Cyber Crime Helpline (Govt. of India)",
+        "helplineNumber": "1930",
+        "portalName": "National Cyber Crime Reporting Portal",
+        "portalUrl": "https://cybercrime.gov.in",
+        "reportingSteps": [
+          "Do not pay any money or share OTPs; take immediate screenshots of the notice and sender details.",
+          "Dial 1930 toll-free to alert the National Cyber Crime Cell and freeze fraudulent beneficiary accounts.",
+          "File a formal digital cyber fraud complaint on https://cybercrime.gov.in with the fraudster's UPI ID."
+        ]
+      }
+    },
+    "bn": {
+      "verdict": "scam",
+      "issuer": "জালিয়াত চক্র (সাইবার পুলিশ ও ব্যাংকের নাম ব্যবহারকারী)",
+      "noticeTitle": "জরুরি: ব্যাংক অ্যাকাউন্ট ফ্রিজ এবং অবিলম্বে গ্রেপ্তারের হুমকি",
+      "referenceNumber": "CASE-CYBER/2024/9912",
+      "noticeType": "ভুয়া প্রতারণামূলক চিঠি (Scam)",
+      "deadline": "অবিলম্বে (২৪ ঘণ্টার ভুয়া হুমকি)",
+      "amount": "₹১৪,৯৯৯ (ব্যক্তিগত ইউপিআই-তে দাবি)",
+      "redFlags": [
+        "ব্যক্তিগত ইউপিআই আইডিতে (nodal.cybercell@okaxis) টাকা পাঠানোর দাবি — কোনো সরকারি বিভাগ কখনো ইউপিআই-তে টাকা চায় না।",
+        "ভয় দেখানোর জন্য ২৪ ঘণ্টার মধ্যে গ্রেপ্তারের মিথ্যে হুমকি।",
+        "হোয়াটসঅ্যাপে ওটিপি (OTP) শেয়ার করার নির্দেশ।",
+        "ভুয়া ও অনিরাপদ ওয়েবসাইট লিঙ্ক (sbi-kyc-verify-portal.in.net)।",
+        "ব্যাংকের আসল ব্রাঞ্চে যোগাযোগ করতে নিষেধ করা।"
+      ],
+      "simpleSummary": "সাবধান! এটি একটি মারাত্মক সাইবার জালিয়াতির চিঠি। কোনো সরকারি দপ্তর বা পুলিশ হোয়াটসঅ্যাপে এমন নোটিশ পাঠায় না বা ইউপিআই মারফত টাকা চায় না। এতে কোনো টাকা দেবেন না।",
+      "qa": [
+        {
+          "question": "১. আপনার কি কোনো টাকা দেওয়া উচিত?",
+          "answer": "এক পয়সাও দেবেন না। কোনো ওটিপি শেয়ার করবেন না এবং কোনো লিঙ্কে ক্লিক করবেন না।"
+        },
+        {
+          "question": "২. সত্যিই কি কোনো গ্রেপ্তারি পরোয়ানা আছে?",
+          "answer": "একদমই না। আদালত বিচারকের মাধ্যমে আইনি সমন পাঠায়, এভাবে কাউকে ভীতি প্রদর্শন করে টাকা আদায় করে না।"
+        },
+        {
+          "question": "৩. আপনার ব্যাংক অ্যাকাউন্ট নিরাপদ আছে কিনা বুঝবেন কী করে?",
+          "answer": "আপনার এটিএম কার্ডের পেছনে লেখা অফিশিয়াল টোল-ফ্রি নম্বরে ফোন করুন অথবা ব্যাংকের শাখায় সরাসরি যোগাযোগ করুন।"
+        }
+      ],
+      "originalClause": "To avoid non-bailable arrest warrant dispatch to your residential address within 24 hours, you must immediately complete Bio-Metric / PAN KYC verification and deposit a refundable clearance bond of ₹14,999 to the designated Cyber Desk nodal officer via UPI.",
+      "plainMeaning": "একজন প্রতারক পুলিশের ভয় দেখিয়ে আপনার কাছ থেকে ₹১৪,৯৯৯ টাকা হাতিয়ে নেওয়ার চেষ্টা করছে। একে অবিলম্বে ব্লক করুন।",
+      "steps": [
+        {
+          "title": "কোনো ওটিপি বা টাকা দেবেন না",
+          "detail": "ওটিপি বা পিন নম্বর কাউকে বলবেন না।"
+        },
+        {
+          "title": "সাইবার হেল্পলাইনে অভিযোগ দায়ের করুন",
+          "detail": "জাতীয় সাইবার হেল্পলাইন ১৯৩০ নম্বরে কল করুন বা cybercrime.gov.in-এ অভিযোগ করুন।"
+        },
+        {
+          "title": "ব্যাংক ব্রাঞ্চে কথা বলুন",
+          "detail": "নিজের আসল ব্যাংক শাখায় গিয়ে নিশ্চিত হন আপনার একাউন্ট সম্পূর্ণ সুরক্ষিত আছে।"
+        }
+      ],
+      "documentsNeeded": ["ভুয়া বার্তার স্ক্রিনশট (প্রমাণের জন্য)", "প্রেরকের ফোন নম্বর / ইউপিআই আইডি"],
+      "spokenSummary": "সাবধান! কোনো টাকা দেবেন না এবং কোনো ওটিপি শেয়ার করবেন না। এটি একটি ভুয়া প্রতারণামূলক নোটিশ। এটি সম্পূর্ণ স্ক্যাম।",
+      "requiredDocuments": [
+        {
+          "documentName": "ভুয়া নোটিশ ও হোয়াটসঅ্যাপ বার্তার স্ক্রিনশট",
+          "reason": "জাতীয় সাইবার ক্রাইম পোর্টালে আনুষ্ঠানিক অভিযোগ দায়েরের জন্য প্রাথমিক ডিজিটাল প্রমাণ।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "প্রেরকের ফোন নম্বর, ইমেল ও ভুয়া ইউপিআই আইডি",
+          "reason": "সাইবার তদন্তকারীদের দ্বারা জালিয়াতকে শনাক্ত করতে এবং প্রতারকের অ্যাকাউন্ট ফ্রিজ করতে সহায়ক।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "আসল ব্যাংক পাসবুক / ডেবিট কার্ড",
+          "reason": "আপনার কার্ডের পেছনে লেখা আসল টোল-ফ্রি নম্বরে কথা বলে অ্যাকাউন্ট সুরক্ষিত রাখার জন্য।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": {
+        "isScam": true,
+        "scamCategory": "সাইবার অপরাধ ও অনলাইন আর্থিক প্রতারণা",
+        "helplineName": "জাতীয় সাইবার ক্রাইম হেল্পলাইন (ভারত সরকার)",
+        "helplineNumber": "1930",
+        "portalName": "জাতীয় সাইবার অপরাধ রিপোর্টিং পোর্টাল",
+        "portalUrl": "https://cybercrime.gov.in",
+        "reportingSteps": [
+          "কোনো টাকা পাঠাবেন না বা ওটিপি দেবেন না; ভুয়া চিঠি ও প্রেরকের নম্বরের অবিলম্বে স্ক্রিনশট নিন।",
+          "টোল-ফ্রি ১৯৩০ নম্বরে কল করে জাতীয় সাইবার সেলকে জানান যাতে প্রতারকের ব্যাংক একাউন্ট ফ্রিজ করা যায়।",
+          "প্রতারকের ইউপিআই আইডিসহ cybercrime.gov.in পোর্টালে একটি ডিজিটাল অভিযোগ দায়ের করুন।"
+        ]
+      }
+    },
+    "hi": {
+      "verdict": "scam",
+      "issuer": "साइबर सेल / बैंक के नाम पर धोखाधड़ी करने वाला फर्जी गिरोह",
+      "noticeTitle": "अति आवश्यक: बैंक खाता फ्रीज और तत्काल गिरफ्तारी की चेतावनी",
+      "referenceNumber": "CASE-CYBER/2024/9912",
+      "noticeType": "फर्जी साइबर ठगी नोटिस (Scam)",
+      "deadline": "तत्काल (24 घंटे की फर्जी धमकी)",
+      "amount": "₹14,999 (व्यक्तिगत यूपीआई पर वसूली का प्रयास)",
+      "redFlags": [
+        "व्यक्तिगत यूपीआई (nodal.cybercell@okaxis) पर पैसे भेजने का निर्देश — सरकारी विभाग कभी यूपीआई से पैसे नहीं मांगते।",
+        "डराने के लिए 24 घंटे में गैर-जमानती वारंट और गिरफ्तारी की धमकी।",
+        "व्हाट्सएप पर ओटीपी (OTP) साझा करने की मांग।",
+        "फर्जी वेबसाइट लिंक (sbi-kyc-verify-portal.in.net)।",
+        "बैंक शाखा या असली पुलिस से संपर्क न करने की चेतावनी।"
+      ],
+      "simpleSummary": "गंभीर चेतावनी: यह पत्र पूरी तरह फर्जी और धोखाधड़ी है। कोई भी पुलिस या बैंक व्हाट्सएप पर पैसे मांगने या ओटीपी मांगने का नोटिस जारी नहीं करता। किसी भी दबाव में न आएं।",
+      "qa": [
+        {
+          "question": "1. क्या आपको पैसे भेजने चाहिए?",
+          "answer": "एक रुपया भी न भेजें! किसी भी लिंक पर क्लिक न करें और न ही किसी को ओटीपी बताएं।"
+        },
+        {
+          "question": "2. क्या सच में कोई अरेस्ट वारंट जारी हुआ है?",
+          "answer": "बिल्कुल नहीं। यह केवल डर पैदा करके पैसे लूटने का तरीका है।"
+        },
+        {
+          "question": "3. अपने खाते की सही स्थिति कैसे जांचें?",
+          "answer": "अपने डेबिट कार्ड के पीछे लिखे बैंक के असली हेल्पलाइन नंबर पर कॉल करें या सीधे बैंक शाखा जाएं।"
+        }
+      ],
+      "originalClause": "To avoid non-bailable arrest warrant dispatch to your residential address within 24 hours, you must immediately complete Bio-Metric / PAN KYC verification and deposit a refundable clearance bond of ₹14,999 to the designated Cyber Desk nodal officer via UPI.",
+      "plainMeaning": "कोई ठग पुलिस अधिकारी बनकर आपको डरा रहा है ताकि आप उसके खाते में ₹14,999 भेज दें। तुरंत सावधान रहें।",
+      "steps": [
+        {
+          "title": "कोई ओटीपी या पैसा न दें",
+          "detail": "अपने बैंक की कोई भी जानकारी फोन पर किसी के साथ साझा न करें।"
+        },
+        {
+          "title": "राष्ट्रीय साइबर हेल्पलाइन पर रिपोर्ट करें",
+          "detail": "1930 पर तुरंत कॉल करें या cybercrime.gov.in पर शिकायत दर्ज करें।"
+        },
+        {
+          "title": "अपनी बैंक शाखा से संपर्क करें",
+          "detail": "अपनी शाखा जाकर पुष्टि करें कि आपका खाता पूरी तरह सुरक्षित है।"
+        }
+      ],
+      "documentsNeeded": ["फर्जी नोटिस का स्क्रीनशॉट या फोटो", "संदेश भेजने वाले का फोन नंबर"],
+      "spokenSummary": "कोई पैसा न दें और न ही कोई ओटीपी बताएं! यह एक फर्जी और खतरनाक नोटिस है। साइबर पुलिस में 1930 पर तुरंत इसकी शिकायत करें।",
+      "requiredDocuments": [
+        {
+          "documentName": "फर्जी नोटिस व व्हाट्सएप संदेशों का स्क्रीनशॉट",
+          "reason": "राष्ट्रीय साइबर अपराध पोर्टल पर आधिकारिक शिकायत दर्ज कराने के लिए प्राथमिक डिजिटल साक्ष्य।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "संदेश भेजने वाले का फोन नंबर व फर्जी UPI आईडी",
+          "reason": "साइबर पुलिस द्वारा ठग को ट्रैक करने और बैंक खाते को ब्लॉक कराने के लिए जरूरी।",
+          "priority": "Mandatory"
+        },
+        {
+          "documentName": "मूल बैंक पासबुक / डेबिट कार्ड",
+          "reason": "कार्ड के पीछे छपे बैंक के आधिकारिक हेल्पलाइन पर बात कर खाता सुरक्षित रखने के लिए।",
+          "priority": "If Applicable"
+        }
+      ],
+      "scamReporting": {
+        "isScam": true,
+        "scamCategory": "साइबर अपराध / ऑनलाइन वित्तीय धोखाधड़ी",
+        "helplineName": "राष्ट्रीय साइबर अपराध हेल्पलाइन (भारत सरकार)",
+        "helplineNumber": "1930",
+        "portalName": "राष्ट्रीय साइबर क्राइम रिपोर्टिंग पोर्टल",
+        "portalUrl": "https://cybercrime.gov.in",
+        "reportingSteps": [
+          "कोई पैसा न दें और न ही कोई ओटीपी बताएं; फर्जी नोटिस व प्रेषक के विवरण का तुरंत स्क्रीनशॉट लें।",
+          "1930 टोल-फ्री नंबर पर कॉल करके साइबर सेल को सूचित करें ताकि ठग के बैंक खाते पर रोक लग सके।",
+          "ठग की यूपीआई आईडी के साथ https://cybercrime.gov.in पोर्टल पर आधिकारिक डिजिटल शिकायत दर्ज करें।"
+        ]
+      }
+    }
+  }
+}

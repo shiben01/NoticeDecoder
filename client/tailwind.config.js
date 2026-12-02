@@ -92,10 +92,7 @@ export default {
         ],
         "body-lg": ["1.125rem", { lineHeight: "1.75rem", fontWeight: "400" }],
         "body-md": ["1rem", { lineHeight: "1.625rem", fontWeight: "400" }],
-        "label-sm": [
-          "0.75rem",
-          { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" },
-        ],
+        "label-sm": ["0.75rem", { lineHeight: "1rem", letterSpacing: "0.02em", fontWeight: "600" }],
         "label-md": [
           "0.875rem",
           { lineHeight: "1.25rem", letterSpacing: "0.01em", fontWeight: "600" },

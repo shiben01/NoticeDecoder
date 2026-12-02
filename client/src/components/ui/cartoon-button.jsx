@@ -1,5 +1,11 @@
 import React from "react";
+import PropTypes from "prop-types";
 
+/**
+ * Primary interactive CTA pill button used to trigger notice decoding.
+ *
+ * @param {{ label: string, color?: string, hasHighlight?: boolean, disabled?: boolean, loading?: boolean, onClick?: () => void }} props
+ */
 export function CartoonButton({
   label,
   color = "bg-sky-400",
@@ -38,4 +44,11 @@ export function CartoonButton({
   );
 }
 
-export default CartoonButton;
+CartoonButton.propTypes = {
+  label: PropTypes.string.isRequired,
+  color: PropTypes.string,
+  hasHighlight: PropTypes.bool,
+  disabled: PropTypes.bool,
+  loading: PropTypes.bool,
+  onClick: PropTypes.func,
+};

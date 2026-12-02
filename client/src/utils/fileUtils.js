@@ -1,88 +1,79 @@
 /**
- * File handling and cloud URI materialization utilities for NoticeDecoder.
- * Handles Android Storage Access Framework (SAF) / Google Drive document provider quirks
- * where files arrive with empty/generic MIME types, 0 initial reported size, or pending streams.
+ * @fileoverview File validation and cloud URI materialization utilities for NoticeDecoder.
+ * Handles Android Storage Access Framework / Google Drive provider quirks cleanly.
  */
 
-export const ALLOWED_MIME_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/jpg",
-  "image/pjpeg",
-  "image/x-png",
-  "application/pdf",
-  "application/x-pdf",
-  "application/acrobat",
-  "applications/vnd.pdf",
-  "text/pdf",
+import {
+  ALLOWED_UPLOAD_EXTENSIONS,
+  ALLOWED_UPLOAD_MIME_TYPES,
+  CLIENT_ERROR_MESSAGES,
+  CLOUD_FILE_READ_TIMEOUT_MS,
+  GENERIC_CLOUD_MIME_TYPES,
+  LIMITS,
+} from "../constants.js";
+
+const ALLOWED_MIME_TYPES = ALLOWED_UPLOAD_MIME_TYPES;
+const ALLOWED_EXTENSIONS = ALLOWED_UPLOAD_EXTENSIONS;
+export const MAX_FILE_SIZE_BYTES = LIMITS.MAX_FILE_SIZE_BYTES;
+
+/** @type {Record<string, string>} */
+const MIME_ALIAS_MAP = {
+  "application/x-pdf": "application/pdf",
+  "application/acrobat": "application/pdf",
+  "applications/vnd.pdf": "application/pdf",
+  "text/pdf": "application/pdf",
+  "image/jpg": "image/jpeg",
+  "image/pjpeg": "image/jpeg",
+  "image/x-png": "image/png",
+};
+
+const EXTENSION_MIME_MAP = [
+  [".pdf", "application/pdf"],
+  [".png", "image/png"],
+  [".jpg", "image/jpeg"],
+  [".jpeg", "image/jpeg"],
+  [".webp", "image/webp"],
 ];
 
-export const ALLOWED_EXTENSIONS = [".pdf", ".jpg", ".jpeg", ".png", ".webp"];
-export const MAX_FILE_SIZE_BYTES = 8 * 1024 * 1024; // 8 MB
-
 /**
- * Infers the normalized MIME type from file extension when file.type is empty or generic octet-stream.
+ * Infers a canonical MIME type from a File name when raw type is empty or generic.
+ *
+ * @param {File | { name?: string, type?: string } | null | undefined} file - Candidate file object.
+ * @returns {string} Canonical MIME type string, or empty string if no file is given.
  */
 export function inferMimeType(file) {
   if (!file) return "";
   const rawType = (file.type || "").toLowerCase().trim();
   const name = (file.name || "").toLowerCase().trim();
 
-  // If already a specific known MIME type
-  if (
-    rawType &&
-    rawType !== "application/octet-stream" &&
-    rawType !== "binary/octet-stream" &&
-    rawType !== "application/download" &&
-    rawType !== "application/x-download"
-  ) {
-    if (
-      rawType === "application/x-pdf" ||
-      rawType === "application/acrobat" ||
-      rawType === "applications/vnd.pdf" ||
-      rawType === "text/pdf"
-    ) {
-      return "application/pdf";
-    }
-    if (rawType === "image/jpg" || rawType === "image/pjpeg") {
-      return "image/jpeg";
-    }
-    if (rawType === "image/x-png") {
-      return "image/png";
-    }
-    return rawType;
+  if (rawType && !GENERIC_CLOUD_MIME_TYPES.includes(rawType)) {
+    return MIME_ALIAS_MAP[rawType] || rawType;
   }
 
-  // Infer from file extension
-  if (name.endsWith(".pdf")) return "application/pdf";
-  if (name.endsWith(".png")) return "image/png";
-  if (name.endsWith(".jpg") || name.endsWith(".jpeg")) return "image/jpeg";
-  if (name.endsWith(".webp")) return "image/webp";
-
-  return rawType || "application/octet-stream";
+  const extMatch = EXTENSION_MIME_MAP.find(([ext]) => name.endsWith(ext));
+  return extMatch ? extMatch[1] : rawType || "application/octet-stream";
 }
 
 /**
- * Checks if a file is an accepted document based on MIME or extension.
- * Never rejects a file solely because file.type is empty or lastModified is missing.
+ * Checks if a file is an accepted notice format based on MIME type or extension.
+ *
+ * @param {File | { name?: string, type?: string } | null | undefined} file - Selected file.
+ * @returns {boolean} True when format is JPG, PNG, WEBP, or PDF.
  */
 export function isValidNoticeFile(file) {
   if (!file) return false;
   const rawType = (file.type || "").toLowerCase().trim();
   const name = (file.name || "").toLowerCase().trim();
 
-  // 1. Direct allowed MIME types
   if (rawType && ALLOWED_MIME_TYPES.includes(rawType)) return true;
-
-  // 2. Allowed file extension (crucial for Android Drive picker where file.type is "")
-  if (ALLOWED_EXTENSIONS.some((ext) => name.endsWith(ext))) return true;
-
-  return false;
+  return ALLOWED_EXTENSIONS.some((ext) => name.endsWith(ext));
 }
 
 /**
- * Checks if a file is a PDF based on normalized MIME type or extension.
+ * Checks whether a file is a PDF document.
+ *
+ * @param {File | null | undefined} file - Selected file.
+ * @returns {boolean} True for PDF documents.
  */
 export function isPdfFile(file) {
   if (!file) return false;
@@ -92,69 +83,82 @@ export function isPdfFile(file) {
 }
 
 /**
- * Checks if a file is an image based on normalized MIME type or extension.
+ * Checks whether a file is a supported raster image (JPG, PNG, WEBP).
+ *
+ * @param {File | null | undefined} file - Selected file.
+ * @returns {boolean} True for supported image files.
  */
 export function isImageFile(file) {
   if (!file) return false;
   const mime = inferMimeType(file);
   const name = (file.name || "").toLowerCase().trim();
-  return (
-    mime.startsWith("image/") ||
-    name.endsWith(".jpg") ||
-    name.endsWith(".jpeg") ||
-    name.endsWith(".png") ||
-    name.endsWith(".webp")
-  );
+  return mime.startsWith("image/") || /\.(jpe?g|png|webp)$/i.test(name);
 }
 
 /**
- * Reads a File into an ArrayBuffer with a timeout and FileReader fallback.
- * Essential for cloud-backed Android Drive streams to resolve before upload.
+ * Reads a File via FileReader as an ArrayBuffer fallback.
+ *
+ * @param {File} file - Source file object.
+ * @returns {Promise<ArrayBuffer>} Resolved file bytes.
  */
-export async function readFileBufferWithTimeout(file, timeoutMs = 25000) {
+function readWithFileReader(file) {
+  return new Promise((resolve, reject) => {
+    if (typeof FileReader === "undefined") {
+      reject(new Error("No supported file reading API available on this device."));
+      return;
+    }
+    try {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (reader.result instanceof ArrayBuffer) {
+          resolve(reader.result);
+        } else {
+          reject(new Error("Unexpected non-binary FileReader result."));
+        }
+      };
+      reader.onerror = () =>
+        reject(reader.error || new Error("FileReader failed to read the selected cloud file."));
+      reader.readAsArrayBuffer(file);
+    } catch (err) {
+      reject(err);
+    }
+  });
+}
+
+/**
+ * Reads a File into an ArrayBuffer with timeout and FileReader fallback.
+ *
+ * @param {File} file - Selected browser File.
+ * @param {number} [timeoutMs=25000] - Maximum read duration in milliseconds.
+ * @returns {Promise<ArrayBuffer>} Raw file bytes in memory.
+ */
+async function readFileBufferWithTimeout(file, timeoutMs = CLOUD_FILE_READ_TIMEOUT_MS) {
   if (!file) throw new Error("No file provided to read.");
 
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
   let timer;
   const timeoutPromise = new Promise((_, reject) => {
     timer = setTimeout(() => {
-      const err = new Error(
-        "Reading the selected file timed out. If using Google Drive, please check your network connection or download the file to your device first."
+      const err = /** @type {Error & { code?: string }} */ (
+        new Error(
+          "Reading the selected file timed out. If using Google Drive, please check your network connection or download the file to your device first."
+        )
       );
       err.code = "TIMEOUT";
       reject(err);
     }, timeoutMs);
   });
 
-  const readPromise = new Promise(async (resolve, reject) => {
-    // 1. Prefer file.arrayBuffer() in modern browsers
+  const readPromise = (async () => {
     if (typeof file.arrayBuffer === "function") {
       try {
-        const buffer = await file.arrayBuffer();
-        return resolve(buffer);
-      } catch (err) {
-        console.warn("[fileUtils] file.arrayBuffer() failed, falling back to FileReader:", err);
+        return await file.arrayBuffer();
+      } catch {
+        // Fall through to FileReader on transient stream error
       }
     }
-
-    // 2. Fallback to FileReader
-    if (typeof FileReader !== "undefined") {
-      try {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = () =>
-          reject(
-            reader.error ||
-              new Error("FileReader failed to read the selected cloud file.")
-          );
-        reader.readAsArrayBuffer(file);
-        return;
-      } catch (frErr) {
-        return reject(frErr);
-      }
-    }
-
-    reject(new Error("No supported file reading API available on this device."));
-  });
+    return readWithFileReader(file);
+  })();
 
   try {
     return await Promise.race([readPromise, timeoutPromise]);
@@ -164,9 +168,12 @@ export async function readFileBufferWithTimeout(file, timeoutMs = 25000) {
 }
 
 /**
- * Materializes a File (such as an Android Google Drive stream) into a self-contained in-memory File object.
- * Normalizes MIME type, reads array buffer bytes completely, and clones into memory so FormData
- * never passes a fragile or broken content:// stream to fetch().
+ * Materializes a File (including Android Google Drive content:// streams) into a self-contained
+ * in-memory File object so FormData uploads never fail mid-stream.
+ *
+ * @param {File} file - Raw selected file from input or drop event.
+ * @param {{ timeoutMs?: number }} [options={}] - Read options.
+ * @returns {Promise<File>} In-memory File clone with normalized MIME type and validated byte size.
  */
 export async function materializeNoticeFile(file, options = {}) {
   if (!file) throw new Error("No file selected.");
@@ -177,11 +184,13 @@ export async function materializeNoticeFile(file, options = {}) {
 
   let arrayBuffer;
   try {
-    arrayBuffer = await readFileBufferWithTimeout(file, options.timeoutMs || 25000);
+    arrayBuffer = await readFileBufferWithTimeout(
+      file,
+      options.timeoutMs || CLOUD_FILE_READ_TIMEOUT_MS
+    );
   } catch (err) {
-    console.error("[materializeNoticeFile] Read error:", err);
-    const driveErr = new Error(
-      "Google Drive blocked direct file access on mobile. Please open the left menu (☰) in the picker and select your file from File Manager / Downloads or Album, or download the file in Drive first."
+    const driveErr = /** @type {Error & { code?: string, originalError?: unknown }} */ (
+      new Error(CLIENT_ERROR_MESSAGES.DRIVE_BLOCKED)
     );
     driveErr.name = "GoogleDriveAccessError";
     driveErr.code = "DRIVE_ACCESS_BLOCKED";
@@ -190,8 +199,8 @@ export async function materializeNoticeFile(file, options = {}) {
   }
 
   if (!arrayBuffer || arrayBuffer.byteLength === 0) {
-    const emptyErr = new Error(
-      "The selected file is empty (0 bytes) or could not be streamed from Google Drive. Google Drive blocked direct file access on mobile. Please open the left menu (☰) in the picker and select your file from File Manager / Downloads or Album, or download the file in Drive first."
+    const emptyErr = /** @type {Error & { code?: string }} */ (
+      new Error(CLIENT_ERROR_MESSAGES.DRIVE_EMPTY)
     );
     emptyErr.name = "GoogleDriveAccessError";
     emptyErr.code = "EMPTY_FILE";
@@ -199,19 +208,15 @@ export async function materializeNoticeFile(file, options = {}) {
   }
 
   if (arrayBuffer.byteLength > MAX_FILE_SIZE_BYTES) {
-    const tooLargeErr = new Error(
-      "File is too large. Please select a notice under 8 MB."
+    const tooLargeErr = /** @type {Error & { code?: string }} */ (
+      new Error(CLIENT_ERROR_MESSAGES.FILE_TOO_LARGE)
     );
     tooLargeErr.code = "FILE_TOO_LARGE";
     throw tooLargeErr;
   }
 
-  // Create a brand-new, self-contained in-memory File with real in-memory ArrayBuffer bytes
-  const clonedFile = new File([arrayBuffer], originalName, {
+  return new File([arrayBuffer], originalName, {
     type: inferredMime,
-    lastModified:
-      file.lastModified && file.lastModified > 0 ? file.lastModified : Date.now(),
+    lastModified: file.lastModified && file.lastModified > 0 ? file.lastModified : Date.now(),
   });
-
-  return clonedFile;
 }

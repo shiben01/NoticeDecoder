@@ -1,0 +1,17 @@
+node_modules/
+dist/
+client/dist/
+coverage/
+client/coverage/
+server/coverage/
+scratch/
+playwright-report/
+test-results/
+package-lock.json
+client/package-lock.json
+server/package-lock.json
+design/
+*.png
+*.jpg
+*.mp4
+*.vtt
