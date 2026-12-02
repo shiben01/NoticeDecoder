@@ -11,7 +11,7 @@ import {
   TRANSLATION_CACHE_MAX_ENTRIES,
   normalizeLanguage,
 } from "../constants.js";
-import { AppError } from "../utils/AppError.js";
+import { AppError } from "../errors/AppError.js";
 import { logger } from "../utils/logger.js";
 
 /** @typedef {import("../../../shared/noticeSchema.js").NoticeDecodeResponse} NoticeDecodeResponse */

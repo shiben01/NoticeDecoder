@@ -16,6 +16,9 @@ function formatEntry(level, message, meta) {
   return `${base} ${JSON.stringify(meta)}`;
 }
 
+/**
+ * Structured single-line server logger wrapping stdout and console warn/error streams.
+ */
 export const logger = {
   /**
    * Emits an informational line to stdout without using console.log.

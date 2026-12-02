@@ -9,7 +9,7 @@ import {
   TTS_CONCURRENCY,
   normalizeLanguage,
 } from "../constants.js";
-import { AppError } from "../utils/AppError.js";
+import { AppError } from "../errors/AppError.js";
 import { logger } from "../utils/logger.js";
 
 /**

@@ -10,7 +10,7 @@ import request from "supertest";
 import express from "express";
 import { createConfig } from "../src/config.js";
 import { createApp } from "../src/app.js";
-import { AppError } from "../src/utils/AppError.js";
+import { AppError } from "../src/errors/AppError.js";
 import { errorHandler } from "../src/middleware/errorHandler.js";
 
 const tempDirs = [];

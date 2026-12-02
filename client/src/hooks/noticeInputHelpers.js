@@ -19,6 +19,11 @@ export function normalizeUploadedFileMime(rawFile, inferredMime) {
   }
 }
 
+/**
+ * Cancels Web Speech synthesis and stops active audio elements across the document.
+ *
+ * @returns {void}
+ */
 export function stopGlobalAudioElements() {
   if (typeof window !== "undefined" && window.speechSynthesis) {
     try {

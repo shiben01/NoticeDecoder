@@ -1,6 +1,6 @@
 import multer from "multer";
 import { ERROR_CODES, ERROR_MESSAGES } from "../constants.js";
-import { AppError } from "../utils/AppError.js";
+import { AppError } from "../errors/AppError.js";
 
 /**
  * Responds with JSON 404 for unmatched API endpoints.

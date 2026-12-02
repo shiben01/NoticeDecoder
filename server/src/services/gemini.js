@@ -12,7 +12,7 @@ import {
   GEMINI_TEMPERATURE,
   normalizeLanguage,
 } from "../constants.js";
-import { AppError } from "../utils/AppError.js";
+import { AppError } from "../errors/AppError.js";
 import { logger } from "../utils/logger.js";
 import { buildDecodeSystemInstruction, buildTranslatePrompt } from "./prompts.js";
 import { extractAndParseJson } from "./jsonExtractor.js";

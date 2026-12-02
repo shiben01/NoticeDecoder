@@ -7,7 +7,7 @@ import {
   GENERIC_UPLOAD_MIMES,
   LIMITS,
 } from "../constants.js";
-import { AppError } from "../utils/AppError.js";
+import { AppError } from "../errors/AppError.js";
 
 /**
  * Validates incoming uploaded file MIME type and filename extension before buffering.

@@ -78,6 +78,12 @@ export function sendDecodeRequest(noticeInput, effectiveLang, signal) {
   });
 }
 
+/**
+ * Smoothly scrolls the viewport to the decoded result section after rendering.
+ *
+ * @param {number} [delayMs=150] - Delay before scrolling in milliseconds.
+ * @returns {void}
+ */
 export function scrollToResultSection(delayMs = 150) {
   setTimeout(() => {
     document.getElementById("result-section")?.scrollIntoView({ behavior: "smooth" });

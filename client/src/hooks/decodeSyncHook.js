@@ -17,6 +17,11 @@ export function getCacheKey(data, lang) {
   return `${lang}:${data.referenceNumber || data.noticeTitle || "custom"}`;
 }
 
+/**
+ * Returns a memoized sample fetcher backed by an in-memory per-language cache.
+ *
+ * @returns {(language: string) => Promise<SampleNoticeItem[]>} Sample list fetcher.
+ */
 export function useSampleListFetcher() {
   /** @type {import("react").MutableRefObject<Record<string, SampleNoticeItem[]>>} */
   const samplesCacheRef = useRef({});

@@ -73,3 +73,5 @@ export default function BackgroundDecor() {
     </div>
   );
 }
+
+BackgroundDecor.propTypes = {};

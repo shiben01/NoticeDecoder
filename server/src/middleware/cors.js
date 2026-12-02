@@ -1,5 +1,5 @@
 import cors from "cors";
-import { AppError } from "../utils/AppError.js";
+import { AppError } from "../errors/AppError.js";
 import { ERROR_CODES, ERROR_MESSAGES } from "../constants.js";
 
 /**

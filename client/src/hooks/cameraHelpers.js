@@ -200,6 +200,11 @@ export async function captureVideoFrameBlob(video, crop, enhance) {
   return new Promise((res) => canvas.toBlob(res, "image/jpeg", CAMERA_CONFIG.CAPTURE_JPEG_QUALITY));
 }
 
+/**
+ * Reads the persisted video device ID from sessionStorage if available.
+ *
+ * @returns {string | null} Previously chosen video input device ID or null.
+ */
 export function readSavedDeviceId() {
   try {
     return sessionStorage.getItem(CAMERA_CONFIG.STORAGE_KEY);
@@ -217,6 +222,11 @@ export function persistDeviceId(deviceId) {
   }
 }
 
+/**
+ * Enumerates connected camera video input devices safely.
+ *
+ * @returns {Promise<MediaDeviceInfo[]>} Available video input devices.
+ */
 export async function listVideoDevices() {
   try {
     return (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput");
