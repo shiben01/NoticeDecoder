@@ -12,8 +12,13 @@
 [![Gemini AI](https://img.shields.io/badge/AI_Engine-Gemini_3.5_Flash_Lite-4285F4?style=for-the-badge&logo=google-gemini&logoColor=white)](https://ai.google.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/UI-Tailwind_CSS-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Languages](https://img.shields.io/badge/Languages-English_%7C_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%7C_%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-F59E0B?style=for-the-badge)](#multilingual-accessibility--read-aloud-engine)
+[![Coverage](https://img.shields.io/badge/Coverage_Gate-92%25_Lines_%2F_85%25_Branches-10B981?style=for-the-badge)](docs/testing.md)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-1.00_A11y_%2F_0.92_Perf-0EA5E9?style=for-the-badge)](docs/accessibility.md)
+[![Security](https://img.shields.io/badge/Security-0_Audit_Vulns-059669?style=for-the-badge)](docs/security.md)
 
-**Test Coverage**: Enforced thresholds — Server lines `>= 85%` (`c8`) • Client lines `>= 80%` (`Vitest v8`) • Automated accessibility (`vitest-axe`) & Playwright E2E smoke test.
+## 🎯 Problem & Impact
+
+Public notices, bank alerts, utility disconnections, hospital bills, and legal summons are often dense, jargon-heavy, or written in an unfamiliar language — making citizens vulnerable to missed deadlines, penalties, and impersonation scams. **NoticeDecoder** converts any uploaded photo, PDF, camera scan, or pasted text into clear plain-language takeaways, an urgency/scam risk assessment, a step-by-step action checklist, and click-to-listen voice summaries in **English**, **Bengali (বাংলা)**, and **Hindi (हिन्दी)** — built with accessible semantic HTML, offline Demo Mode fallback, and single-service Express deployment.
 
 _Turning intimidating Income Tax notices, Court Summons, Bank KYC alerts, Utility disconnections, and Hospital billing letters into clear, reassuring guidance in seconds._
 
@@ -68,9 +73,20 @@ Official government, legal, financial, and institutional notices in India are of
 
 ---
 
-## 📁 Project Architecture
+## 📁 Project Architecture & Documentation
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the complete architecture diagram, request flow, and module layout across `client/`, `server/`, `shared/`, and `e2e/`.
+See [docs/architecture.md](docs/architecture.md) for the complete architecture diagram, request flow, and module layout across `client/`, `server/`, `shared/`, and `e2e/`.
+
+### Quality & Verification Reports
+
+| Report                                                         | Scope                                      | Verified Result                                            |
+| -------------------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------- |
+| [Quality Report](docs/quality-report.md)                       | Overall gate summary                       | `npm run verify` clean pass                                |
+| [Testing & Coverage](docs/testing.md)                          | Unit, contract, E2E & Axe                  | Server `98.53%` L / Client `97.98%` L (`34` + `121` tests) |
+| [Security](docs/security.md)                                   | CSP, Zod validation, rate limits, audit    | `0` npm audit vulns (`root`, `server`, `client`)           |
+| [Accessibility](docs/accessibility.md)                         | WCAG landmarks, heading order, contrast    | Lighthouse `1.00` A11y / `0` serious+ Axe issues           |
+| [Performance](docs/performance.md)                             | Compression, caching, range media, bundles | Lighthouse `0.92` Perf / `104.77 KB` total gzip            |
+| [Requirements Traceability](docs/requirements-traceability.md) | Problem-to-code-to-test matrix             | End-to-end feature coverage                                |
 
 ---
 
@@ -111,7 +127,11 @@ NODE_ENV=production npm start  # Serve API + built SPA on PORT (single web servi
 npm run lint           # Run ESLint across entire project (0 warnings enforced)
 npm run format:check   # Check Prettier formatting across all tracked files
 npm run format         # Auto-format project files with Prettier
-npm test               # Run server and client unit/integration tests
-npm run test:coverage  # Enforce coverage thresholds (>=85% server lines, >=80% client lines)
-npm run test:e2e       # Run Playwright end-to-end smoke test in Demo Mode
+npm test                 # Run server (node:test) and client (Vitest) test suites
+npm run test:coverage    # Enforce >=92% lines/funcs/stmts and >=85% branches (Node coverage + Vitest v8)
+npm run test:e2e         # Run Playwright + Axe end-to-end tests in Demo Mode (live test skips without key)
+npm run test:live-smoke  # Run live Gemini API Playwright smoke check (requires GEMINI_API_KEY)
+npm run test:lighthouse  # Audit production build with Lighthouse (A11y, Best Practices, Perf)
+npm run check:bundle     # Enforce raw and gzip production asset size budgets
+npm run verify           # Full gate: format, lint, typecheck, unused, duplication, architecture, coverage, security, build, bundle
 ```

@@ -21,17 +21,19 @@ Thank you for helping improve NoticeDecoder! Follow these guidelines to keep cod
 
 ## Available Scripts (Run from Repo Root)
 
-| Script                  | Description                                                                              |
-| :---------------------- | :--------------------------------------------------------------------------------------- |
-| `npm run dev`           | Starts Express server (`:5000`) and Vite dev client (`:5173`) concurrently               |
-| `npm start`             | Starts the Express backend (`server/src/index.js`)                                       |
-| `npm run build`         | Builds the Vite production frontend into `client/dist`                                   |
-| `npm run lint`          | Runs ESLint across all client, server, shared, and E2E files                             |
-| `npm run format`        | Formats repository files using Prettier                                                  |
-| `npm run format:check`  | Verifies Prettier formatting without writing changes                                     |
-| `npm test`              | Runs server (`node --test`) and client (`vitest`) unit/integration tests                 |
-| `npm run test:coverage` | Runs coverage suites with enforced thresholds (server lines >= 85%, client lines >= 80%) |
-| `npm run test:e2e`      | Runs the Playwright end-to-end smoke test against Demo Mode                              |
+| Script                    | Description                                                                                                        |
+| :------------------------ | :----------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`             | Starts Express server (`:5000`) and Vite dev client (`:5173`) concurrently                                         |
+| `npm start`               | Starts the Express backend (`server/src/index.js`)                                                                 |
+| `npm run build`           | Builds the Vite production frontend into `client/dist`                                                             |
+| `npm run lint`            | Runs ESLint across all client, server, shared, and E2E files                                                       |
+| `npm run format`          | Formats repository files using Prettier                                                                            |
+| `npm run format:check`    | Verifies Prettier formatting without writing changes                                                               |
+| `npm test`                | Runs server (`node --test`) and client (`vitest`) unit/integration tests                                           |
+| `npm run verify`          | Full quality gate (format, lint, typecheck, unused, duplication, architecture, coverage, security, build, bundle)  |
+| `npm run test:coverage`   | Runs coverage suites with enforced thresholds (server/client lines, statements, functions >= 92%, branches >= 85%) |
+| `npm run test:lighthouse` | Runs Lighthouse audit on the production build                                                                      |
+| `npm run test:e2e`        | Runs the Playwright end-to-end smoke test against Demo Mode                                                        |
 
 ---
 
