@@ -90,6 +90,52 @@ See [docs/architecture.md](docs/architecture.md) for the complete architecture d
 
 ---
 
+## ⚡ What Makes NoticeDecoder Different?
+
+> Most AI tools summarize text. **NoticeDecoder** protects people from confusion, missed deadlines, and costly mistakes.
+
+Generic document summarizers stop at condensing paragraphs into short English notes. **NoticeDecoder** is purpose-built for real-world Indian government, tax, legal, banking, and utility notices—where a single misunderstood line can trigger penalties, account freezes, or fraud.
+
+### How It Compares to Generic Summarizers
+
+| Capability                   | Typical AI Summarizers                      | NoticeDecoder                                                                        |
+| :--------------------------- | :------------------------------------------ | :----------------------------------------------------------------------------------- |
+| **Language & Accessibility** | Mostly English summaries or basic TTS       | Plain-language **English, Hindi, and Bengali** with native audio read-aloud          |
+| **Physical Notices**         | Requires manual typing or pre-cropped files | **Smart camera scanning** with document-boundary detection & invalid-frame rejection |
+| **Next Steps**               | Passive summary text                        | **Deadline extraction**, required document checklists, and official portal links     |
+| **Fraud & Safety**           | No domain guardrails                        | **Scam & phishing red-flag alerts** + verified Indian helplines & legal aid (NALSA)  |
+
+### Key Differentiators at a Glance
+
+- **🗣️ Spoken in the Language People Actually Think In:** Delivers clear, jargon-free explanations in **English, Hindi, and Bengali** paired with voice read-aloud—making critical notices accessible to first-generation readers, seniors, and regional speakers.
+- **📷 On-Spot Camera Intelligence:** Captures physical notices directly from a phone camera with smart boundary detection and blank/off-target frame filtering so users don't waste time with messy scans.
+- **🗓️ From "What Happened?" to "What Do I Do Next?":** Pinpoints response deadlines, outlines required documents, and links directly to legitimate official portals without claiming ownership of external domains.
+- **🛡️ Built-In Scam Shield:** Spots suspicious threats, impersonation tactics, and fake payment pressure—guiding users toward official grievance channels and free legal aid instead of panic or middlemen.
+- **✨ High-Trust, Low-Friction Design:** Combines clean visual hierarchy, generous typography, and mobile-ready responsiveness so anyone can decode a complex notice in seconds.
+
+---
+
+## Platform & Release Architecture
+
+[![Platform](https://img.shields.io/badge/Platform-Web%20UI%20Application-0f172a?style=flat-square)](#platform--release-architecture)
+[![Android App](https://img.shields.io/badge/Android%20App-Planned%20%28Future%29-1e3a8a?style=flat-square)](#platform--release-architecture)
+[![Distribution](https://img.shields.io/badge/Google%20Play%20Store-Upcoming-065f46?style=flat-square)](#platform--release-architecture)
+
+> **Current Status:** **NoticeDecoder** is built and delivered strictly as a **Web UI application**. A native mobile Android application has **not** been created yet; a dedicated Android app and **Google Play Store** release are part of our future roadmap.
+
+| Track                         | Current Status      | Details                                                                                                                                         |
+| :---------------------------- | :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Web UI Application**        | **Active**          | Responsive browser-based experience accessible across desktop and mobile browsers (live deployment: `https://noticedecoder-m7uz.onrender.com`). |
+| **Native Android App**        | **Not Yet Built**   | No standalone `.apk` or native Android client exists at this stage; mobile users access the platform via mobile web browsers.                   |
+| **Google Play Store Release** | **Planned Roadmap** | Future engineering milestone to package a native Android application and publish it on the Google Play Store.                                   |
+
+### Roadmap Notes
+
+- **Web-First Delivery:** All current capabilities—including document upload and scanning, plain-language notice explanations, and multilingual read-aloud support across **English**, **Hindi**, and **Bengali**—are engineered for the web interface.
+- **Future Mobile Expansion:** Once the web platform and core workflows are stabilized, we plan to develop a native Android application and release it officially on the **Google Play Store**.
+
+---
+
 ## 🚀 Quick Start & Local Setup
 
 ### 1. Install Dependencies
