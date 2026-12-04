@@ -47,6 +47,7 @@ function configureStaticFrontend(app, staticDirOverride) {
  * @param {Function} [options.translateNotice] - Custom notice translator service.
  * @param {typeof fetch} [options.ttsFetch] - Fetch function used by TTS fallback route.
  * @param {number} [options.rateLimitMax] - Optional general API rate limit override.
+ * @param {number} [options.decodeRateLimitMax] - Optional decode/translate rate limit override.
  * @param {number} [options.ttsRateLimitMax] - Optional TTS route rate limit override.
  * @param {string} [options.staticDir] - Optional built client directory override for production mode.
  * @returns {import("express").Express} Configured Express application instance.
@@ -54,11 +55,17 @@ function configureStaticFrontend(app, staticDirOverride) {
 export function createApp(options = {}) {
   const cfg = options.config || defaultConfig;
   const app = express();
-  const { globalLimiter, ttsLimiter } = createRateLimiters({
+  app.set("trust proxy", 1);
+  const { globalLimiter, decodeLimiter, ttsLimiter } = createRateLimiters({
     rateLimitMax: options.rateLimitMax ?? cfg.rateLimitMax,
+    decodeRateLimitMax: options.decodeRateLimitMax,
     ttsRateLimitMax: options.ttsRateLimitMax ?? cfg.ttsRateLimitMax,
   });
 
+  app.use((_req, res, next) => {
+    res.setTimeout(Math.max(75000, (cfg.geminiTimeoutMs || 60000) + 15000));
+    next();
+  });
   app.use(createSecurityMiddleware());
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
   app.use(express.urlencoded({ extended: true, limit: JSON_BODY_LIMIT }));
@@ -76,8 +83,8 @@ export function createApp(options = {}) {
   app.use("/api/health", createHealthRouter(cfg));
   app.use("/api/samples", createSamplesRouter());
   app.use("/api/tts", createTtsRouter({ ttsLimiter, fetchImpl: options.ttsFetch }));
-  app.use("/api/decode", decodeRouter);
-  app.use("/api/translate", translateRouter);
+  app.use("/api/decode", decodeLimiter, decodeRouter);
+  app.use("/api/translate", decodeLimiter, translateRouter);
 
   if (cfg.isProduction) {
     configureStaticFrontend(app, options.staticDir);

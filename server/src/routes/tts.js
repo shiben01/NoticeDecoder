@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { z } from "zod";
 import { SimpleLRU } from "../lruCache.js";
 import {
   ERROR_CODES,
@@ -99,6 +100,14 @@ async function synthesizeTtsChunks(chunks, lang, fetchImpl) {
   return Buffer.concat(results);
 }
 
+const TTS_BODY_SCHEMA = z.object({
+  text: z
+    .string({ error: "Missing 'text' in request body." })
+    .trim()
+    .min(1, "Missing 'text' in request body."),
+  lang: z.string().optional(),
+});
+
 /**
  * Builds the POST /api/tts handler with cache lookup and upstream fallback synthesis.
  *
@@ -109,11 +118,12 @@ async function synthesizeTtsChunks(chunks, lang, fetchImpl) {
 function makeTtsPostHandler(fetchImpl, cache) {
   return async (req, res, next) => {
     try {
-      const rawText = req.body?.text ? String(req.body.text).trim() : "";
-      const lang = normalizeLanguage(req.body?.lang);
-      if (!rawText) {
+      const parsedBody = TTS_BODY_SCHEMA.safeParse(req.body || {});
+      if (!parsedBody.success) {
         throw new AppError(400, ERROR_CODES.BAD_REQUEST, "Missing 'text' in request body.");
       }
+      const rawText = parsedBody.data.text;
+      const lang = normalizeLanguage(parsedBody.data.lang);
       if (rawText.length > LIMITS.MAX_TTS_LENGTH) {
         throw new AppError(
           400,

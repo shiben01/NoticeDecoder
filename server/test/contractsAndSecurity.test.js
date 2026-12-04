@@ -181,14 +181,42 @@ it("handles Gemini SDK 5xx translation failures without leaking API key", async 
   );
 });
 
-it("emits core security headers and safe 404/400 error payloads", async () => {
+it("emits strict CSP and core security headers plus trust proxy configuration", async () => {
+  assert.equal(app.get("trust proxy"), 1);
   const health = await request(app).get("/api/health");
   assert.equal(health.status, 200);
   assert.equal(health.headers["x-content-type-options"], "nosniff");
   assert.equal(health.headers["x-frame-options"], "SAMEORIGIN");
   assert.equal(health.headers["cross-origin-resource-policy"], "cross-origin");
+  const csp = health.headers["content-security-policy"] || "";
+  assert.match(csp, /default-src 'self'/);
+  assert.match(csp, /script-src 'self'/);
+  assert.match(csp, /object-src 'none'/);
+  assert.match(csp, /media-src 'self' blob:/);
 
   const missing = await request(app).get("/api/does-not-exist");
   assert.equal(missing.status, 404);
   assert.equal(missing.body.code, "NOT_FOUND");
+});
+
+it("enforces Zod query/body validation and per-route decodeLimiter caps", async () => {
+  const badSamples = await request(app).get("/api/samples?lang[]=en&lang[]=hi");
+  assert.equal(badSamples.status, 400);
+  assert.equal(badSamples.body.code, "BAD_REQUEST");
+
+  const badDecode = await request(app)
+    .post("/api/decode")
+    .send({ text: { nested: true }, lang: "en" });
+  assert.equal(badDecode.status, 400);
+  assert.equal(badDecode.body.code, "BAD_REQUEST");
+
+  const limitedApp = createApp({
+    config: createConfig({ NODE_ENV: "test", DEMO_MODE: "true" }),
+    decodeRateLimitMax: 1,
+  });
+  const first = await request(limitedApp).post("/api/decode").send({ text: "tax demand notice" });
+  assert.equal(first.status, 200);
+  const second = await request(limitedApp).post("/api/decode").send({ text: "tax demand notice" });
+  assert.equal(second.status, 429);
+  assert.equal(second.body.code, "RATE_LIMITED");
 });

@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { z } from "zod";
 import { detectFileType } from "../fileValidator.js";
 import { SimpleLRU } from "../lruCache.js";
 import { SAMPLE_NOTICES } from "../sampleNotices.js";
@@ -17,6 +18,18 @@ import { logger } from "../utils/logger.js";
 /** @typedef {import("../../../shared/noticeSchema.js").NoticeDecodeResponse} NoticeDecodeResponse */
 /** @typedef {import("../../../shared/noticeSchema.js").NoticeLanguage} NoticeLanguage */
 /** @typedef {import("../../../shared/noticeSchema.js").ServerConfig} ServerConfig */
+
+const DECODE_BODY_SCHEMA = z
+  .object({
+    text: z.string({ error: "Field 'text' must be a string." }).optional(),
+    lang: z.string({ error: "Field 'lang' must be a string." }).optional(),
+  })
+  .passthrough();
+
+const TRANSLATE_BODY_SCHEMA = z.object({
+  noticeData: z.record(z.string(), z.any()),
+  targetLang: z.string().optional(),
+});
 
 /**
  * Validates decode request inputs and verifies file header magic numbers.
@@ -56,8 +69,12 @@ function makeDecodeHandler(decodeNotice, config) {
   return async (req, res, next) => {
     try {
       const file = req.file;
-      const text = req.body?.text ? String(req.body.text).trim() : "";
-      const lang = normalizeLanguage(req.body?.lang);
+      const parsedBody = DECODE_BODY_SCHEMA.safeParse(req.body || {});
+      if (!parsedBody.success) {
+        throw new AppError(400, ERROR_CODES.BAD_REQUEST, "Invalid request payload for decode.");
+      }
+      const text = parsedBody.data.text ? parsedBody.data.text.trim() : "";
+      const lang = normalizeLanguage(parsedBody.data.lang);
       assertValidDecodeInput(text, file);
 
       if (config.demoMode) {
@@ -149,18 +166,19 @@ async function resolveTranslationPayload({
 function makeTranslateHandler(translateNotice, config, translationCache) {
   return async (req, res, next) => {
     try {
-      const { noticeData, targetLang } = req.body || {};
-      if (!noticeData || typeof noticeData !== "object") {
+      const parsedBody = TRANSLATE_BODY_SCHEMA.safeParse(req.body || {});
+      if (!parsedBody.success) {
         throw new AppError(
           400,
           ERROR_CODES.INVALID_NOTICE_DATA,
           "Missing or invalid 'noticeData' in request body."
         );
       }
+      const { noticeData, targetLang } = parsedBody.data;
 
       const payload = await resolveTranslationPayload({
-        noticeData,
-        targetLang,
+        noticeData: /** @type {NoticeDecodeResponse} */ (noticeData),
+        targetLang: targetLang || "en",
         config,
         translationCache,
         translateNotice,
