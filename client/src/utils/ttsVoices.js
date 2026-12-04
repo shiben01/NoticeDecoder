@@ -60,8 +60,8 @@ export function getAvailableVoices() {
       return resolve([]);
     }
 
-    const immediate = window.speechSynthesis.getVoices();
-    if (immediate && immediate.length > 0) {
+    const immediate = window.speechSynthesis.getVoices?.() || [];
+    if (immediate.length > 0 || typeof window.speechSynthesis.addEventListener !== "function") {
       return resolve(immediate);
     }
 

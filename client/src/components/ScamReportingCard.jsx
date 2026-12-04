@@ -100,7 +100,7 @@ function PortalChannelBox({ portalName, portalUrl, t }) {
         href={portalUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-full py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(2,132,199,0.35)] transition-all active:scale-95 border border-sky-400/50 cursor-pointer"
+        className="w-full py-3 px-4 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-label-md text-label-md font-bold flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(3,105,161,0.35)] transition-all active:scale-95 border border-sky-400/50 cursor-pointer"
       >
         <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
           open_in_new

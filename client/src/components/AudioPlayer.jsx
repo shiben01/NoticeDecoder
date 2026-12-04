@@ -32,7 +32,10 @@ function PlayToggleButton({ isPlaying, hasPlayedOnce, t, toggle }) {
       aria-label={resolvePlayAriaLabel(t, isPlaying, hasPlayedOnce)}
       className={`w-10 h-10 rounded-lg text-white flex items-center justify-center transition-all cursor-pointer ${toneClass}`}
     >
-      <span className="material-symbols-outlined text-[22px]" id="audio-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        {isPlaying ? <path d="M6 5h4v14H6zm8 0h4v14h-4z" /> : <path d="M8 5v14l11-7z" />}
+      </svg>
+      <span className="sr-only" id="audio-icon" aria-hidden="true">
         {isPlaying ? "pause" : "play_arrow"}
       </span>
     </button>
@@ -53,7 +56,6 @@ function StopButton({ stop, t }) {
       type="button"
       id="audio-stop-btn"
       onClick={stop}
-      aria-label={t.stopAudio || "Stop audio"}
       className="px-2.5 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-rose-300 font-label-sm text-xs font-semibold flex items-center gap-1 transition-colors cursor-pointer"
     >
       <span className="material-symbols-outlined text-[16px]" aria-hidden="true">

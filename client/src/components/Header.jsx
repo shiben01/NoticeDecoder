@@ -75,6 +75,38 @@ NavLinks.propTypes = {
   onScrollTo: PropTypes.func.isRequired,
 };
 
+/** @param {{ largeFont: boolean, setLargeFont: (v: boolean) => void, t: TranslationDict }} props */
+function FontSizeToggle({ largeFont, setLargeFont, t }) {
+  return (
+    <div className="inline-flex items-center bg-white/[0.05] border border-white/10 rounded-xl p-0.5">
+      <button
+        type="button"
+        onClick={() => setLargeFont(false)}
+        aria-label="Standard font size"
+        className={`px-2.5 py-1 rounded-lg font-label-sm text-label-sm transition-colors ${!largeFont ? "text-cyan-300 font-bold bg-white/10" : "text-slate-400 hover:text-white"}`}
+      >
+        {t.fontSizeStandard}
+      </button>
+      <button
+        type="button"
+        onClick={() => setLargeFont(true)}
+        aria-label="Enlarge font size"
+        title={t.fontSizeLarge}
+        className={`px-2.5 py-1 rounded-lg font-label-sm text-label-sm transition-colors inline-flex items-center justify-center ${largeFont ? "text-cyan-300 font-bold bg-white/10" : "text-slate-400 hover:text-white"}`}
+      >
+        <svg width="20" height="14" viewBox="0 0 24 16" fill="currentColor" aria-hidden="true">
+          <path d="M5 4v3H2v2h3v3h2V9h3V7H7V4H5zm10.2-1L11 14h2.2l.8-2.3h4.2L19 14h2.3L17.1 3h-1.9zm-.6 7 1.5-4.3L17.6 10h-3z" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+FontSizeToggle.propTypes = {
+  largeFont: PropTypes.bool.isRequired,
+  setLargeFont: PropTypes.func.isRequired,
+  t: PropTypes.object.isRequired,
+};
+
 /**
  * @param {{ lang: NoticeLanguage, setLang: (l: NoticeLanguage) => void, largeFont: boolean, setLargeFont: (v: boolean) => void, onListenPage: () => void, t: TranslationDict }} props
  */
@@ -96,32 +128,17 @@ function HeaderControls({ lang, setLang, largeFont, setLargeFont, onListenPage, 
       <button
         type="button"
         onClick={onListenPage}
-        aria-label="Listen to Page Audio Summary"
+        title="Listen to Page Audio Summary"
         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 font-label-sm text-label-sm transition-colors cursor-pointer"
       >
         <span className="material-symbols-outlined text-[18px] text-sky-400" aria-hidden="true">
           volume_up
         </span>
         <span className="hidden lg:inline">{t.listenPage}</span>
+        <span className="sr-only lg:hidden">{t.listenPage}</span>
+        <span className="sr-only"> to Page Audio Summary</span>
       </button>
-      <div className="inline-flex items-center bg-white/[0.05] border border-white/10 rounded-xl p-0.5">
-        <button
-          type="button"
-          onClick={() => setLargeFont(false)}
-          aria-label="Standard font size"
-          className={`px-2.5 py-1 rounded-lg font-label-sm text-label-sm transition-colors ${!largeFont ? "text-cyan-300 font-bold bg-white/10" : "text-slate-400 hover:text-white"}`}
-        >
-          {t.fontSizeStandard}
-        </button>
-        <button
-          type="button"
-          onClick={() => setLargeFont(true)}
-          aria-label="Enlarge font size"
-          className={`px-2.5 py-1 rounded-lg font-label-sm text-label-sm transition-colors ${largeFont ? "text-cyan-300 font-bold bg-white/10" : "text-slate-400 hover:text-white"}`}
-        >
-          {t.fontSizeLarge}
-        </button>
-      </div>
+      <FontSizeToggle largeFont={largeFont} setLargeFont={setLargeFont} t={t} />
     </div>
   );
 }

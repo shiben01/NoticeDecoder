@@ -57,7 +57,6 @@ function PreviewActionButtons({ t, onRemove, onChooseDifferent }) {
           e.stopPropagation();
           onRemove();
         }}
-        aria-label={t.removeFile || "Remove File"}
         className="px-3.5 py-1.5 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-300 hover:bg-rose-500 hover:text-white text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
       >
         <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
@@ -71,13 +70,13 @@ function PreviewActionButtons({ t, onRemove, onChooseDifferent }) {
           e.stopPropagation();
           onChooseDifferent();
         }}
-        aria-label={t.browseFiles || "Choose Different File"}
         className="px-3.5 py-1.5 rounded-lg bg-white/[0.08] border border-white/20 text-slate-200 hover:bg-white/20 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
       >
         <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
           change_circle
         </span>
         <span>Choose Different</span>
+        <span className="sr-only"> ({t.browseFiles || "browse files"})</span>
       </button>
     </div>
   );

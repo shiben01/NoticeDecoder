@@ -12,6 +12,7 @@
     "test": "npm --prefix server test && npm --prefix client test",
     "test:coverage": "npm --prefix server run test:coverage && npm --prefix client run test:coverage",
     "test:e2e": "playwright test",
+    "test:live-smoke": "playwright test e2e/live-smoke.spec.js",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

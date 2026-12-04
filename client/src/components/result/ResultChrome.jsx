@@ -19,7 +19,6 @@ export function ResultTopBar({ isScam, isSampleResult, modelName, onShare, t }) 
         <button
           type="button"
           onClick={() => window.print()}
-          aria-label={t.printSummary || "Print summary"}
           className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
         >
           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
@@ -31,7 +30,6 @@ export function ResultTopBar({ isScam, isSampleResult, modelName, onShare, t }) 
         <button
           type="button"
           onClick={onShare}
-          aria-label={t.shareLink || "Share summary"}
           className="inline-flex items-center gap-1 hover:text-white transition-colors cursor-pointer"
         >
           <span className="material-symbols-outlined text-[16px]" aria-hidden="true">

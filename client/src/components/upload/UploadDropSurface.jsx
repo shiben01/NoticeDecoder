@@ -63,16 +63,22 @@ UploadZoneBody.propTypes = {
 const DROPZONE_BASE_CLS =
   "w-full rounded-2xl bg-gradient-to-b transition-all p-8 md:p-12 text-center flex flex-col items-center justify-center min-h-[260px] relative overflow-hidden group shadow-inner cursor-pointer border-2 border-dashed";
 
-/** @param {{ isDragging: boolean, t: TranslationDict, onOpen: () => void, onDropFile: (f: File) => void, setIsDragging: (b: boolean) => void, children: import("react").ReactNode }} props */
-export function UploadDropSurface({ isDragging, t, onOpen, onDropFile, setIsDragging, children }) {
+/** @param {{ isDragging: boolean, hasFile?: boolean, onOpen: () => void, onDropFile: (f: File) => void, setIsDragging: (b: boolean) => void, children: import("react").ReactNode }} props */
+export function UploadDropSurface({
+  isDragging,
+  hasFile = false,
+  onOpen,
+  onDropFile,
+  setIsDragging,
+  children,
+}) {
   const tone = isDragging
     ? "from-sky-500/20 to-blue-700/30 border-cyan-400 scale-[1.01]"
     : "from-[#0e1938]/70 to-[#080d21]/70 hover:from-[#13224d]/80 hover:to-[#0a112a]/80 border-sky-400/35 hover:border-sky-300/60";
   return (
     <div
-      role="button"
-      tabIndex={0}
-      aria-label={t.dropTitle || "Upload notice file"}
+      role={hasFile ? undefined : "button"}
+      tabIndex={hasFile ? undefined : 0}
       onDragOver={(e) => {
         e.preventDefault();
         setIsDragging(true);
@@ -83,9 +89,9 @@ export function UploadDropSurface({ isDragging, t, onOpen, onDropFile, setIsDrag
         setIsDragging(false);
         if (e.dataTransfer.files?.[0]) onDropFile(e.dataTransfer.files[0]);
       }}
-      onClick={onOpen}
+      onClick={hasFile ? undefined : onOpen}
       onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
+        if (!hasFile && (e.key === "Enter" || e.key === " ")) {
           e.preventDefault();
           onOpen();
         }
@@ -102,7 +108,7 @@ export function UploadDropSurface({ isDragging, t, onOpen, onDropFile, setIsDrag
 }
 UploadDropSurface.propTypes = {
   isDragging: PropTypes.bool.isRequired,
-  t: PropTypes.object.isRequired,
+  hasFile: PropTypes.bool,
   onOpen: PropTypes.func.isRequired,
   onDropFile: PropTypes.func.isRequired,
   setIsDragging: PropTypes.func.isRequired,

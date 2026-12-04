@@ -123,9 +123,17 @@ function VerificationModalHeader({ closeButtonRef, onClose }) {
         aria-label="Close authenticity modal"
         className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
       >
-        <span className="material-symbols-outlined text-[22px]" aria-hidden="true">
-          close
-        </span>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+        >
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
       </button>
     </div>
   );
@@ -159,7 +167,7 @@ export default function VerificationModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-label-md text-sm font-semibold transition-all shadow-md shadow-sky-600/30"
+            className="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-600 text-white font-label-md text-sm font-semibold transition-all shadow-md shadow-sky-700/30"
           >
             Got It, Thanks
           </button>

@@ -152,7 +152,7 @@ export default function UploadPanel({
       <HiddenUploadInput fileInputRef={fileInputRef} onSelect={handleSelectFile} />
       <UploadDropSurface
         isDragging={isDragging}
-        t={t}
+        hasFile={Boolean(currentFile)}
         onOpen={openPicker}
         onDropFile={handleSelectFile}
         setIsDragging={setIsDragging}

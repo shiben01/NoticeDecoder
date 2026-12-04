@@ -13,7 +13,6 @@ function PasteCharacterCounter({ length, maxLength, isOver, clearLabel, onClear 
       <button
         type="button"
         onClick={onClear}
-        aria-label={clearLabel}
         className="text-rose-400 hover:text-rose-300 underline cursor-pointer"
       >
         {clearLabel}

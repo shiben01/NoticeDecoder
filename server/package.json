@@ -7,7 +7,7 @@
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "test": "node --test test/*.test.js",
-    "test:coverage": "c8 --lines 90 --statements 90 --functions 90 --branches 80 --check-coverage --reporter=text --reporter=lcov --reporter=json-summary --exclude \"src/index.js\" --exclude \"test/**\" node --test test/*.test.js"
+    "test:coverage": "c8 --lines 92 --statements 92 --functions 92 --branches 85 --check-coverage --reporter=text --reporter=lcov --reporter=json-summary --exclude \"src/index.js\" --exclude \"test/**\" node --test test/*.test.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.0",
