@@ -13,7 +13,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/UI-Tailwind_CSS-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Languages](https://img.shields.io/badge/Languages-English_%7C_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE_%7C_%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-F59E0B?style=for-the-badge)](#multilingual-accessibility--read-aloud-engine)
 [![Coverage](https://img.shields.io/badge/Coverage_Gate-92%25_Lines_%2F_85%25_Branches-10B981?style=for-the-badge)](docs/testing.md)
-[![Lighthouse](https://img.shields.io/badge/Lighthouse-1.00_A11y_%2F_0.92_Perf-0EA5E9?style=for-the-badge)](docs/accessibility.md)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-1.00_A11y_%2F_0.91_Perf-0EA5E9?style=for-the-badge)](docs/accessibility.md)
 [![Security](https://img.shields.io/badge/Security-0_Audit_Vulns-059669?style=for-the-badge)](docs/security.md)
 
 ## 🎯 Problem & Impact
@@ -82,10 +82,10 @@ See [docs/architecture.md](docs/architecture.md) for the complete architecture d
 | Report                                                         | Scope                                      | Verified Result                                            |
 | -------------------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------- |
 | [Quality Report](docs/quality-report.md)                       | Overall gate summary                       | `npm run verify` clean pass                                |
-| [Testing & Coverage](docs/testing.md)                          | Unit, contract, E2E & Axe                  | Server `98.53%` L / Client `97.98%` L (`34` + `121` tests) |
+| [Testing & Coverage](docs/testing.md)                          | Unit, contract, E2E & Axe                  | Server `98.58%` L / Client `97.98%` L (`34` + `121` tests) |
 | [Security](docs/security.md)                                   | CSP, Zod validation, rate limits, audit    | `0` npm audit vulns (`root`, `server`, `client`)           |
 | [Accessibility](docs/accessibility.md)                         | WCAG landmarks, heading order, contrast    | Lighthouse `1.00` A11y / `0` serious+ Axe issues           |
-| [Performance](docs/performance.md)                             | Compression, caching, range media, bundles | Lighthouse `0.92` Perf / `104.77 KB` total gzip            |
+| [Performance](docs/performance.md)                             | Compression, caching, range media, bundles | Lighthouse `0.91` Perf / `104.77 KB` total gzip            |
 | [Requirements Traceability](docs/requirements-traceability.md) | Problem-to-code-to-test matrix             | End-to-end feature coverage                                |
 
 ---

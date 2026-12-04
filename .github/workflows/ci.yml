@@ -6,44 +6,65 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   verify:
-    name: Lint, Format, Test Coverage & Build (Node 20)
+    name: Full Quality Gate, E2E & Lighthouse (Node 22)
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 20
-        uses: actions/setup-node@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          node-version: "20"
+          fetch-depth: 0
 
-      - name: Install dependencies
-        run: npm run install:all
+      - name: Set up Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+            client/package-lock.json
 
-      - name: Run ESLint (zero warnings)
-        run: npm run lint -- --max-warnings=0
+      - name: Install locked dependencies
+        run: npm ci && npm --prefix server ci && npm --prefix client ci
 
-      - name: Check Prettier formatting
-        run: npm run format:check
-
-      - name: Run server and client tests with coverage thresholds
+      - name: Run full verification gate
         env:
           NODE_ENV: test
           DEMO_MODE: "true"
-        run: npm run test:coverage
+        run: npm run verify
 
-      - name: Build production client bundle
-        run: npm run build
+      - name: Scan git history for secrets (Gitleaks)
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Upload test coverage reports
+      - name: Install Playwright Chromium browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E and Axe accessibility checks
+        env:
+          DEMO_MODE: "true"
+        run: npm run test:e2e
+
+      - name: Run Lighthouse production audit
+        run: npm run test:lighthouse
+
+      - name: Upload coverage, Lighthouse, and E2E reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: coverage-reports
+          name: quality-reports
           path: |
             server/coverage/
             client/coverage/
+            .lighthouseci/
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
           retention-days: 14
