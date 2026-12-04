@@ -25,11 +25,20 @@ function createProdTestApp() {
   const distDir = fs.mkdtempSync(path.join(os.tmpdir(), "nd-dist-"));
   tempDirs.push(distDir);
   fs.mkdirSync(path.join(distDir, "intro"), { recursive: true });
+  fs.mkdirSync(path.join(distDir, "assets"), { recursive: true });
   fs.writeFileSync(
     path.join(distDir, "index.html"),
     "<!doctype html><html><body>SPA Root</body></html>"
   );
   fs.writeFileSync(path.join(distDir, "intro", "test.txt"), "intro-asset-ok");
+  fs.writeFileSync(
+    path.join(distDir, "intro", "sample.mp4"),
+    Buffer.from("0123456789abcdefghijklmnopqrstuvwxyz")
+  );
+  fs.writeFileSync(
+    path.join(distDir, "assets", "app.hash123.js"),
+    `console.log("${"x".repeat(2048)}");`
+  );
 
   return createApp({
     config: createConfig({
@@ -62,6 +71,19 @@ it("serves production API with CORS enforcement while keeping static assets and 
   const spaRes = await request(prodApp).get("/some/unknown/client/route");
   assert.equal(spaRes.status, 200);
   assert.match(spaRes.text, /SPA Root/);
+  assert.match(spaRes.headers["cache-control"] || "", /no-cache/);
+
+  const assetRes = await request(prodApp)
+    .get("/assets/app.hash123.js")
+    .set("Accept-Encoding", "gzip");
+  assert.equal(assetRes.status, 200);
+  assert.match(assetRes.headers["cache-control"] || "", /immutable/);
+  assert.equal(assetRes.headers["content-encoding"], "gzip");
+
+  const rangeRes = await request(prodApp).get("/intro/sample.mp4").set("Range", "bytes=0-9");
+  assert.equal(rangeRes.status, 206);
+  assert.match(rangeRes.headers["content-range"] || "", /^bytes 0-9\//);
+
   assert.equal((await request(prodApp).get("/api/does-not-exist")).status, 404);
 });
 

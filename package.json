@@ -21,14 +21,16 @@
     "check:unused": "knip",
     "check:duplication": "jscpd --threshold 3 client/src server/src shared",
     "check:architecture": "depcruise --config .dependency-cruiser.cjs server/src client/src",
+    "check:bundle": "node scripts/check-bundle-size.mjs",
     "security:check": "npm audit && npm --prefix server audit && npm --prefix client audit && node scripts/check-secrets.mjs",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run check:unused && npm run check:duplication && npm run check:architecture && npm run test:coverage && npm run security:check && npm run build",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run check:unused && npm run check:duplication && npm run check:architecture && npm run test:coverage && npm run security:check && npm run build && npm run check:bundle",
     "install:all": "npm install && npm --prefix server install && npm --prefix client install"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.59.1",
+    "@types/compression": "^1.8.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/multer": "^2.3.0",

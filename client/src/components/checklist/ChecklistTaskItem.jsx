@@ -6,7 +6,7 @@ import PropTypes from "prop-types";
  *
  * @param {{ step: import("../../types.js").ActionStep, index: number, isChecked: boolean, onToggle: (index: number) => void }} props
  */
-export default function ChecklistTaskItem({ step, index, isChecked, onToggle }) {
+function ChecklistTaskItemBase({ step, index, isChecked, onToggle }) {
   return (
     <div
       className={`flex items-start gap-3.5 p-4 rounded-xl border transition-all group select-none ${
@@ -39,7 +39,7 @@ export default function ChecklistTaskItem({ step, index, isChecked, onToggle }) 
   );
 }
 
-ChecklistTaskItem.propTypes = {
+ChecklistTaskItemBase.propTypes = {
   step: PropTypes.shape({
     title: PropTypes.string,
     detail: PropTypes.string,
@@ -48,3 +48,5 @@ ChecklistTaskItem.propTypes = {
   isChecked: PropTypes.bool.isRequired,
   onToggle: PropTypes.func.isRequired,
 };
+
+export default React.memo(ChecklistTaskItemBase);

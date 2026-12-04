@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { TRANSLATIONS } from "../translations";
 
@@ -99,7 +99,7 @@ RequiredDocHeader.propTypes = {
 };
 
 /** @param {{ doc: RequiredDocument, idx: number, isChecked: boolean, onToggle: (idx: number) => void, t: TranslationDict }} props */
-function RequiredDocItem({ doc, idx, isChecked, onToggle, t }) {
+function RequiredDocItemBase({ doc, idx, isChecked, onToggle, t }) {
   const mandatory = isMandatoryPriority(doc.priority);
   const badgeStyle = mandatory
     ? "bg-rose-500/20 text-rose-300 border-rose-400/40"
@@ -143,13 +143,14 @@ function RequiredDocItem({ doc, idx, isChecked, onToggle, t }) {
     </div>
   );
 }
-RequiredDocItem.propTypes = {
+RequiredDocItemBase.propTypes = {
   doc: PropTypes.object.isRequired,
   idx: PropTypes.number.isRequired,
   isChecked: PropTypes.bool.isRequired,
   onToggle: PropTypes.func.isRequired,
   t: PropTypes.object.isRequired,
 };
+const RequiredDocItem = React.memo(RequiredDocItemBase);
 
 /** @param {{ documents?: Array<RequiredDocument | string>, documentsNeeded?: string[], lang?: NoticeLanguage }} props */
 export default function RequiredDocumentsCard({
@@ -159,6 +160,10 @@ export default function RequiredDocumentsCard({
 }) {
   const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
   const [checkedIndices, setCheckedIndices] = useState(/** @type {Set<number>} */ (new Set()));
+  const handleToggle = useCallback(
+    (/** @type {number} */ idx) => setCheckedIndices((p) => toggleDocIndex(p, idx)),
+    []
+  );
   const items = useMemo(
     () => normalizeDocItems(documents, documentsNeeded, t),
     [documents, documentsNeeded, t]
@@ -180,7 +185,7 @@ export default function RequiredDocumentsCard({
               doc={doc}
               idx={idx}
               isChecked={checkedIndices.has(idx)}
-              onToggle={(i) => setCheckedIndices((p) => toggleDocIndex(p, i))}
+              onToggle={handleToggle}
               t={t}
             />
           ))}

@@ -1,4 +1,5 @@
 import express from "express";
+import compression from "compression";
 import path from "path";
 import { fileURLToPath } from "url";
 import { config as defaultConfig } from "./config.js";
@@ -28,12 +29,26 @@ const __dirname = path.dirname(__filename);
  */
 function configureStaticFrontend(app, staticDirOverride) {
   const distPath = staticDirOverride || path.resolve(__dirname, "../../client/dist");
-  app.use(express.static(distPath));
+  const indexHtmlPath = path.resolve(distPath, "index.html");
+  app.use(
+    "/assets",
+    express.static(path.join(distPath, "assets"), { maxAge: "1y", immutable: true })
+  );
+  app.use(
+    express.static(distPath, {
+      setHeaders: (res, filePath) => {
+        if (filePath.endsWith("index.html")) {
+          res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+        }
+      },
+    })
+  );
   app.get("*", (req, res, next) => {
     if (req.path.startsWith("/api")) {
       return next();
     }
-    return res.sendFile(path.resolve(distPath, "index.html"));
+    res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
+    return res.sendFile(indexHtmlPath);
   });
 }
 
@@ -67,6 +82,7 @@ export function createApp(options = {}) {
     next();
   });
   app.use(createSecurityMiddleware());
+  app.use(compression());
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
   app.use(express.urlencoded({ extended: true, limit: JSON_BODY_LIMIT }));
   app.use("/api", createCorsMiddleware(cfg.clientOrigin));
