@@ -70,6 +70,10 @@ it("handles useNoticeAppController sample playback, meta+Enter, and target langu
     await result.current.decode.handleSelectSample("tax");
   });
   act(() => {
+    result.current.handleSetLang("bn");
+  });
+  expect(document.documentElement.lang).toBe("bn");
+  act(() => {
     result.current.setTargetLang("hi");
     result.current.setLargeFont(true);
     result.current.handleListenPage();

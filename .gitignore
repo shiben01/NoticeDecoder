@@ -34,3 +34,4 @@ coverage/
 **/coverage/
 playwright-report/
 test-results/
+.lighthouseci/

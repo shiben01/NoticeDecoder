@@ -13,6 +13,7 @@
     "test:coverage": "npm --prefix server run test:coverage && npm --prefix client run test:coverage",
     "test:e2e": "playwright test",
     "test:live-smoke": "playwright test e2e/live-smoke.spec.js",
+    "test:lighthouse": "npm run build && node scripts/run-lighthouse.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -44,6 +45,7 @@
     "globals": "^17.14.0",
     "jscpd": "^5.4.3",
     "knip": "^6.50.0",
+    "lighthouse": "^13.7.0",
     "prettier": "^3.10.1",
     "typescript": "^7.0.2"
   }

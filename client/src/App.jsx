@@ -21,7 +21,11 @@ function getLiveStatusAnnouncement(loading, resultData) {
 /** @param {{ app: ReturnType<typeof useNoticeAppController> }} props */
 function AppMainContent({ app }) {
   return (
-    <main className="w-full pt-20 bg-[#070b19] min-h-[calc(100vh-80px)] relative overflow-hidden flex-1">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="w-full pt-20 bg-[#070b19] min-h-[calc(100vh-80px)] relative overflow-hidden flex-1 focus:outline-none"
+    >
       <div className="relative w-full overflow-hidden bg-gradient-to-b from-[#090f26] via-[#070b19] to-[#050813] pb-space-xl">
         <BackgroundDecor />
         <div className="relative z-10 max-w-[80rem] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin pt-space-lg">
@@ -65,6 +69,12 @@ export default function App() {
 
   return (
     <div className={rootCls}>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-sky-700 focus:text-white focus:font-semibold focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <Header
         lang={app.lang}
         setLang={app.handleSetLang}

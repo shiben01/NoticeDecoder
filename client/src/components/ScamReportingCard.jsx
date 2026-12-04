@@ -20,9 +20,9 @@ function ScamHeader({ scamCategory, t }) {
           <span className="font-mono text-xs uppercase tracking-wider px-2 py-0.5 rounded bg-rose-500/30 border border-rose-400/40 text-rose-200 font-bold">
             Govt. of India Official
           </span>
-          <h3 className="font-headline-sm text-headline-sm text-white font-bold leading-snug mt-1">
+          <h2 className="font-headline-sm text-headline-sm text-white font-bold leading-snug mt-1">
             {t.scamReportTitle || "Government of India Scam Reporting & Helpline"}
-          </h3>
+          </h2>
           <p className="font-label-sm text-label-sm text-rose-200/90">
             {t.scamReportSubtitle ||
               "Official authorities to report and block this fraudulent notice immediately"}

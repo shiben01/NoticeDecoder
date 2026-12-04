@@ -20,6 +20,8 @@ function BrandIdentity({ t }) {
         <img
           src="/logo.png"
           alt="Notice Decoder Logo"
+          width="32"
+          height="32"
           className="w-8 h-8 object-contain drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]"
         />
       </div>

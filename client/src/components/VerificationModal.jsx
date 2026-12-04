@@ -109,19 +109,19 @@ function VerificationModalHeader({ closeButtonRef, onClose }) {
         <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
           verified_user
         </span>
-        <h3
+        <h2
           id="verification-modal-title"
           className="font-headline-sm text-headline-sm font-bold text-white"
         >
           Notice Authenticity &amp; Scam Checklist
-        </h3>
+        </h2>
       </div>
       <button
         ref={closeButtonRef}
         type="button"
         onClick={onClose}
         aria-label="Close authenticity modal"
-        className="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+        className="text-slate-400 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors"
       >
         <svg
           width="20"

@@ -42,7 +42,10 @@ const MAP_SILHOUETTES = [
  */
 export default function BackgroundDecor() {
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden no-print">
+    <div
+      className="absolute inset-0 pointer-events-none overflow-hidden no-print"
+      aria-hidden="true"
+    >
       <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[70rem] h-[36rem] bg-gradient-to-b from-sky-500/15 via-blue-600/10 to-transparent rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-[28rem] -left-48 w-[38rem] h-[38rem] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-[48rem] -right-36 w-[44rem] h-[44rem] bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />

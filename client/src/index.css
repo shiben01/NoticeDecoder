@@ -26,8 +26,15 @@
   }
 }
 
-/* Material Symbols alignment helper */
+/* Material Symbols alignment helper (fixed em box eliminates webfont CLS) */
 .material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-variation-settings:
     "FILL" 0,
     "wght" 400,
@@ -87,6 +94,7 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-name: none !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }

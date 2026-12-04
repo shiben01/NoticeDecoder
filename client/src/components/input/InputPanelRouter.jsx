@@ -26,7 +26,7 @@ export function InputErrorBanner({ message, onDismiss }) {
         type="button"
         onClick={onDismiss}
         aria-label="Dismiss error"
-        className="text-rose-300 hover:text-white cursor-pointer"
+        className="text-rose-300 hover:text-white min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
       >
         <svg
           width="18"

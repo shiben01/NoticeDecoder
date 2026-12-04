@@ -25,12 +25,12 @@ export default function UploadDropzonePrompt({ t }) {
         </div>
       </div>
 
-      <h3 className="font-headline-sm text-headline-sm text-white font-bold mb-2 leading-relaxed">
+      <h2 className="font-headline-sm text-headline-sm text-white font-bold mb-2 leading-relaxed">
         {t.dropTitle}
         <span className="text-sky-300 underline decoration-sky-400 underline-offset-4 group-hover:text-cyan-200 transition-colors">
           {t.browseFiles}
         </span>
-      </h3>
+      </h2>
       <p className="font-body-md text-body-md text-slate-300 max-w-md leading-relaxed">
         {t.uploadDesc}
       </p>

@@ -58,7 +58,13 @@ function FooterColumns() {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-lg pb-space-lg">
       <div className="space-y-space-sm">
         <div className="flex items-center gap-2">
-          <img src="/logo.png" alt="Notice Decoder Logo" className="w-6 h-6 object-contain" />
+          <img
+            src="/logo.png"
+            alt="Notice Decoder Logo"
+            width="24"
+            height="24"
+            className="w-6 h-6 object-contain"
+          />
           <p className="font-label-lg text-label-lg text-white font-semibold">Notice Decoder</p>
         </div>
         <p className="font-body-md text-body-md text-slate-400 leading-relaxed">

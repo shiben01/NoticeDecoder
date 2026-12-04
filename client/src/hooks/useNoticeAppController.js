@@ -54,6 +54,11 @@ function useControllerUiState(lang) {
 /** Root UI controller hook coordinating language, input state, decoding, and header audio. */
 export function useNoticeAppController() {
   const [lang, setLang] = useState(/** @type {NoticeLanguage} */ ("en"));
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang || "en";
+    }
+  }, [lang]);
   const ui = useControllerUiState(lang);
   const resetDecodeRef = useRef(/** @type {(() => void) | null} */ (null));
   const stopHeaderAudioRef = useRef(ui.headerAudio.stop);
