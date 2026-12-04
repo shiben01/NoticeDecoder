@@ -133,8 +133,8 @@ it("App handles Ctrl+Enter shortcut, error dismissal, verification modal, and re
     (await screen.findAllByText(/Section 143\(1\) Tax Mismatch Notice/i)).length
   ).toBeGreaterThanOrEqual(1);
 
-  fireEvent.click(screen.getByRole("button", { name: /Notice Verification & Scam Check/i }));
-  expect(screen.getByRole("dialog")).toBeInTheDocument();
+  fireEvent.click(await screen.findByRole("button", { name: /Notice Verification & Scam Check/i }));
+  expect(await screen.findByRole("dialog")).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /Got It, Thanks/i }));
 
   fireEvent.click(screen.getByRole("button", { name: "বাংলা" }));

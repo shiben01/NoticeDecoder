@@ -3,13 +3,8 @@ import { it, expect, vi, afterEach } from "vitest";
 import { render, fireEvent, renderHook, act } from "@testing-library/react";
 import UploadPanel from "../components/UploadPanel.jsx";
 import { TRANSLATIONS } from "../translations.js";
-import {
-  inferMimeType,
-  isImageFile,
-  isPdfFile,
-  isValidNoticeFile,
-  materializeNoticeFile,
-} from "../utils/fileUtils.js";
+import { inferMimeType, isImageFile, isPdfFile, isValidNoticeFile } from "../utils/fileUtils.js";
+import { materializeNoticeFile } from "../utils/fileMaterializer.js";
 import { useNoticeInput } from "../hooks/useNoticeInput.js";
 import { runCameraStartFlow } from "../hooks/cameraStartFlow.js";
 

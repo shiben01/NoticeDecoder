@@ -4,13 +4,8 @@ import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import UploadPanel from "../components/UploadPanel";
 import UploadFilePreview from "../components/upload/UploadFilePreview.jsx";
 import { useNoticeInput } from "../hooks/useNoticeInput";
-import {
-  inferMimeType,
-  isImageFile,
-  isPdfFile,
-  isValidNoticeFile,
-  materializeNoticeFile,
-} from "../utils/fileUtils";
+import { inferMimeType, isImageFile, isPdfFile, isValidNoticeFile } from "../utils/fileUtils";
+import { materializeNoticeFile } from "../utils/fileMaterializer";
 import { stopGlobalAudioElements } from "../hooks/noticeInputHelpers.js";
 import { TRANSLATIONS } from "../translations";
 

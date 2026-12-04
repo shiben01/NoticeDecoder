@@ -4,7 +4,7 @@ import zlib from "node:zlib";
 
 const ASSETS_DIR = path.resolve(process.cwd(), "client/dist/assets");
 const BUDGET_BYTES = {
-  mainJsGzip: 115 * 1024,
+  mainJsGzip: 62 * 1024,
   lazyChunkJsGzip: 25 * 1024,
   cssGzip: 20 * 1024,
   totalGzip: 150 * 1024,

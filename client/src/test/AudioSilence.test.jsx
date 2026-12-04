@@ -38,10 +38,7 @@ function mockFetchHandlers(decodePayload, samplesPayload = []) {
       });
     }
     if (url.includes("/api/decode")) {
-      return Promise.resolve({
-        ok: true,
-        json: () => Promise.resolve(decodePayload),
-      });
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(decodePayload) });
     }
     return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
   });
@@ -62,7 +59,7 @@ it("decode success does not call any play or speak function", async () => {
 
   render(<App />);
   fireEvent.click(screen.getByText(/Paste Notice Text/i));
-  fireEvent.change(screen.getByPlaceholderText(/Paste full notice text/i), {
+  fireEvent.change(await screen.findByPlaceholderText(/Paste full notice text/i), {
     target: { value: "Income tax notice content" },
   });
   fireEvent.click(screen.getByRole("button", { name: /Decode This Now/i }));
@@ -155,9 +152,7 @@ it("clicking play uses currently selected language and text", () => {
 it("switching language during playback stops audio and resets button to play state", () => {
   const { rerender } = render(<AudioPlayer text="English summary" lang="en" />);
   fireEvent.click(
-    screen.getByRole("button", {
-      name: /Listen to notice summary|Play audio readout/i,
-    })
+    screen.getByRole("button", { name: /Listen to notice summary|Play audio readout/i })
   );
   expect(screen.getByText("pause")).toBeInTheDocument();
 

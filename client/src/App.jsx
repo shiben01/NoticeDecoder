@@ -1,13 +1,14 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import PropTypes from "prop-types";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import InputCard from "./components/InputCard";
-import ResultView from "./components/ResultView";
-import VerificationModal from "./components/VerificationModal";
-import Footer from "./components/Footer";
-import BackgroundDecor from "./components/BackgroundDecor";
 import { useNoticeAppController } from "./hooks/useNoticeAppController.js";
+
+const BackgroundDecor = lazy(() => import("./components/BackgroundDecor"));
+const ResultView = lazy(() => import("./components/ResultView"));
+const VerificationModal = lazy(() => import("./components/VerificationModal"));
+const Footer = lazy(() => import("./components/Footer"));
 
 /** @typedef {import("./types.js").NoticeDecodeResponse} NoticeDecodeResponse */
 
@@ -27,15 +28,18 @@ function AppMainContent({ app }) {
       className="w-full pt-20 bg-[#070b19] min-h-[calc(100vh-80px)] relative overflow-hidden flex-1 focus:outline-none"
     >
       <div className="relative w-full overflow-hidden bg-gradient-to-b from-[#090f26] via-[#070b19] to-[#050813] pb-space-xl">
-        <BackgroundDecor />
+        <Suspense fallback={null}>
+          <BackgroundDecor />
+        </Suspense>
         <div className="relative z-10 max-w-[80rem] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin pt-space-lg">
           <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
             {getLiveStatusAnnouncement(app.decode.loading, app.decode.resultData)}
           </div>
-          <Hero lang={app.lang} />
+          <Hero lang={app.lang} t={app.t} />
           <div id="input-section" className="no-print scroll-mt-24">
             <InputCard
               lang={app.lang}
+              t={app.t}
               targetLang={app.targetLang}
               setTargetLang={app.setTargetLang}
               noticeInput={app.noticeInput}
@@ -47,12 +51,14 @@ function AppMainContent({ app }) {
           </div>
           {app.decode.resultData && (
             <div id="result-section" className="scroll-mt-28">
-              <ResultView
-                data={app.decode.resultData}
-                lang={app.lang}
-                isSampleResult={app.decode.isSampleResult}
-                onOpenVerification={() => app.setVerificationModalOpen(true)}
-              />
+              <Suspense fallback={null}>
+                <ResultView
+                  data={app.decode.resultData}
+                  lang={app.lang}
+                  isSampleResult={app.decode.isSampleResult}
+                  onOpenVerification={() => app.setVerificationModalOpen(true)}
+                />
+              </Suspense>
             </div>
           )}
         </div>
@@ -77,17 +83,24 @@ export default function App() {
       </a>
       <Header
         lang={app.lang}
+        t={app.t}
         setLang={app.handleSetLang}
         largeFont={app.largeFont}
         setLargeFont={app.setLargeFont}
         onListenPage={app.handleListenPage}
       />
       <AppMainContent app={app} />
-      <VerificationModal
-        isOpen={app.verificationModalOpen}
-        onClose={() => app.setVerificationModalOpen(false)}
-      />
-      <Footer lang={app.lang} />
+      {app.verificationModalOpen && (
+        <Suspense fallback={null}>
+          <VerificationModal
+            isOpen={app.verificationModalOpen}
+            onClose={() => app.setVerificationModalOpen(false)}
+          />
+        </Suspense>
+      )}
+      <Suspense fallback={<footer className="py-space-xl" />}>
+        <Footer lang={app.lang} t={app.t} />
+      </Suspense>
     </div>
   );
 }

@@ -3,7 +3,8 @@ import { it, expect, vi, beforeEach } from "vitest";
 import { render, fireEvent, renderHook, act, waitFor } from "@testing-library/react";
 import UploadPanel from "../components/UploadPanel";
 import { useNoticeInput } from "../hooks/useNoticeInput";
-import { inferMimeType, materializeNoticeFile } from "../utils/fileUtils";
+import { inferMimeType } from "../utils/fileUtils";
+import { materializeNoticeFile } from "../utils/fileMaterializer";
 import { TRANSLATIONS } from "../translations";
 
 const t = TRANSLATIONS.en;

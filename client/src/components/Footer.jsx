@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { TRANSLATIONS } from "../translations";
+import { getSyncTranslation } from "../utils/translationLoader.js";
 
 const VERIFIED_PORTAL_LINKS = [
   {
@@ -34,7 +34,10 @@ function PrivacyBanner({ t }) {
           <p className="font-label-lg text-label-lg text-white font-semibold">
             {t.privacyTitle || "Privacy & Notice Processing"}
           </p>
-          <p className="font-body-md text-body-md text-slate-300 mt-0.5">{t.privacyNotice}</p>
+          <p className="font-body-md text-body-md text-slate-300 mt-0.5">
+            {t.privacyNotice ||
+              "We do not save or log your notices on our server. To read them, notices are sent to Google's Gemini AI service and are processed under Google's terms. Do not upload documents you are not comfortable sharing."}
+          </p>
         </div>
       </div>
       <div className="shrink-0">
@@ -148,9 +151,9 @@ function FooterLegalAidColumn() {
   );
 }
 
-/** @param {{ lang: import("../types.js").NoticeLanguage }} props */
-export default function Footer({ lang }) {
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+/** @param {{ lang: import("../types.js").NoticeLanguage, t?: import("../types.js").TranslationDict }} props */
+export default function Footer({ lang, t: propT }) {
+  const t = propT || getSyncTranslation(lang);
   return (
     <footer className="w-full bg-[#050814] border-t border-sky-500/20 relative z-10 no-print">
       <div className="max-w-[80rem] mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin py-space-xl">
@@ -168,4 +171,4 @@ export default function Footer({ lang }) {
     </footer>
   );
 }
-Footer.propTypes = { lang: PropTypes.string.isRequired };
+Footer.propTypes = { lang: PropTypes.string.isRequired, t: PropTypes.object };

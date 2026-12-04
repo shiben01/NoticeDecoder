@@ -1,6 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import { LIMITS } from "../constants.js";
+import { enExtended } from "../translations/enExtended.js";
 
 /** @param {{ length: number, maxLength: number, isOver: boolean, clearLabel: string, onClear: () => void }} props */
 function PasteCharacterCounter({ length, maxLength, isOver, clearLabel, onClear }) {
@@ -38,8 +39,11 @@ export default function PastePanel({
   noticeInput,
   noticeText: legacyNoticeText,
   setNoticeText: legacySetNoticeText,
-  t,
+  t: propT,
 }) {
+  const t = /** @type {import("../types.js").TranslationDict} */ (
+    propT.pasteLabel ? propT : { ...enExtended, ...propT }
+  );
   const maxLength = LIMITS.MAX_TEXT_LENGTH;
   const currentText = noticeInput ? noticeInput.text : legacyNoticeText || "";
   const isOver = currentText.length > maxLength;

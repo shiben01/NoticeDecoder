@@ -51,7 +51,7 @@ it("UploadPanel legacy props mode handles upload, Space key activation, and remo
   await waitFor(() => expect(legacyValidate).toHaveBeenCalled());
 
   rerender(<UploadPanel selectedFile={pdf} setSelectedFile={legacySet} t={TRANSLATIONS.en} />);
-  fireEvent.click(screen.getByRole("button", { name: /Remove selected file/i }));
+  fireEvent.click(await screen.findByRole("button", { name: /Remove selected file/i }));
   expect(legacySet).toHaveBeenCalledWith(null);
 });
 

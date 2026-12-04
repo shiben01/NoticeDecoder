@@ -10,7 +10,7 @@ import { useAudioPlayer } from "../hooks/useAudioPlayer";
 import { useNoticeInput } from "../hooks/useNoticeInput";
 import { useDecode } from "../hooks/useDecode";
 import { useCameraScanner } from "../hooks/useCameraScanner";
-import { materializeNoticeFile } from "../utils/fileUtils";
+import { materializeNoticeFile } from "../utils/fileMaterializer";
 import { createMockVideoEl, mockMediaDevices } from "./fixtures/cameraMocks.js";
 
 const origFetch = global.fetch;

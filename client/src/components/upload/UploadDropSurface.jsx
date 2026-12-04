@@ -1,8 +1,9 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import PropTypes from "prop-types";
 import { isImageFile, isPdfFile } from "../../utils/fileUtils.js";
-import UploadFilePreview from "./UploadFilePreview.jsx";
 import UploadDropzonePrompt from "./UploadDropzonePrompt.jsx";
+
+const UploadFilePreview = lazy(() => import("./UploadFilePreview.jsx"));
 
 /** @typedef {import("../../types.js").TranslationDict} TranslationDict */
 
@@ -38,15 +39,17 @@ export function UploadZoneBody({
   if (isReadingFile) return <UploadReadingSpinner />;
   if (currentFile) {
     return (
-      <UploadFilePreview
-        file={currentFile}
-        previewUrl={currentPreviewUrl}
-        isPdf={isPdfFile(currentFile)}
-        isImage={isImageFile(currentFile)}
-        t={t}
-        onRemove={handleRemoveFile}
-        onChooseDifferent={openPicker}
-      />
+      <Suspense fallback={null}>
+        <UploadFilePreview
+          file={currentFile}
+          previewUrl={currentPreviewUrl}
+          isPdf={isPdfFile(currentFile)}
+          isImage={isImageFile(currentFile)}
+          t={t}
+          onRemove={handleRemoveFile}
+          onChooseDifferent={openPicker}
+        />
+      </Suspense>
     );
   }
   return <UploadDropzonePrompt t={t} />;

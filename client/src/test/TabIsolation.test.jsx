@@ -25,14 +25,14 @@ async function capturePhotoInCameraTab() {
   expect(await screen.findByRole("button", { name: /Analyze Document/i })).toBeInTheDocument();
 }
 
-it("disables Decode button when empty and resets state on tab switch", () => {
+it("disables Decode button when empty and resets state on tab switch", async () => {
   render(<App />);
   const decodeBtn = screen.getByRole("button", { name: /Decode This Now/i });
   expect(decodeBtn).toBeDisabled();
 
   fireEvent.click(screen.getByRole("tab", { name: /paste/i }));
   expect(decodeBtn).toBeDisabled();
-  fireEvent.change(screen.getByLabelText(/paste/i), {
+  fireEvent.change(await screen.findByLabelText(/paste/i), {
     target: { value: "Urgent notice" },
   });
   expect(decodeBtn).toBeEnabled();
@@ -86,7 +86,7 @@ it("sends pasted JSON text (not camera photo) after switching Camera -> Paste", 
   await capturePhotoInCameraTab();
   fireEvent.click(screen.getByRole("tab", { name: /paste/i }));
   expect(screen.queryByRole("button", { name: /Analyze Document/i })).not.toBeInTheDocument();
-  fireEvent.change(screen.getByLabelText(/paste/i), {
+  fireEvent.change(await screen.findByLabelText(/paste/i), {
     target: { value: "Pending tax INR 500." },
   });
   fireEvent.click(screen.getByRole("button", { name: /Decode This Now/i }));

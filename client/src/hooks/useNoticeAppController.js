@@ -1,9 +1,8 @@
-import { useState, useEffect, useRef } from "react";
-import { TRANSLATIONS } from "../translations.js";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { INPUT_MODES } from "../constants.js";
+import { getSyncTranslation, loadTranslation } from "../utils/translationLoader.js";
 import { useNoticeInput } from "./useNoticeInput.js";
 import { useDecode } from "./useDecode.js";
-import { useAudioPlayer } from "./useAudioPlayer.js";
 
 /** @typedef {import("../types.js").NoticeLanguage} NoticeLanguage */
 
@@ -34,12 +33,49 @@ function stopNativeSpeechSynthesis() {
   }
 }
 
+/** Lazily loads the speech engine on click so TTS stays out of the initial JS bundle. */
+function useLazyHeaderAudio() {
+  /** @type {import("react").MutableRefObject<import("../utils/tts.js").MultilingualTTSPlayer | null>} */
+  const playerRef = useRef(null);
+  const stop = useCallback(() => {
+    playerRef.current?.stop();
+  }, []);
+  const playCustom = useCallback(
+    async (/** @type {string} */ text, /** @type {NoticeLanguage} */ lang) => {
+      const { MultilingualTTSPlayer } = await import("../utils/tts.js");
+      if (!playerRef.current) playerRef.current = new MultilingualTTSPlayer();
+      playerRef.current.stop();
+      playerRef.current.play({ text, lang, speed: 1.0 });
+    },
+    []
+  );
+  useEffect(() => () => playerRef.current?.stop(), []);
+  return { playCustom, stop };
+}
+
 /** @param {NoticeLanguage} lang */
 function useControllerUiState(lang) {
   const [targetLang, setTargetLang] = useState("auto");
   const [largeFont, setLargeFont] = useState(false);
   const [verificationModalOpen, setVerificationModalOpen] = useState(false);
-  const headerAudio = useAudioPlayer({ text: "", lang });
+  const [loadedDict, setLoadedDict] = useState(() => ({
+    lang: /** @type {NoticeLanguage} */ ("en"),
+    dict: getSyncTranslation("en"),
+  }));
+
+  useEffect(() => {
+    if (lang !== "bn" && lang !== "hi") return undefined;
+    let active = true;
+    loadTranslation(lang).then((dict) => {
+      if (active) setLoadedDict({ lang, dict });
+    });
+    return () => {
+      active = false;
+    };
+  }, [lang]);
+
+  const t = loadedDict.lang === lang ? loadedDict.dict : getSyncTranslation(lang);
+
   return {
     targetLang,
     setTargetLang,
@@ -47,7 +83,7 @@ function useControllerUiState(lang) {
     setLargeFont,
     verificationModalOpen,
     setVerificationModalOpen,
-    headerAudio,
+    t,
   };
 }
 
@@ -60,11 +96,12 @@ export function useNoticeAppController() {
     }
   }, [lang]);
   const ui = useControllerUiState(lang);
+  const headerAudio = useLazyHeaderAudio();
   const resetDecodeRef = useRef(/** @type {(() => void) | null} */ (null));
-  const stopHeaderAudioRef = useRef(ui.headerAudio.stop);
+  const stopHeaderAudioRef = useRef(headerAudio.stop);
   useEffect(() => {
-    stopHeaderAudioRef.current = ui.headerAudio.stop;
-  }, [ui.headerAudio.stop]);
+    stopHeaderAudioRef.current = headerAudio.stop;
+  }, [headerAudio.stop]);
 
   const noticeInput = useNoticeInput({
     initialMode: /** @type {import("../types.js").InputMode} */ (INPUT_MODES.UPLOAD),
@@ -80,18 +117,13 @@ export function useNoticeAppController() {
   useDecodeShortcut(decode.handleDecode);
 
   const handleListenPage = () => {
-    const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
     const summary = decode.resultData
       ? decode.resultData.spokenSummary || decode.resultData.simpleSummary
       : "";
-    ui.headerAudio.playCustom({
-      text: `${t.brandName}. ${t.heroSubtitle} ${summary}`,
-      lang,
-      speed: 1.0,
-    });
+    headerAudio.playCustom(`${ui.t.brandName}. ${ui.t.heroSubtitle} ${summary}`, lang);
   };
   const handleSetLang = (/** @type {NoticeLanguage} */ newLang) => {
-    ui.headerAudio.stop();
+    headerAudio.stop();
     stopNativeSpeechSynthesis();
     setLang(newLang);
   };

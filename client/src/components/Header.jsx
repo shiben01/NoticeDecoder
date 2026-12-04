@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { TRANSLATIONS } from "../translations";
+import { getSyncTranslation } from "../utils/translationLoader.js";
 
 /** @typedef {import("../types.js").NoticeLanguage} NoticeLanguage */
 /** @typedef {import("../types.js").TranslationDict} TranslationDict */
@@ -154,10 +154,10 @@ HeaderControls.propTypes = {
 };
 
 /**
- * @param {{ lang: NoticeLanguage, setLang: (l: NoticeLanguage) => void, largeFont: boolean, setLargeFont: (v: boolean) => void, onListenPage: () => void }} props
+ * @param {{ lang: NoticeLanguage, t?: TranslationDict, setLang: (l: NoticeLanguage) => void, largeFont: boolean, setLargeFont: (v: boolean) => void, onListenPage: () => void }} props
  */
-export default function Header({ lang, setLang, largeFont, setLargeFont, onListenPage }) {
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+export default function Header({ lang, t: propT, setLang, largeFont, setLargeFont, onListenPage }) {
+  const t = propT || getSyncTranslation(lang);
   const scrollTo = (/** @type {string} */ id) =>
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   return (
@@ -179,6 +179,7 @@ export default function Header({ lang, setLang, largeFont, setLargeFont, onListe
 }
 Header.propTypes = {
   lang: PropTypes.string.isRequired,
+  t: PropTypes.object,
   setLang: PropTypes.func.isRequired,
   largeFont: PropTypes.bool.isRequired,
   setLargeFont: PropTypes.func.isRequired,

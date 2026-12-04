@@ -1,12 +1,14 @@
-import React, { useEffect } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import PropTypes from "prop-types";
-import { TRANSLATIONS } from "../translations";
+import { getSyncTranslation } from "../utils/translationLoader.js";
 import { CartoonButton } from "@/components/ui/cartoon-button";
 import { useNoticeInput } from "../hooks/useNoticeInput";
 import { INPUT_MODES } from "../constants.js";
 import InputTabBar from "./InputTabBar.jsx";
 import SampleChips from "./SampleChips";
-import { ActiveInputPanel, InputErrorBanner } from "./input/InputPanelRouter.jsx";
+import { ActiveInputPanel } from "./input/InputPanelRouter.jsx";
+
+const InputErrorBanner = lazy(() => import("./input/InputErrorBanner.jsx"));
 
 /** @typedef {import("../types.js").NoticeLanguage} NoticeLanguage */
 /** @typedef {import("../types.js").NoticeInputController} NoticeInputController */
@@ -41,6 +43,17 @@ function useLegacyInputBridge(
 const SHELL_CARD_CLS =
   "bg-[#0c142e]/85 backdrop-blur-2xl rounded-[24px] border border-sky-400/25 shadow-[0_12px_45px_rgba(0,0,0,0.5),0_0_35px_rgba(14,165,233,0.15)] p-space-md md:p-space-lg transition-all duration-300 relative overflow-hidden";
 
+/** @param {{ message?: string | null, onDismiss: () => void }} props */
+function ErrorBannerSlot({ message, onDismiss }) {
+  if (!message) return null;
+  return (
+    <Suspense fallback={null}>
+      <InputErrorBanner message={message} onDismiss={onDismiss} />
+    </Suspense>
+  );
+}
+ErrorBannerSlot.propTypes = { message: PropTypes.string, onDismiss: PropTypes.func.isRequired };
+
 /** @param {any} props */
 function InputCardSurface(props) {
   const {
@@ -65,7 +78,7 @@ function InputCardSurface(props) {
         setTargetLang={setTargetLang}
         t={t}
       />
-      {displayError && <InputErrorBanner message={displayError} onDismiss={onDismissError} />}
+      <ErrorBannerSlot message={displayError} onDismiss={onDismissError} />
       <ActiveInputPanel
         activeTab={noticeInput.mode}
         noticeInput={noticeInput}
@@ -112,11 +125,12 @@ InputCardSurface.propTypes = {
 /**
  * Renders the unified document ingestion card combining Upload, Paste, Camera, and sample chips.
  *
- * @param {{ lang: NoticeLanguage, targetLang: string, setTargetLang: (v: string) => void, noticeInput?: NoticeInputController, onDecode?: () => void, loading?: boolean, onSelectSample?: (id: string) => void, activeSampleId?: string | null, noticeText?: string, setNoticeText?: (v: string) => void, selectedFile?: File | null, setSelectedFile?: (f: File | null) => void, error?: string | null, setError?: (v: string | null) => void }} props
+ * @param {{ lang: NoticeLanguage, t?: TranslationDict, targetLang: string, setTargetLang: (v: string) => void, noticeInput?: NoticeInputController, onDecode?: () => void, loading?: boolean, onSelectSample?: (id: string) => void, activeSampleId?: string | null, noticeText?: string, setNoticeText?: (v: string) => void, selectedFile?: File | null, setSelectedFile?: (f: File | null) => void, error?: string | null, setError?: (v: string | null) => void }} props
  */
 export default function InputCard(props) {
   const {
     lang,
+    t: propT,
     noticeInput: propNoticeInput,
     onDecode,
     noticeText,
@@ -124,7 +138,7 @@ export default function InputCard(props) {
     error,
     setError,
   } = props;
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  const t = propT || getSyncTranslation(lang);
   const fallbackNoticeInput = useNoticeInput();
   useLegacyInputBridge(propNoticeInput, fallbackNoticeInput, { noticeText, selectedFile, error });
   const noticeInput = propNoticeInput || fallbackNoticeInput;
@@ -149,6 +163,7 @@ export default function InputCard(props) {
 }
 InputCard.propTypes = {
   lang: PropTypes.string.isRequired,
+  t: PropTypes.object,
   targetLang: PropTypes.string.isRequired,
   setTargetLang: PropTypes.func.isRequired,
   noticeInput: PropTypes.object,

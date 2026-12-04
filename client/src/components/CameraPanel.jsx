@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import PropTypes from "prop-types";
+import { enExtended } from "../translations/enExtended.js";
 import { getCameraErrorDetails } from "./camera/cameraErrors.js";
 import { useCameraPanelController } from "./camera/cameraCaptureHooks.js";
 import CameraCapturedPreview from "./camera/CameraCapturedPreview.jsx";
@@ -73,6 +74,32 @@ CameraLiveAndFallback.propTypes = {
   onSwitchToUpload: PropTypes.func,
 };
 
+/** @param {{ ctrl: any, dict: TranslationDict, fileInputRef: import("react").MutableRefObject<HTMLInputElement | null>, onAnalyze?: () => void, onSwitchToUpload?: () => void }} props */
+function CameraPanelBody({ ctrl, dict, fileInputRef, onAnalyze, onSwitchToUpload }) {
+  return ctrl.capturedPreviewUrl ? (
+    <CameraCapturedPreview
+      previewUrl={ctrl.capturedPreviewUrl}
+      t={dict}
+      onAnalyze={onAnalyze}
+      onRetake={ctrl.handleRetake}
+    />
+  ) : (
+    <CameraLiveAndFallback
+      ctrl={ctrl}
+      t={dict}
+      onTriggerUpload={() => fileInputRef.current?.click()}
+      onSwitchToUpload={onSwitchToUpload}
+    />
+  );
+}
+CameraPanelBody.propTypes = {
+  ctrl: PropTypes.object.isRequired,
+  dict: PropTypes.object.isRequired,
+  fileInputRef: PropTypes.object.isRequired,
+  onAnalyze: PropTypes.func,
+  onSwitchToUpload: PropTypes.func,
+};
+
 /** @param {{ noticeInput?: NoticeInputController, t: TranslationDict, onCaptureFile?: (f: File) => void, onAnalyze?: () => void, onSwitchToUpload?: () => void, autoStart?: boolean }} props */
 export default function CameraPanel({
   noticeInput,
@@ -82,9 +109,16 @@ export default function CameraPanel({
   onSwitchToUpload,
   autoStart = false,
 }) {
+  const dict = /** @type {TranslationDict} */ (t.cameraTitle ? t : { ...enExtended, ...t });
   /** @type {import("react").MutableRefObject<HTMLInputElement | null>} */
   const fileInputRef = useRef(null);
-  const ctrl = useCameraPanelController({ fileInputRef, noticeInput, t, onCaptureFile, autoStart });
+  const ctrl = useCameraPanelController({
+    fileInputRef,
+    noticeInput,
+    t: dict,
+    onCaptureFile,
+    autoStart,
+  });
 
   return (
     <div
@@ -100,21 +134,13 @@ export default function CameraPanel({
         className="hidden"
         id="camera-fallback-file-input"
       />
-      {ctrl.capturedPreviewUrl ? (
-        <CameraCapturedPreview
-          previewUrl={ctrl.capturedPreviewUrl}
-          t={t}
-          onAnalyze={onAnalyze}
-          onRetake={ctrl.handleRetake}
-        />
-      ) : (
-        <CameraLiveAndFallback
-          ctrl={ctrl}
-          t={t}
-          onTriggerUpload={() => fileInputRef.current?.click()}
-          onSwitchToUpload={onSwitchToUpload}
-        />
-      )}
+      <CameraPanelBody
+        ctrl={ctrl}
+        dict={dict}
+        fileInputRef={fileInputRef}
+        onAnalyze={onAnalyze}
+        onSwitchToUpload={onSwitchToUpload}
+      />
     </div>
   );
 }

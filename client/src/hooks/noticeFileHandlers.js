@@ -1,10 +1,5 @@
 import { useCallback } from "react";
-import {
-  inferMimeType,
-  isValidNoticeFile,
-  materializeNoticeFile,
-  MAX_FILE_SIZE_BYTES,
-} from "../utils/fileUtils.js";
+import { inferMimeType, isValidNoticeFile, MAX_FILE_SIZE_BYTES } from "../utils/fileUtils.js";
 import { CLIENT_ERROR_MESSAGES } from "../constants.js";
 import {
   createPreviewUrlSafely,
@@ -35,6 +30,7 @@ function useMaterializeFileCallback({ setErrorState, setIsReadingFile, setUpload
       setIsReadingFile(true);
       setErrorState(null);
       try {
+        const { materializeNoticeFile } = await import("../utils/fileMaterializer.js");
         return setUploadFile(await materializeNoticeFile(rawFile));
       } catch (err) {
         setErrorState(resolveCloudFileErrorMessage(err));

@@ -1,6 +1,6 @@
 import React from "react";
 import PropTypes from "prop-types";
-import { TRANSLATIONS } from "../translations";
+import { getSyncTranslation } from "../utils/translationLoader.js";
 
 /** @param {{ t: import("../types.js").TranslationDict }} props */
 function FeatureBadges({ t }) {
@@ -45,9 +45,9 @@ function FeatureBadges({ t }) {
 
 FeatureBadges.propTypes = { t: PropTypes.object.isRequired };
 
-/** @param {{ lang: import("../types.js").NoticeLanguage }} props */
-export default function Hero({ lang }) {
-  const t = TRANSLATIONS[lang] || TRANSLATIONS.en;
+/** @param {{ lang: import("../types.js").NoticeLanguage, t?: import("../types.js").TranslationDict }} props */
+export default function Hero({ lang, t: propT }) {
+  const t = propT || getSyncTranslation(lang);
   return (
     <section
       className="max-w-4xl mx-auto text-center space-y-space-lg pt-8 pb-space-xl relative z-10"
@@ -82,4 +82,4 @@ export default function Hero({ lang }) {
   );
 }
 
-Hero.propTypes = { lang: PropTypes.string.isRequired };
+Hero.propTypes = { lang: PropTypes.string.isRequired, t: PropTypes.object };

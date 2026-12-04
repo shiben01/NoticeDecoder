@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { scrollToResultSection } from "./decodeHelpers.js";
 import {
   getCacheKey,
@@ -35,85 +35,62 @@ function useTranslationCache() {
 
 function useDecodeStateFields() {
   const [loading, setLoading] = useState(false);
-  const [resultData, setResultData] = useState(/** @type {NoticeDecodeResponse | null} */ (null));
+  const [resultData, setResultData] = useState(/** @type {NoticeDecodeResponse | null} */(null));
   const [isSampleResult, setIsSampleResult] = useState(false);
-  const [activeSampleId, setActiveSampleId] = useState(/** @type {string | null} */ (null));
-  const setters = useMemo(
-    () => ({ setLoading, setResultData, setIsSampleResult, setActiveSampleId }),
-    []
-  );
-  return { loading, resultData, isSampleResult, activeSampleId, ...setters };
-}
-
-/** @param {{ lang: NoticeLanguage, fetchSamplesList: (language: string) => Promise<SampleNoticeItem[]>, noticeInput: NoticeInputController, setActiveSampleId: (id: string | null) => void, setIsSampleResult: (v: boolean) => void, setResultData: (d: NoticeDecodeResponse | null) => void }} p */
-function useSampleSelector({
-  lang,
-  fetchSamplesList,
-  noticeInput,
-  setActiveSampleId,
-  setIsSampleResult,
-  setResultData,
-}) {
-  return useCallback(
-    async (/** @type {string} */ sampleKey) => {
-      const found = (await fetchSamplesList(lang)).find(
-        (/** @type {SampleNoticeItem} */ item) => item.id === sampleKey
-      );
-      if (!found) return;
-      noticeInput.selectSample(found.sampleText || "");
-      setActiveSampleId(sampleKey);
-      setIsSampleResult(true);
-      setResultData(found.data);
-      scrollToResultSection(100);
-    },
-    [fetchSamplesList, lang, noticeInput, setActiveSampleId, setIsSampleResult, setResultData]
-  );
+  const [activeSampleId, setActiveSampleId] = useState(/** @type {string | null} */(null));
+  return {
+    loading,
+    setLoading,
+    resultData,
+    setResultData,
+    isSampleResult,
+    setIsSampleResult,
+    activeSampleId,
+    setActiveSampleId,
+  };
 }
 
 /** @param {{ lang: NoticeLanguage, targetLang: string, noticeInput: NoticeInputController }} params */
 export function useDecode({ lang, targetLang, noticeInput }) {
-  const st = useDecodeStateFields();
+  const s = useDecodeStateFields();
   const { cacheTranslation, getCachedTranslation } = useTranslationCache();
   const fetchSamplesList = useSampleListFetcher();
-  const { setResultData, setIsSampleResult, setActiveSampleId, setLoading } = st;
   const resetDecodeState = useCallback(() => {
-    setResultData(null);
-    setIsSampleResult(false);
-    setActiveSampleId(null);
-    setLoading(false);
-  }, [setActiveSampleId, setIsSampleResult, setLoading, setResultData]);
+    s.setResultData(null);
+    s.setIsSampleResult(false);
+    s.setActiveSampleId(null);
+    s.setLoading(false);
+  }, [s]);
   useLanguageResultSync({
     lang,
-    ...st,
+    ...s,
     fetchSamplesList,
     noticeInput,
     cacheTranslation,
     getCachedTranslation,
   });
 
-  const handleSelectSample = useSampleSelector({
-    lang,
-    fetchSamplesList,
-    noticeInput,
-    setActiveSampleId,
-    setIsSampleResult,
-    setResultData,
-  });
-  const handleDecode = useDecodeExecutor({
-    lang,
-    targetLang,
-    noticeInput,
-    cacheTranslation,
-    setLoading,
-    setIsSampleResult,
-    setResultData,
-  });
+  const handleSelectSample = useCallback(
+    async (/** @type {string} */ sampleKey) => {
+      const found = (await fetchSamplesList(lang)).find(
+        (/** @type {SampleNoticeItem} */ item) => item.id === sampleKey
+      );
+      if (!found) return;
+      noticeInput.selectSample(found.sampleText || "");
+      s.setActiveSampleId(sampleKey);
+      s.setIsSampleResult(true);
+      s.setResultData(found.data);
+      scrollToResultSection(100);
+    },
+    [fetchSamplesList, lang, noticeInput, s]
+  );
+  const handleDecode = useDecodeExecutor({ lang, targetLang, noticeInput, cacheTranslation, ...s });
 
   return {
-    loading: st.loading,
-    resultData: st.resultData,
-    isSampleResult: st.isSampleResult,
-    activeSampleId: st.activeSampleId,
+    loading: s.loading,
+    resultData: s.resultData,
+    isSampleResult: s.isSampleResult,
+    activeSampleId: s.activeSampleId,
     handleDecode,
     handleSelectSample,
     resetDecodeState,

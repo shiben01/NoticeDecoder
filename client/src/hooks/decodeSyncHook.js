@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { CLIENT_ERROR_MESSAGES } from "../constants.js";
-import { fetchLocalizedSamples, requestNoticeTranslation } from "../services/api.js";
+import { fetchLocalizedSamples } from "../services/api.js";
 import {
   resolveDecodeErrorMessage,
   safeParseResponseJson,
@@ -33,53 +33,43 @@ export function useSampleListFetcher() {
   }, []);
 }
 
-/** @param {any} p */
-function syncSampleForLanguage({
+/** @param {any} params */
+function startDeferredResultSync({
+  needsSampleSync,
   lang,
   activeSampleId,
   fetchSamplesList,
   noticeInputRef,
   setResultData,
+  currentData,
+  getCachedTranslation,
+  cacheTranslation,
 }) {
   let cancelled = false;
-  fetchSamplesList(lang).then((/** @type {SampleNoticeItem[]} */ list) => {
+  /** @type {(() => void) | undefined} */
+  let cleanup;
+  import("./decodeSyncEffects.js").then(({ runSampleLanguageSync, runTranslatedResultSync }) => {
     if (cancelled) return;
-    const found = list.find((s) => s.id === activeSampleId);
-    if (found) {
-      noticeInputRef.current?.setText(found.sampleText || "");
-      setResultData(found.data);
-    }
+    cleanup = needsSampleSync
+      ? runSampleLanguageSync({
+          lang,
+          activeSampleId,
+          fetchSamplesList,
+          noticeInputRef,
+          setResultData,
+        })
+      : runTranslatedResultSync({
+          currentData,
+          lang,
+          getCachedTranslation,
+          cacheTranslation,
+          setResultData,
+        });
   });
   return () => {
     cancelled = true;
+    cleanup?.();
   };
-}
-
-/** @param {any} p */
-function syncTranslatedResult({
-  currentData,
-  lang,
-  getCachedTranslation,
-  cacheTranslation,
-  setResultData,
-}) {
-  const cached = getCachedTranslation(currentData, lang);
-  if (cached) {
-    setResultData(cached);
-    return undefined;
-  }
-  const controller = new AbortController();
-  requestNoticeTranslation({ noticeData: currentData, targetLang: lang, signal: controller.signal })
-    .then((translated) => {
-      if (!controller.signal.aborted && translated) {
-        cacheTranslation(currentData, lang, translated);
-        setResultData(translated);
-      }
-    })
-    .catch(() => {
-      /* Keep active result */
-    });
-  return () => controller.abort();
 }
 
 /** @param {any} p */
@@ -105,22 +95,20 @@ export function useLanguageResultSync(p) {
   }, [resultData]);
 
   useEffect(() => {
-    if (isSampleResult && activeSampleId)
-      return syncSampleForLanguage({
-        lang,
-        activeSampleId,
-        fetchSamplesList,
-        noticeInputRef,
-        setResultData,
-      });
     const currentData = resultDataRef.current;
-    if (!currentData || isSampleResult) return undefined;
-    return syncTranslatedResult({
-      currentData,
+    const needsSampleSync = Boolean(isSampleResult && activeSampleId);
+    const needsTranslateSync = Boolean(currentData && !isSampleResult);
+    if (!needsSampleSync && !needsTranslateSync) return undefined;
+    return startDeferredResultSync({
+      needsSampleSync,
       lang,
+      activeSampleId,
+      fetchSamplesList,
+      noticeInputRef,
+      setResultData,
+      currentData,
       getCachedTranslation,
       cacheTranslation,
-      setResultData,
     });
   }, [
     lang,
