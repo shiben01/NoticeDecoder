@@ -63,6 +63,11 @@ export function validateDecodePreconditions(noticeInput) {
   return true;
 }
 
+/** Preloads the lazy ResultView bundle when decode/sample loading begins in browsers. */
+export function preloadResultView() {
+  if (!import.meta.env.VITEST) void import("../components/ResultView");
+}
+
 /**
  * @param {import("../types.js").NoticeInputController} noticeInput
  * @param {string} effectiveLang

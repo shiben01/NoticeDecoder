@@ -10,6 +10,30 @@ const ResultView = lazy(() => import("./components/ResultView"));
 const VerificationModal = lazy(() => import("./components/VerificationModal"));
 const Footer = lazy(() => import("./components/Footer"));
 
+const RESULT_LOADING_FALLBACK = (
+  <div
+    className="mt-6 p-6 rounded-[24px] bg-[#0c142e]/85 border border-sky-400/20 text-center text-slate-300 flex items-center justify-center gap-3"
+    role="status"
+    aria-live="polite"
+  >
+    <div className="w-5 h-5 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+    <span>Preparing decoded notice summary...</span>
+  </div>
+);
+
+const MODAL_LOADING_FALLBACK = (
+  <div
+    className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-sm"
+    role="status"
+    aria-live="polite"
+  >
+    <div className="px-4 py-2.5 rounded-xl bg-[#0c142e] border border-sky-400/30 text-sm text-slate-200 flex items-center gap-2.5">
+      <div className="w-4 h-4 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+      <span>Loading verification guide...</span>
+    </div>
+  </div>
+);
+
 /** @typedef {import("./types.js").NoticeDecodeResponse} NoticeDecodeResponse */
 
 /** @param {boolean} loading @param {NoticeDecodeResponse | null} resultData */
@@ -51,7 +75,7 @@ function AppMainContent({ app }) {
           </div>
           {app.decode.resultData && (
             <div id="result-section" className="scroll-mt-28">
-              <Suspense fallback={null}>
+              <Suspense fallback={RESULT_LOADING_FALLBACK}>
                 <ResultView
                   data={app.decode.resultData}
                   lang={app.lang}
@@ -91,7 +115,7 @@ export default function App() {
       />
       <AppMainContent app={app} />
       {app.verificationModalOpen && (
-        <Suspense fallback={null}>
+        <Suspense fallback={MODAL_LOADING_FALLBACK}>
           <VerificationModal
             isOpen={app.verificationModalOpen}
             onClose={() => app.setVerificationModalOpen(false)}

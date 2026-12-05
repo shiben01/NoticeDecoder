@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { scrollToResultSection } from "./decodeHelpers.js";
+import { preloadResultView, scrollToResultSection } from "./decodeHelpers.js";
 import {
   getCacheKey,
   useDecodeExecutor,
@@ -35,9 +35,9 @@ function useTranslationCache() {
 
 function useDecodeStateFields() {
   const [loading, setLoading] = useState(false);
-  const [resultData, setResultData] = useState(/** @type {NoticeDecodeResponse | null} */(null));
+  const [resultData, setResultData] = useState(/** @type {NoticeDecodeResponse | null} */ (null));
   const [isSampleResult, setIsSampleResult] = useState(false);
-  const [activeSampleId, setActiveSampleId] = useState(/** @type {string | null} */(null));
+  const [activeSampleId, setActiveSampleId] = useState(/** @type {string | null} */ (null));
   return {
     loading,
     setLoading,
@@ -72,6 +72,7 @@ export function useDecode({ lang, targetLang, noticeInput }) {
 
   const handleSelectSample = useCallback(
     async (/** @type {string} */ sampleKey) => {
+      preloadResultView();
       const found = (await fetchSamplesList(lang)).find(
         (/** @type {SampleNoticeItem} */ item) => item.id === sampleKey
       );

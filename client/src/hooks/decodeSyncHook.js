@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from "react";
 import { CLIENT_ERROR_MESSAGES } from "../constants.js";
 import { fetchLocalizedSamples } from "../services/api.js";
 import {
+  preloadResultView,
   resolveDecodeErrorMessage,
   safeParseResponseJson,
   scrollToResultSection,
@@ -133,6 +134,7 @@ export function useDecodeExecutor({
 }) {
   return useCallback(async () => {
     if (!validateDecodePreconditions(noticeInput)) return;
+    preloadResultView();
     const { signal, isCurrent } = noticeInput.createRequest();
     setLoading(true);
     noticeInput.setError(null);
