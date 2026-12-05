@@ -8,7 +8,7 @@ const INDEX_HTML_PATH = path.join(DIST_DIR, "index.html");
 
 /** Single source of truth for production bundle size limits (in bytes). */
 const BUDGET_BYTES = {
-  // First-screen JS (60.09 KB measured = 43.56 KB React vendor + 16.53 KB entry/shared runtime) + ~5% headroom
+  // First-screen JS (59.81 KB measured = 43.56 KB React vendor + 16.26 KB entry/shared runtime) + ~5% headroom
   firstScreenJsGzip: 63 * 1024,
   lazyChunkJsGzip: 25 * 1024,
   cssGzip: 20 * 1024,

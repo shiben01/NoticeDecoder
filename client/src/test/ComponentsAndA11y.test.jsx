@@ -59,11 +59,7 @@ it("AudioPlayer starts silent, toggles play/pause, cycles speed, and stops on la
   fireEvent.click(speedBtn);
   expect(speedBtn).toHaveTextContent("1x");
 
-  fireEvent.click(
-    screen.getByRole("button", {
-      name: /Listen again|Listen to notice summary/i,
-    })
-  );
+  fireEvent.click(screen.getByRole("button", { name: /Listen again|Listen to notice summary/i }));
   rerender(<AudioPlayer text="বাংলা সারাংশ" lang="bn" />);
   expect(stopSpy).toHaveBeenCalled();
   expect(playSpy).toHaveBeenCalledTimes(2);
@@ -76,9 +72,7 @@ it("ResultView renders scam, genuine, and action verdicts with ClauseCompare and
   expect(screen.getByRole("alert")).toHaveTextContent(/DO NOT PAY ANY MONEY/i);
   expect(screen.getByText(/Cybercrime \/ Digital Arrest Scam/i)).toBeInTheDocument();
 
-  const compareBtn = screen.getByRole("button", {
-    name: /Compare Original Legal Clause/i,
-  });
+  const compareBtn = screen.getByRole("button", { name: /Compare Original Legal Clause/i });
   expect(screen.queryByText(/officer@okaxis/i)).not.toBeInTheDocument();
   fireEvent.click(compareBtn);
   expect(screen.getByText(/officer@okaxis/i)).toBeInTheDocument();
@@ -126,9 +120,7 @@ it("VerificationModal traps Tab/Shift+Tab focus and closes on Escape", () => {
   trigger.focus();
   fireEvent.click(trigger);
 
-  const closeTop = screen.getByRole("button", {
-    name: /Close authenticity modal/i,
-  });
+  const closeTop = screen.getByRole("button", { name: /Close authenticity modal/i });
   const closeBottom = screen.getByRole("button", { name: /Got It, Thanks/i });
   expect(screen.getByRole("dialog")).toHaveAttribute("aria-modal", "true");
   expect(document.activeElement).toBe(closeTop);

@@ -2,6 +2,10 @@
  * @fileoverview Minimal structured server logger; the sole location permitted to call console.warn/error.
  */
 
+function isSilent() {
+  return process.env.NODE_ENV === "test" || process.env.LOG_LEVEL === "silent";
+}
+
 /**
  * Formats an optional metadata payload for concise single-line logging.
  *
@@ -28,6 +32,7 @@ export const logger = {
    * @returns {void}
    */
   info(message, meta) {
+    if (isSilent()) return;
     process.stdout.write(`${formatEntry("INFO", message, meta)}\n`);
   },
 
@@ -39,6 +44,7 @@ export const logger = {
    * @returns {void}
    */
   warn(message, meta) {
+    if (isSilent()) return;
     console.warn(formatEntry("WARN", message, meta));
   },
 
@@ -50,6 +56,7 @@ export const logger = {
    * @returns {void}
    */
   error(message, meta) {
+    if (isSilent()) return;
     console.error(formatEntry("ERROR", message, meta));
   },
 };

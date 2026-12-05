@@ -85,7 +85,7 @@ See [docs/architecture.md](docs/architecture.md) for the complete architecture d
 | [Testing & Coverage](docs/testing.md)                          | Unit, contract, E2E & Axe                  | Server `98.58%` L / Client `97.98%` L (`34` + `121` tests) |
 | [Security](docs/security.md)                                   | CSP, Zod validation, rate limits, audit    | `0` npm audit vulns (`root`, `server`, `client`)           |
 | [Accessibility](docs/accessibility.md)                         | WCAG landmarks, heading order, contrast    | Lighthouse `1.00` A11y / `0` serious+ Axe issues           |
-| [Performance](docs/performance.md)                             | Compression, caching, range media, bundles | Lighthouse `0.91` Perf / `60.09 KB` first-screen JS        |
+| [Performance](docs/performance.md)                             | Compression, caching, range media, bundles | Lighthouse `0.91` Perf / `59.81 KB` first-screen JS        |
 | [Requirements Traceability](docs/requirements-traceability.md) | Problem-to-code-to-test matrix             | End-to-end feature coverage                                |
 
 ---

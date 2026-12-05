@@ -12,6 +12,7 @@ import { createConfig } from "../src/config.js";
 import { createApp } from "../src/app.js";
 import { AppError } from "../src/errors/AppError.js";
 import { errorHandler } from "../src/middleware/errorHandler.js";
+import { logger } from "../src/utils/logger.js";
 
 const tempDirs = [];
 
@@ -124,4 +125,41 @@ it("handles mocked Gemini failure inside /api/decode and /api/translate cleanly"
     .send({ noticeData: { noticeTitle: "T" }, targetLang: "bn" });
   assert.equal(trRes.status, 503);
   assert.equal(trRes.body.code, "TRANSLATION_UNAVAILABLE");
+});
+
+it("keeps logger silent in test/LOG_LEVEL=silent mode while preserving spy checks and formatting", (t) => {
+  const errorSpy = t.mock.method(logger, "error");
+  const warnSpy = t.mock.method(console, "warn", () => {});
+  const consoleErrorSpy = t.mock.method(console, "error", () => {});
+  const stdoutSpy = t.mock.method(process.stdout, "write", () => true);
+
+  logger.info("suppressed-info");
+  logger.warn("suppressed-warn");
+  logger.error("suppressed-error", { code: "E_TEST" });
+  assert.equal(errorSpy.mock.callCount(), 1);
+  assert.equal(warnSpy.mock.callCount(), 0);
+  assert.equal(consoleErrorSpy.mock.callCount(), 0);
+
+  const prevNodeEnv = process.env.NODE_ENV;
+  const prevLogLevel = process.env.LOG_LEVEL;
+  try {
+    process.env.NODE_ENV = "development";
+    process.env.LOG_LEVEL = "silent";
+    logger.warn("silent-override");
+    assert.equal(warnSpy.mock.callCount(), 0);
+
+    process.env.LOG_LEVEL = "";
+    logger.info("active-info");
+    logger.warn("active-warn", { step: 1 });
+    logger.error("active-error", { code: "ERR" });
+    assert.equal(warnSpy.mock.callCount(), 1);
+    assert.equal(consoleErrorSpy.mock.callCount(), 1);
+    assert.ok(
+      stdoutSpy.mock.calls.some((c) => String(c.arguments[0]).includes("[INFO] active-info"))
+    );
+  } finally {
+    process.env.NODE_ENV = prevNodeEnv;
+    if (prevLogLevel === undefined) delete process.env.LOG_LEVEL;
+    else process.env.LOG_LEVEL = prevLogLevel;
+  }
 });

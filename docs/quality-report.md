@@ -16,5 +16,5 @@ All figures below were directly measured from command runs on the repository (`N
 | **Client Tests & Cov.**  | `vitest run --coverage` (92L / 92S / 92F / 85B)                                    | **121 passed (24 files), 0 failed** (`97.98%` L, `96.20%` S, `95.75%` F, `85.44%` B) |
 | **Security & Secrets**   | Strict `npm audit` (all scopes) + `scripts/check-secrets.mjs`                      | **0 vulnerabilities** across root, server, client; 0 leaked secrets                  |
 | **E2E & Axe A11y**       | `npm run test:e2e` (`@axe-core/playwright` + Demo Mode desktop/mobile)             | **3 passed, 1 skipped** (`live-smoke` skipped without key); 0 serious Axe issues     |
-| **Bundle Budget**        | `npm run check:bundle`                                                             | Pass (`60.09 KB` first-screen JS vs `63 KB`; `113.02 KB` total gzip vs `150 KB`)     |
+| **Bundle Budget**        | `npm run check:bundle`                                                             | Pass (`59.81 KB` first-screen JS vs `63 KB`; `112.60 KB` total gzip vs `150 KB`)     |
 | **Lighthouse Audit**     | `npm run test:lighthouse` (`>= 0.95` a11y/BP, `>= 0.85` perf)                      | **Accessibility 1.00, Best Practices 1.00, Performance 0.91**                        |
